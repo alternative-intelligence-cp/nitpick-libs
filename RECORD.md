@@ -20392,3 +20392,12 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **Fuzz's pin moves to `84f79d41`** on the T1 row. Its re-baseline is owed, not this week. The clone is 1 ahead of its tracking ref, so W-30's next fast-forward needs `03ca0ef` in the fuzz repository's `main` first; that goes to `top_13`.
 - **The claim released:** the in-flight row added at `c469728` is removed, and T1 gains the dated state before its *Before:*. The guard finding of `c469728` stands: T1's prose still reads as a claim to `claimed()`.
 - **The room:** `weekly_all` 88 % at 12:17:30, the newest row. **Next:** the stage report to `top_13`, then its word before regex.
+
+### Handoff written — `nitpick-libs_47` → its successor, at the stage 2/3 boundary — 2026-12-15 12:28 (shell time)
+
+- **By the brief's limit** (stop at a stage boundary past about 250 K): this seat read 262,634 tokens on its context file at the stage-2 report; regex's adoption, with its planner, worker, verifier and census, would carry it well past. 0 compactions.
+- **The block** is the board's first handoff block (line 18, above `_46`'s, which stays as history); its copy is `.internal/landing/r84L/handoff47.md` (`ccff49cc45a0682a…`). `top_13`'s GO of 12:21 is saved verbatim as `r84L/t13_go47.txt` (`a4c7fa500525279a…`).
+- **`top_13`'s answer to the stage-2 report (12:27, its head reading 12:29, corrected by `r84L/t13_stampfix47.txt`), saved verbatim as `r84L/t13_stage2b47.txt` (`c1bd2efc041f080a…`):** the port is faithful, but it leaves `ct0184`'s claim hollow, so stage 2b re-codes it before regex. It also asks for the guard proposal as a file, and gives regex's GO, worker then verifier. All three go to the successor: this seat read 256,809 tokens at that boundary, past the 250 K that answer repeats.
+- **Found for the successor:** regex has no lettered subcycle file for its adoption at `84f79d41` (`meta/roadmap/0.3/` holds `README.md` and `0.3.0.md` only), so the planner comes first by orchestrate §5.1: three agents, and the question goes to `top_13`.
+- **This seat keeps the lock** until the successor is open, then releases it and says "safe to close". Every commit stays local.
+- **Unchanged:** nothing in flight, nothing written in a library by this seat; the pin `84f79d41`.
