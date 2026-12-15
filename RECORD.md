@@ -20327,3 +20327,13 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **Also read:** fuzz `d096b82` (its own manager's, not claimed here), tui `e5439ee`, posix `1e9a8b3` (in `nitpick-apps`), apps `03c24a7`; old Team refs `team/regex-0.2.3-plan`, `team/regex-0.2.6` and `team/time-0.3.3-plan` stay, outward, not this seat's to prune. The measure's files are present, `verdicts.txt` `4bff4965027dea0f` as the live rules give it.
 - **The board:** the four in-flight rows gain the dated state above, each old text after "*Before:*". Nothing released or closed; the proposals went to `top_13` with the stage-2 report, before any dispatch.
 - **Unchanged:** nothing dispatched, nothing written in a library, the pin `2e1cb4a`.
+
+### pin 84f79d41, tree unknown — the re-pin to compiler main, landing 177d2v, carrying 141 … 177d2v — 2026-12-15 11:53 (shell time)
+
+- **pin 84f79d41, tree unknown**, by orchestrate §3 and W-18/W-31, on `top_13`'s brief (stage 3), with every claim at rest: time's and parse's `s2`, sockets' `s3`, all idle, nothing running (stage 2).
+- **Provenance:** `../nitpick` clean at `84f79d41` on `main`; `build/npkc` is 273 s older than HEAD's commit, so §3's test reads `unknown`. The `binary` line in `PIN.md`: build/npkc -- source = R9a 26aec1ec (landing 177d2v's head row, 2026-12-14 23:20:48); 84f79d41 differs only in meta/ and CLAUDE.md (11 files, checked by top_13 at 11:53 Tue 12-15 and by nitpick-libs_46, `git diff --name-only 26aec1ec 84f79d41`, 11). The compiler's landing record meta/roadmap/1.6/1.6.1e.md l.8865: "At the head, R9a, npkc `2916cd90f81eec7d` (by the harness's quickemit road, which the gates measured; INSTALL.md §3's road builds `a70649d0104694e8` from the same tree ...)". This is the quickemit build, the binary the 177d2v gate and the libraries' measure used, pinned on top_13's stage-2 answer of 12-15 (not the INSTALL.md build).
+- **The copies** `cmp`-identical to `build/`; `npkc` 15,355,192 B `2916cd90f81eec7d…`, `npkrt.o` 73,104 B `9720172130fe5f21…`, each equal to the brief's figure, with a failing control; the full digests in `SHA256SUMS` and `PIN.md`, the first on record. LLVM 20.1.8.
+- **Kept:** `2e1cb4a` for time's, parse's and sockets' old-pin legs; `c9baa9e` for regex's.
+- **The canary, both ways** (11:53, `PIN.md`'s last line): regex's `src/core/bytes.npk` at `14817a1` exits 1 on this pin with exactly 2 reports, `NITPICK-TYPE-106` at 195:5 and 204:5, the measure's rows; on the kept `2e1cb4a` it exits 0. Its `.ll` went to the scratchpad; nothing written in the library.
+- **The board:** line 13, the toolchain, names `84f79d41`, the old line after "*Before:*".
+- **Unchanged:** nothing dispatched, nothing written in a library.
