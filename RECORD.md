@@ -20401,3 +20401,5 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **Found for the successor:** regex has no lettered subcycle file for its adoption at `84f79d41` (`meta/roadmap/0.3/` holds `README.md` and `0.3.0.md` only), so the planner comes first by orchestrate §5.1: three agents, and the question goes to `top_13`.
 - **This seat keeps the lock** until the successor is open, then releases it and says "safe to close". Every commit stays local.
 - **Unchanged:** nothing in flight, nothing written in a library by this seat; the pin `84f79d41`.
+
+- **Ruled after the handoff (12:28:39, `r84L/t13_planner47.txt` `d35b6e9cc2b827ad`):** `top_13` accepted the handoff (`fb3dc48`) and ruled that regex 0.3.0a's planner runs (Sonnet, one file, the 2 TYPE-106 sites), then the worker and the verifier. The ruling is one line in the handoff block, its copy re-written. `libs_48` opens at 15:58:26, or 16:37:43; this seat keeps the lock, idle, nothing running.
