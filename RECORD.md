@@ -20337,3 +20337,10 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **The canary, both ways** (11:53, `PIN.md`'s last line): regex's `src/core/bytes.npk` at `14817a1` exits 1 on this pin with exactly 2 reports, `NITPICK-TYPE-106` at 195:5 and 204:5, the measure's rows; on the kept `2e1cb4a` it exits 0. Its `.ll` went to the scratchpad; nothing written in the library.
 - **The board:** line 13, the toolchain, names `84f79d41`, the old line after "*Before:*".
 - **Unchanged:** nothing dispatched, nothing written in a library.
+
+### Handoff written — `nitpick-libs_46` → its successor, at the stage 3/4 boundary — 2026-12-15 11:54 (shell time)
+
+- **By `top_13`'s word** (its stage-2 answer, item 5, `.internal/landing/r84L/t13_stage2_answer.txt`, 2,597 B, `b020d22b5b7d017c…`): hand off at the stage 3/4 boundary, the brief written before the ask. This seat read 216,533 tokens on its context file, against the brief's 250 K; 0 compactions.
+- **The block** is the board's first handoff block (line 18), a copy in `.internal/landing/r84L/handoff46.md`. `top_13`'s three later words saved verbatim beside it: `t13_stage1_ok.txt` (823 B, `4451aea872a2b090…`), `t13_stage2_answer.txt`, `t13_stamp_fix.txt` (421 B, `b6a17fb4a976dc73…`).
+- **This seat keeps the lock** until the successor is open, then releases it (line 14 `none`, the marker removed) and says "safe to close". Every commit from `d72655e` stays local until the author decides the push.
+- **Unchanged:** nothing dispatched, nothing written in a library, the pin `84f79d41`.
