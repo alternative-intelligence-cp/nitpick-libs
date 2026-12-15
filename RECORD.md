@@ -20316,3 +20316,14 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **Compactions:** 0 at this take.
 
   Nothing is dispatched, nothing is written in a library; the pin stays `2e1cb4a` until stage 3. The next note is :375, the next DEF DEF-630, the next rule 118, as `_45` left them; the live rules number past those, and stage 5 files them.
+
+### Stage 2: the board reconciled against the libraries — 2026-12-15 11:50 (shell time)
+
+- **Read without a fetch** (`management_21`'s rule; no clone fetched), each by `git --no-optional-locks`: HEAD, `for-each-ref` over heads and remotes, the newest roadmap files' titles, and the processes. **Nothing is running:** no agent of this seat's and no process in any library tree (`ps`). Every library's `main` equals its tracking ref and each tree is clean (the take's sweep).
+- **time** `74b6ee1`: `CLAIMED s2`, idle; 0.4.0a DONE (2026-10-22) on `2e1cb4a`; 0.4.0 PLANNED.
+- **regex** `14817a1`: no claim; still on `c9baa9e` (CI `PIN=c9baa9e`); 0.3.0 PLANNED.
+- **parse** `a0765ca` = `team/parse-0.0-plan`: `CLAIMED s2`; the T19 chain over (`fc4454c`, `5bdb30c`, `a0765ca`; T19v2 PASS 03:51:19 on 11-05, merged 04:00:53); 0.0.4 PLANNED, its prose audit owed.
+- **sockets** `fe58dc6` = `team/sockets-0.0-plan`: `CLAIMED s3`; fix round 2 merged; 0.0.1 PLANNED, waiting for the word. The in-flight row's `049afd0` and `6257b3e` superseded.
+- **Also read:** fuzz `d096b82` (its own manager's, not claimed here), tui `e5439ee`, posix `1e9a8b3` (in `nitpick-apps`), apps `03c24a7`; old Team refs `team/regex-0.2.3-plan`, `team/regex-0.2.6` and `team/time-0.3.3-plan` stay, outward, not this seat's to prune. The measure's files are present, `verdicts.txt` `4bff4965027dea0f` as the live rules give it.
+- **The board:** the four in-flight rows gain the dated state above, each old text after "*Before:*". Nothing released or closed; the proposals went to `top_13` with the stage-2 report, before any dispatch.
+- **Unchanged:** nothing dispatched, nothing written in a library, the pin `2e1cb4a`.
