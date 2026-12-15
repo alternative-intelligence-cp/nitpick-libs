@@ -20344,3 +20344,10 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **The block** is the board's first handoff block (line 18), a copy in `.internal/landing/r84L/handoff46.md`. `top_13`'s three later words saved verbatim beside it: `t13_stage1_ok.txt` (823 B, `4451aea872a2b090…`), `t13_stage2_answer.txt`, `t13_stamp_fix.txt` (421 B, `b6a17fb4a976dc73…`).
 - **This seat keeps the lock** until the successor is open, then releases it (line 14 `none`, the marker removed) and says "safe to close". Every commit from `d72655e` stays local until the author decides the push.
 - **Unchanged:** nothing dispatched, nothing written in a library, the pin `84f79d41`.
+
+### Release — `nitpick-libs_46` releases the workbench lock to `nitpick-libs_47` — 2026-12-15 12:16 (shell time)
+
+- **On `top_13`'s word** that `nitpick-libs_47` is open, by the handoff written at `b308aba` (stage 3/4 boundary). Line 14 reads `none`, `_46`'s held line after "*Before:*"; `.internal/orchestrator.session` removed. The release's parent is `b308aba`.
+- **Nothing in flight:** no agent, no timer; the claims at rest as stage 2 left them (time `s2`, parse `s2`, sockets `s3`); the pin `84f79d41`. Stage 4 not started: the fuzz port is the successor's first dispatch (`top_13`).
+- **Unpushed:** every commit from `d72655e`, by the sandbox's hidden SSH key, the push with the author.
+- **This seat's tally:** about 70 calls from its opening at 11:45 to this release, no agent; context at the handoff 216,533 tokens, 0 compactions.
