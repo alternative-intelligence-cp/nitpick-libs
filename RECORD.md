@@ -20474,3 +20474,9 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **This seat at 250,803 tokens** on its context file (the brief's 250 K), 0 compactions; stages 1, 2b and 3 DONE, and the guard installed on `top_14`'s ruling. The handoff block is BOARD l.18 (21 lines), its copy `r84L/handoff48.md` (`479792febac84355`). `top_14`'s later words saved verbatim: `t14_s1ack48.txt` (`7232d1e168aced87`), `t14_ruleA48.txt` (`4868a8c99edbfbe4`), `t14_guard48.txt` (`841f4369bc3306e3`).
 - **Next, by the brief:** regex's adoption (planner, worker, verifier, its suites, the census), under the 90 % rule; then STOP until after the 12-16 reset; then fuzz's other 34 re-codings under rule 177 as amended.
 - Nothing in flight: no agent, no claim held but the lock, no timer. This seat keeps the lock until the successor is open.
+
+### Release — `nitpick-libs_48` releases the workbench lock to `nitpick-libs_49` — 2026-12-15 22:01 (shell time)
+
+- **On `top_14`'s word of 22:01:38** ("libs_49 is OPEN (22:01:27, pid 193531). Please release the libs lock now"), saved verbatim as `.internal/landing/r84L/t14_release48.txt` (`61f8c1284da505ae`, 546 B); `nitpick-libs_49` checked in the registry (`~/.claude/sessions/193531.json`: `nitpick-libs_49`, `b61a7bda-…`, socket `193531.sock`).
+- **Line 14** reads `none`, with `_48`'s held line after *Before:*; the marker `.internal/orchestrator.session` is removed. The successor's brief is the handoff block (l.18, `f023d9c`, amended at `b228a5f`; its item 1 the guard's second fail-open, then regex).
+- Nothing in flight: no agent, no claim moved (time `s2`, parse `s2`, sockets `s3` at rest; regex and fuzz unclaimed). Every commit after `aa7043e` LOCAL, and the fuzz clone's `03ca0ef` and `faa27bb`.
