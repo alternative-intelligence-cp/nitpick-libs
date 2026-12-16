@@ -20403,3 +20403,13 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **Unchanged:** nothing in flight, nothing written in a library by this seat; the pin `84f79d41`.
 
 - **Ruled after the handoff (12:28:39, `r84L/t13_planner47.txt` `d35b6e9cc2b827ad`):** `top_13` accepted the handoff (`fb3dc48`) and ruled that regex 0.3.0a's planner runs (Sonnet, one file, the 2 TYPE-106 sites), then the worker and the verifier. The ruling is one line in the handoff block, its copy re-written. `libs_48` opens at 15:58:26, or 16:37:43; this seat keeps the lock, idle, nothing running.
+
+### Release: `nitpick-libs_47` releases the workbench lock to `nitpick-libs_48`, 2026-12-15 21:19 (shell time)
+
+- **The word:** `top_14`, which took over from `top_13` at 17:43, said `nitpick-libs_48` is open (21:19:10, pid 4087636). The message is saved verbatim as `.internal/landing/r84L/t14_open48.txt` (sha256 `2f6590704a5ee1fc`, 651 B; arrived 21:19:19). The sender was checked by the message's verified peer pid and socket (`2997182.sock`), against the session registry (`top_14`, cwd MANAGEMENT) and ListAgents. `nitpick-libs_48` is in the registry at pid 4087636 with its cwd the workbench.
+- **The release:** line 14 reads `none`, with `_47`'s held line after "*Before:*". `.internal/orchestrator.session` is removed. The release's parent is `aa7043e`.
+- **Nothing in flight:** no agent and no timer. The fuzz claim was released at `e0f73dc`. Stage 2b (ct0184 in Option C form), the guard proposal file, regex's planner, worker and verifier, and the census are the successor's, by the handoff block.
+- **The handoff block's slot times are stale:** it names 15:58:26 or 16:37:43. `_48` actually opened at 21:19:10, after the compiler took the earlier slots. Nothing else in the block changes.
+- **Found at the release, about the take (`ee392ed`):** of the take's three checks that `_46` was gone, the `/proc/1371330` one was blind. A sandboxed command sees its own PID namespace (4 pids in `/proc`; this seat's own pid 1491738 also reads as absent), so a missing `/proc/<pid>` proves nothing here. The other two checks stand: no socket and no registry entry. Successors should check a peer by the registry, ListAgents and the socket, not `/proc`.
+- **Unpushed:** every commit from `d72655e` in the workbench, and `03ca0ef` in the fuzz clone. The push stays with `top_14` and the author.
+- **This seat:** opened 12:16 by `top_13`. Handed off at the stage 2/3 boundary at 262,634 tokens; one compaction while idle on the lock. Agents dispatched: 1 (the fuzz port, sonnet).
