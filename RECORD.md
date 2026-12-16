@@ -20771,3 +20771,32 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - **Its stop rules:** a block differing beyond those two readings, or a compiler fault.
 - **Why now:** the plan verifier's PASS (above); the brief's item 1. **Before it:** `weekly_all` 77 % at 00:20:56, the log's latest, below 90; 127 GiB available; no other agent of this seat's (W-24).
 - **Then:** w2 for steps 3–4 (CI and the prose, two commits), and w3 for steps 5–7 (the suites, the old pin's word, the census against §4, the record). After them, the final verifier.
+
+### Regex 0.3.0a — worker 1 DONE, steps 0–2x in three commits; the decisions NOT written, a dispatch error of this seat's: RX-002 broken in two commits; the choice to `top_14` — 2026-12-16 01:08 (shell time)
+
+- **report `s1-nregex-0.3.0a-w1-0052`: DONE** (`claude-sonnet-5-5`, 13.75 min, 31 tool uses, 147,287 tokens). Its three commits are LOCAL:
+  - `ea8dfc4` (step 1, 4 files: the three probes and `vec_unit`, at the old pin);
+  - `3895f1b` (step 2, 10 files: the pin moves);
+  - `1ce1597` (step 2x, 6 files: the four crossings under their checks, S-26, the three units, `parse_run`).
+  - **The blocks:**
+    - 0a, 0b and 0c are SAME, with 0c 347/347 GREEN at `c9baa9e` in 316.7 s; block 1 is SAME, 7/7, and 347/347 at the old pin on step 1's tree;
+    - block 2 is SAME beyond the stray `:` finding: the five outside reports are exactly `bytes.npk` 174:28, 174:39, 217:39, 442:51 and `parse.npk` 1550:47, and the census is 189/66/123;
+    - block 2x is SAME: 192/158/34, 0 outside the fixtures, 0 locks; block 2y gives 50 ×3 and 94 ×3;
+    - the budget probe: a consumer's `NITPICK-REACH-002` for `OutOfBounds` is the same with the checks and without, so no arm is added.
+  - **Its judgment:** `step2.py` and `step2x.py` match §1.6 and Addendum E row by row, and `parse_run`'s diff touches only `pat`.
+  - **What it did with the findings:**
+    - (d) `probe12b`'s comment reads `// <-- NITPICK-TYPE-117 (PD-194, rule 177; was NITPICK-BORROW-009 at 950bb1d)`;
+    - (e) R-10 states no swap, and R-5 has the only note;
+    - (f) RX-061's condition (2) is written as one line under regex's open question E1 (`meta/OPEN_QUESTIONS.md` l.981).
+- **Checked here (01:07):**
+  - regex is at `1ce1597`, 6 ahead, and its one unstaged change is the title, `— RUNNING (since 2026-12-16, s1)`;
+  - each commit's parent is the step before, with Randy's identity and this seat's two trailers, and the file lists are as reported;
+  - `check_record` gives `[no-report]` only, and `check_refs` gives all clean;
+  - l.981's line and `probe12b` l.66's comment read as reported.
+- **Its two items for the author, both this seat's to settle:**
+  1. **The decisions were not written, and that is this seat's dispatch error.** The plan's step 4 item 6 puts each decision in its own step's commit, under RX numbers the dispatching seat names. A dispatch naming none is BLOCKED. w1's dispatch named none, so the worker committed without `meta/DECISIONS.md` and flagged it instead of stopping.
+     - **RX-002 is broken in two commits:** `3895f1b` amends `SAFETY.md` l.757 and `ENGINES.md` R-5 (PD-196), and `1ce1597` writes S-26 (PD-198, PD-200, PD-201), each without its decision.
+     - **The numbers, named here:** the highest is RX-248, so PD-191 … PD-201 become **RX-249 … RX-259** in PD order (none struck).
+     - The way to mend it, (A) a catch-up commit or (B) the three local commits rebuilt, is put to `top_14`, with (B) recommended.
+  2. **A factual slip in `step2.py`'s text:** regex's open question E1 and the new fixture's header say R-5 *and R-10* draw a `Cache` with swapped fields. R-10 draws no swap, so the text should name R-5 alone. It is new text from this subcycle and is corrected wherever the decisions are mended.
+- **Nothing is dispatched until `top_14` answers.**
