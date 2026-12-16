@@ -20861,3 +20861,16 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - The intermediate commits keep the nine findings, named in their bodies.
   - **Finding for the playbook (this seat's):** a plan that numbers decisions after its text is written leaves every step commit `defined-uncited` until the renumbering. Better: name the RX numbers in the dispatch, and have each step's text cite its RX, not its PD.
 - **The worker's slip:** one early command began `cd <repo> 2>/dev/null`. It relied on nothing from it, and every later command used absolute paths or `git -C`. Recorded (`no-cd-into-library-repos`).
+
+### Regex 0.3.0a — worker 2 dispatched: steps 3–4, RX-255 and RX-257, and the renumbering — 2026-12-16 01:26 (shell time)
+
+- **dispatch `s1-nregex-0.3.0a-w2-0125`** (`npk:worker`, `sonnet`, named) on `95537e9`, TREE dirty (the title alone). Its text is `.internal/landing/r84L/dispatch_s1_0.3.0a_w2_51.txt` (`41370907319aa7ed`, 22 lines), written after reading the plan's step 3 and step 4 whole (this seat's rule since `top_14`'s word).
+  - **Its run:** steps 3 (CI pinned, the LLVM asset held to its digest) and 4 (the prose), two commits, then stop. RX-255 (PD-197) goes in step 3 and RX-257 (PD-199) in step 4.
+  - **The renumbering, as ruled above:**
+    - every PD-191 … PD-201 label outside `meta/roadmap/` becomes its RX number in step 4, with line counts kept and `DECISIONS.md`'s provenance clauses staying;
+    - step 3 writes RX-255 where its text says PD-197;
+    - the cycle README's row names RX-249 … RX-259, each written out;
+    - `check_refs` gives the nine known findings before step 3's commit and is CLEAN before step 4's, or step 4 is not committed.
+  - **The dates:** a note written today says 2026-12-16, not the plan's 2026-12-15. The LLVM asset's evidence keeps its own date.
+- **Before it:** `weekly_all` 77 % at 00:20:56, the log's latest; no other agent of this seat's (W-24).
+- **This seat hands off at worker 2's filed report** (`top_14`'s word). `libs_52` opens at the 03:30:58 or 03:49:33 roll-off. Its items are worker 3 (steps 5–7) and the final verifier.
