@@ -20756,3 +20756,18 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - the old-pin TYPE-007 at 198:10 and 207:10 is in `x6.txt`.
   - The evidence is copied to `.internal/landing/r84L/pv51b/` (sums OK; the scratch trees left out), with the two census outputs under `census/` (`SHA256SUMS` `cdc5cf555c3a5325`).
 - **Next:** the workers, a fresh Sonnet per run of steps (time's form): w1 steps 0–2x (three commits), w2 steps 3–4 (two), w3 steps 5–7 (the suites, the old pin's word, the record). w1 carries RX-061's condition (2) and the findings above.
+
+### Regex 0.3.0a — worker 1 dispatched: steps 0–2x — 2026-12-16 00:52 (shell time)
+
+- **dispatch `s1-nregex-0.3.0a-w1-0052`** (`npk:worker`, `sonnet`, named: `agents/worker.md` says `model: inherit`) on `4cf9243`, TOOLCHAIN `84f79d41`, the old pin `c9baa9e`, TREE clean. Its text is `.internal/landing/r84L/dispatch_s1_0.3.0a_w1_51.txt` (`909c07a5dd84f0f0`, 22 lines).
+  - **Its run:** steps 0, 1, 2 and 2x (block 2y included), three commits (steps 1, 2, 2x), then stop. The plan's title goes to `RUNNING (…)`, unstaged.
+  - **It carries the plan verifier's findings:**
+    - block 1's missing `mkdir`;
+    - `# expect 2`'s stray `:`, judged by its sites;
+    - `# expect 2y`'s label, judged by its exits;
+    - `probe12b`'s stale `BORROW-009` comment, re-worded in step 2's commit;
+    - `ENGINES.md` R-10, which states no swap, so R-5 gets the only note.
+  - **It carries RX-061's condition (2), owed and absent from the plan:** one line in regex's 0.7.0 engine question, in the commit that writes it: the search path must not call `bytes_extend` unless `Bytes`' invariant holds.
+  - **Its stop rules:** a block differing beyond those two readings, or a compiler fault.
+- **Why now:** the plan verifier's PASS (above); the brief's item 1. **Before it:** `weekly_all` 77 % at 00:20:56, the log's latest, below 90; 127 GiB available; no other agent of this seat's (W-24).
+- **Then:** w2 for steps 3–4 (CI and the prose, two commits), and w3 for steps 5–7 (the suites, the old pin's word, the census against §4, the record). After them, the final verifier.
