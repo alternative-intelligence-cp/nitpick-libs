@@ -20800,3 +20800,25 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
      - The way to mend it, (A) a catch-up commit or (B) the three local commits rebuilt, is put to `top_14`, with (B) recommended.
   2. **A factual slip in `step2.py`'s text:** regex's open question E1 and the new fixture's header say R-5 *and R-10* draw a `Cache` with swapped fields. R-10 draws no swap, so the text should name R-5 alone. It is new text from this subcycle and is corrected wherever the decisions are mended.
 - **Nothing is dispatched until `top_14` answers.**
+
+### Regex 0.3.0a — (B) RULED by `top_14`: the three local commits rebuilt with their decisions; the rebuild worker dispatched — 2026-12-16 01:10 (shell time)
+
+- **`top_14`'s word of 01:08:13**, saved verbatim as `.internal/landing/r84L/t14_rebuildB51.txt` (1,624 B, `2826382dadab54f4…`, msg `a214ee48…`):
+  - **(B) RULED:** rebuild `ea8dfc4`, `3895f1b` and `1ce1597` onto `4cf9243`, each with its step's decisions (step 1: PD-192, 193; step 2: PD-191, 194, 195, 196; step 2x: PD-198, 200, 201), numbered RX-249 … RX-259 in PD order, and fix the R-10 slip in the same pass. *Why:* nothing is pushed, so the history can still say what RX-002 and the plan require, and a catch-up commit would leave two commits breaking the rule for good.
+  - **Its conditions:**
+    - (1) the checks, from command output: the new tip's tree equals `1ce1597`'s plus `DECISIONS.md` and the R-10 fix, by a quoted `git diff --stat`; each new commit holds only its step's files plus `DECISIONS.md`; the new tip's census and suite equal `1ce1597`'s;
+    - (2) the backup branch at the old tip stays until the author's push of this work;
+    - (3) this seat's error is recorded (above, at `ecac0bb`), and **from now on this seat reads the plan's dispatch rules before writing a dispatch.**
+  - It also asks for the hand-off to be planned now, so the final verifier lands in a fresh seat if need be.
+- **dispatch `s1-nregex-0.3.0a-rebuild-0110`** (`npk:worker`, `sonnet`, named) on `1ce1597`, TREE dirty (the title alone). Its text is `.internal/landing/r84L/dispatch_s1_0.3.0a_rebuild51.txt` (`b31211364e8f30e1`, 33 lines), written after reading the plan's §2 table and step 4 item 6, and `ENGINES.md` R-5 and R-10.
+  - **The procedure:**
+    1. census and suite at `84f79d41` on `1ce1597` first;
+    2. the branch `backup/0.3.0a-w1-1ce1597`;
+    3. `git switch --detach 4cf9243`;
+    4. per old commit, `cherry-pick --no-commit`, then the step's decisions (and the R-10 fix at step 2), staging exactly the old files plus `DECISIONS.md`, with the old message and a paragraph added;
+    5. `main` moved by `git branch -f` and `git switch`;
+    6. the checks as `top_14` gave them, with census and suite compared to step 1's.
+  - **Never:** `reset --hard`, `rebase -i`, deleting a branch or a commit.
+  - **The R-10 slip, as `ENGINES.md` reads:** R-10's `Cache` HOLDS the two sets, and R-5's RX-161 note draws the SWAP through it. Every hit in step 2's files that gives the swap to R-10 is re-worded, each file keeping its line count. **This seat's reading of "step2.py's text":** the text `step2.py` wrote, that is open question E1 and the fixture's header. `step2.py` itself is left as committed, as the plan's record, and step 2's commit body says the text was corrected after it ran. Put to `top_14` with this entry.
+- **Before it:** `weekly_all` 77 % at 00:20:56, the log's latest; no other agent of this seat's (W-24).
+- **The hand-off, planned (this seat at about 205 K):** this seat files the rebuild, worker 2 (steps 3–4, RX-255 and RX-257) and worker 3 (steps 5–7). It hands off at worker 3's filed report, and the final verifier is the successor's first item. If the context runs faster, the hand-off comes at worker 2's filed report instead.
