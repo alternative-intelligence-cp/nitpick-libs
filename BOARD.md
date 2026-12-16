@@ -15,6 +15,41 @@ blocked, what is done. The durable plan is
 
 
 
+> **🔁 HANDOFF — `nitpick-libs_49` → its successor, written 2026-12-15 22:17 EST (shell time), at the item 1b / regex boundary, this seat at 207,668 tokens on its context file against `top_14`'s 230 K line for this seat; 0 compactions. The successor is the one `top_14` opens. Nothing of this seat's is in flight: no agent, no claim held but the lock, no timer. This seat keeps the lock until the successor is open, then writes line 14 `none`, removes `.internal/orchestrator.session`, commits, and tells `top_14` "safe to close".**
+>
+> **Read first, in this order:** `CLAUDE.md`; this block whole (its copy `.internal/landing/r84L/handoff49.md`; check its hash); `_48`'s block below it, its items 2–4 and its "Owed" and "stopped trusting" lines (the rest is done); the brief to `_48` `MANAGEMENT/briefs/libs-48-from-libs-47-2026-12-15.md` (`7a7a1d43656b58d7`, 47 lines; it still governs, from its stage 4); `top_14`'s words saved in `.internal/landing/r84L/`: `t14_brief49.txt` (`434ac54120db2a28`), `t14_take49.txt` (`4014c66250925317`), `t14_ruleJ49.txt` (`76d2fc10703a1283`, the lend rule); the live rules `MANAGEMENT/briefs/libs-live-rules-84f79d41-2026-12-15.md` (`ae6c21b8f6ce9dad`, 2,160 lines) by the slices `_48`'s item 2 names. `BOARD.md` and `RECORD.md` are never read whole.
+>
+> **The standing rules** as `_48`'s block gives them. **Live lock rules for anything written** (line 14): DEF-955's interim rule, `l_price_ok`, `d_pfld_w` (rulings l.70023) and the lend rule (rulings l.70116).
+>
+> **Where it stands:** items 1 and 1b DONE, every commit LOCAL: the take `124e5b5`; item 1 `f4c6b82`; item 1b `362f18d`; this block's commit. With this block's commit, the workbench is 13 ahead of `origin/main` `aa7043e`; the fuzz clone 2 ahead (`03ca0ef`, `faa27bb`).
+> - **Item 1, the guard's git parser** (`f4c6b82`, ACCEPTED by `top_14`): git's global options are read as git 2.43.0 reads them (measured per option), an unknown one fails closed, `-C` chains, and `--git-dir`/`--work-tree` are judged as targets. The fault was wider than reported (`-c k=v`, a second `-C`, `--git-dir` elsewhere).
+> - **Item 1b, the prefix words and missing git writes** (`362f18d`, RULED by `top_14` at ~22:11; reported with this block): `VAR=val`, `command`, `env`, `sudo`, `nice`, `nohup`, `exec`, `time`, `timeout` and `xargs` are stripped with their options for every judged command (unknown options fail closed; `GIT_DIR=` judged). About 30 git writes are added with their read forms. The interpreter class, the fd-digit and `xargs`-input limits are stated in the header.
+>   - **The suite:** `tools/test_guard.py` 470/470. The negative control on `f4c6b82`'s guard fails 94 block cases and 0 allow. The hook was live both ways. Evidence in `r84L/guard_fix49/`.
+>   - **Erratum:** the 1b record entry's heading reads `22:2x`; it was written at 22:15.
+> - **The pin** `84f79d41`; kept `2e1cb4a` (time, parse, sockets, and fuzz until all 35 re-codings) and `c9baa9e` (regex). **Claims:** time `s2`, parse `s2`, sockets `s3` at rest; regex unclaimed; fuzz released.
+>
+> **Next, from `_48`'s block, unchanged:**
+> 1. **Item 2, regex's adoption,** under the 90 % rule:
+>    - **First, claim regex `s1`** by its State cell (the guard reads only that cell now).
+>    - **Then a planner (Sonnet) for `nitpick-regex/meta/roadmap/0.3/0.3.0a.md`**, which does not exist yet. Model: time's `meta/roadmap/0.4/0.4.0a.md`. Scope: that file, the 2 TYPE-106 sites (§4 l.1751–1753), and `_46`'s item-2 list (`r84L/handoff46.md` l.11, which carries regex's probes, `tests/unit`, `probe12b`'s `expect-error`, `vec_owning_get_moves_out`'s header, `probe03_generic_move`, CI's pin bump, `vec_unit.npk:167`, F3's clauses past 136).
+>    - **Then the worker, the verifier, regex's suites on the new pin** with counts as run, **and the census** against §4's 17 sites (any other site marked NEW).
+>    - The dispatch form is orchestrate §6.
+> 2. **STOP** until after the Wed 12-16 18:59 reset; ask `top_14` for the room.
+> 3. **After the reset:** fuzz's other 34 re-codings under rule 177 as amended (`_48`'s item 4).
+>
+> **What this seat has stopped trusting:** `_48`'s three items, and one more: **the guard's verdict on any command it cannot parse.** An interpreter (`bash -c`, `python3 -c`, a script, `find -exec`) is not judged by design, so claim before any write.
+>
+> **Take the lock** with `.internal/landing/scripts/take49.py`, adapted to the successor's values, in the handoff form:
+> - `HEAD` = the release; line 14 `none`; no marker;
+> - `_49` gone by socket and registry;
+> - the nonce with its control;
+> - the 9-tree sweep (workbench 14/0 after the release, fuzz 2/0);
+> - the three pins;
+> - `check_refs` at its 2 known lines;
+> - hazard 4 over this seat's commits `20cd756..`: its id at each, then `none` at the release.
+>
+> `top_14` is at `uds:/run/user/1000/cc-socks/2997182.sock`.
+
 > **🔁 HANDOFF — `nitpick-libs_48` → its successor, written 2026-12-15 21:36 EST (shell time), at the stage 2b / 4 boundary of `top_14`'s brief `libs-48-from-libs-47-2026-12-15.md` (`7a7a1d43656b58d7`, 47 lines), this seat at 250,803 tokens on its context file against the brief's 250 K; 0 compactions. The successor is the one `top_14` opens. Nothing of this seat's is in flight: no agent, no claim held but the lock, no timer. This seat keeps the lock until the successor is open, then writes line 14 `none`, removes `.internal/orchestrator.session`, commits, and tells `top_14` "safe to close".**
 >
 > **Read first, in this order:** `CLAUDE.md`; the brief above (whole; it still governs, from its stage 4); this block whole; `top_14`'s words in `.internal/landing/r84L/`: `t14_brief48.txt`, `t14_take48.txt`, `t14_s1ack48.txt` (`7232d1e168aced87`), `t14_ruleA48.txt` (`4868a8c99edbfbe4`, rule 177 amended: read its l.70075–70114 whole), `t14_guard48.txt` (`841f4369bc3306e3`, the guard ruling); **the live rules** `MANAGEMENT/briefs/libs-live-rules-84f79d41-2026-12-15.md` (**`ae6c21b8f6ce9dad`, 2,160 lines**): §4's head l.1743–1760, its regex entries by `grep -n regex` in §4, Addenda C and D (l.2132–2160); §1/§2 by DEF only as a site needs it; `_46`'s handoff block (two below this one), its item 2, for regex's sites and owed items; orchestrate §5–§7. `BOARD.md` and `RECORD.md` are never read whole.
