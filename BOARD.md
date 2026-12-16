@@ -34,7 +34,7 @@ blocked, what is done. The durable plan is
 >    - the record names the rebuild (this seat's dispatch error, `top_14`'s (B), the backup branch), the R-10 fix with its three hits, the PD → RX renumbering, and the nine transient `defined-uncited` at `7ddb060` … `a9f0faa`;
 >    - worker 2's leftovers: `BUILD.md` l.761, `harness/baseline/README.md` l.72, `ROADMAP.md`'s 0.3 row, and §1.9's "one hunk" claim;
 >    - the decisions are RX-249 … RX-259, which the record cites.
-> 2. **The final verifier** (`npk:verifier`, by its definition) with worker 3's harness line; then report to `top_14`. Pushing is `top_14`'s and the author's word, never this seat's.
+> 2. **The final verifier** (`npk:verifier`, by its definition) with worker 3's harness line, **noting one plan inaccuracy** (`top_14`): the plan's §1.9 says `parse_decl.npk` has "one hunk in `p_parse_import`" from `c9baa9e` to `84f79d41`, where about 30 hunks (354 lines) differ; the hunk that bears on the harness is `p_parse_import`'s. Then report to `top_14`. Pushing is `top_14`'s and the author's word, never this seat's.
 > 3. **STOP** until after the Wed 12-16 18:59 reset; ask `top_14` for the room.
 > 4. **After the reset:** fuzz's 34 re-codings under rule 177 as amended (`_48`'s item 4).
 >

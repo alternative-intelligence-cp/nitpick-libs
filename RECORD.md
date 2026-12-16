@@ -20891,3 +20891,13 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - `bytes.npk`'s diff is 3/3 lines, all comments; `lexical.py`'s 7 added lines sit inside its module docstring; `treecheck.py` has 2 comment lines; `probe12` gains 4 comment lines and has no `expect-error-at`; no other `.npk` changed its line count;
   - RX-255 and RX-257 are in `DECISIONS.md`.
 - **This seat hands off now,** at 301,524 tokens on its context file, past the ~250 K mark, with 0 compactions. The block is on BOARD l.18; its copy is `r84L/handoff51.md`.
+
+### The hand-off accepted by `top_14`; this seat holds the lock IDLE until `libs_52` opens at about 03:32; §1.9's "one hunk" recorded as a plan inaccuracy — 2026-12-16 01:32 (shell time)
+
+- **`top_14`'s word**, saved verbatim as `.internal/landing/r84L/t14_idle51.txt`:
+  - worker 2 and the hand-off are accepted;
+  - the seat caps are full until 03:30:58 (38 in 24 h; 03:03 goes to `side_42`), so **`libs_52` opens at about 03:32**;
+  - hold the lock IDLE until then, with nothing dispatched;
+  - **the plan's §1.9 "one hunk" claim goes in the record as a plan inaccuracy for the final verifier to note.**
+- **The inaccuracy:** `0.3.0a.md` §1.9 says `parse_decl.npk` has "one hunk in `p_parse_import`" between `c9baa9e` and `84f79d41`. Worker 2 counted about 30 hunks (354 lines). The one that bears on the harness's `use` reading is `p_parse_import`'s, and worker 2 wrote its harness note narrowly to that hunk.
+- **Next step 2 of the hand-off block now names it** for the final verifier. The copy `r84L/handoff51.md` is re-written to match, `7857b0458f7a608f`, 28 lines.
