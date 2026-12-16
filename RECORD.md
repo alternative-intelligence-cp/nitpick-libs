@@ -20662,3 +20662,19 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **Compactions:** 0 at this take.
 
   Nothing is dispatched, nothing is written in a library; the pin stays `84f79d41`, the claims at rest (regex `s1` CLAIMED for 0.3.0a, time `s2`, parse `s2`, sockets `s3`; fuzz released). Next: item 1, regex 0.3.0a's plan verifier on `423bda7`.
+
+### Regex 0.3.0a — the plan verifier dispatched on the amend `423bda7` — 2026-12-16 00:36 (shell time)
+
+- **dispatch `s1-nregex-0.3.0a-verify-0036`** (`npk:verifier`, `sonnet`) on `423bda7` (`0.3.0a.md` `52abd646b7ef9296`, 863 lines), TOOLCHAIN `84f79d41`, the old pin `c9baa9e`; its text `.internal/landing/r84L/dispatch_s1_0.3.0a_pv51.txt` (`248ca25ae9014f8a`, 25 lines), the template's lines only. **Why now:** `top_14`'s order (the brief, `t14_brief51.txt`): the plan verifier FIRST, from a fresh seat, before any worker. Its nine checks:
+  - (1) the hygiene: regex clean at `423bda7`, a plan-only commit, `check_refs`, `check_record` `[no-report]`;
+  - (2) the scripts' tree: `git archive 423bda7` with steps 1, 2, 2x, 3 and 4 applied by the plan's own blocks and scripts, each block against its expect (the amend's 355/355 ran on a hand-applied tree);
+  - (3) the four crossings (`bytes.npk` 177:28, 177:56, 225:39, 453:51) against Addendum E's four conditions, by line: 16 verdicts;
+  - (4) RX-061's condition (1), as `top_14` ruled it: each new branch unreachable while `Bytes`' invariant holds, every constructor and field write cited; and whether the plan carries condition (2)'s line for 0.7.0's engine question;
+  - (5) the units' mutation control (50 without the checks, 94 with), re-run, with what each exit means;
+  - (6) PD-194, PD-196 and PD-198 against their rulings;
+  - (7) the end state at `84f79d41`: the harness in the background against 355/355 GREEN, 4 PENDING; the census against 158/34 from `census50`'s old-pin outputs; step 6's old-pin word if under ten minutes;
+  - (8) the design rules: `Mutex`/`RwLock` 0, every `=>! wild` in the tree;
+  - (9) worker-readiness, as findings.
+- **Evidence** only under this seat's scratchpad `pv51/`, with `SHA256SUMS`; it is copied to `r84L/` with the filing. It writes nothing in any repository.
+- **Before it:** `weekly_all` 77 % at 00:20:56 (the log's latest), below 90; 126 GiB available; no other agent of this seat's (W-24). **Expect an hour or so:** it runs the full harness at the new pin on its own tree.
+- **On PASS:** the workers, a fresh Sonnet per run of steps (time's form), carrying RX-061's condition (2) if the plan lacks it. **On FAIL:** the planner is re-dispatched with the FAIL text in `NOTES`.
