@@ -20710,3 +20710,49 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **dispatch `s1-nregex-0.3.0a-verify-0040`** (`npk:verifier`, `sonnet` by its definition) on `4cf9243`, TOOLCHAIN `84f79d41`, the old pin `c9baa9e`. Its text is `.internal/landing/r84L/dispatch_s1_0.3.0a_pv51b.txt` (`665b36aea05fc8f0`, 25 lines): the first dispatch's nine checks whole, with four lines changed (the commit, the digest, the hygiene's ancestry, the evidence directory `pv51b/`).
   - **Before it:** `weekly_all` 77 % at 00:20:56, the log's latest; no other agent of this seat's (W-24).
   - **Expect an hour or so.**
+
+### Regex 0.3.0a — the plan verifier PASSES on `4cf9243`: the four crossings hold Addendum E's four conditions, 16 of 16; RX-061's condition (1) discharged; 355/355 GREEN on the scripts' tree — 2026-12-16 00:52 (shell time)
+
+- **report `s1-nregex-0.3.0a-verify-0040`: `VERIFY nitpick-regex 0.3.0a PASS`** (`sonnet`, 9.8 min, 45 tool uses, 159,094 tokens). Its nine checks:
+  - **(1) the hygiene** holds: `4cf9243` ← `423bda7` ← `1adc7b3`, 3 ahead, plan-only, both trailers, `66e1465003f5bf58`, 865 lines; `check_refs` 0; `check_record` `[no-report]` only.
+  - **(2) the scripts' tree** (`git archive 4cf9243`, blocks 1, 2, 2x, 2y and 5 run verbatim): each matches its expect but three lines, which are findings, not defects (below). Steps 3 and 4 have no script and were not applied.
+  - **(3) the crossings, 16 of 16:** each check is one line directly above its crossing, with only comments between; each fails closed through `drop vec_oob(…)`, which calls nothing and traps `OutOfBounds` by D-070; each crossing is inline; S-26's rows 1–3 name the checks, and each site's unit measured 94.
+    - 177:28 and 177:56 (`mcpy`, headers `bigger` and `b.buf`) sit under l.176, inside `if (b.len > 0)`;
+    - 225:39 (`#ptr_add` inside `mcpy`, header `b.buf`; `src.ptr` uses its own `.len`) sits under l.224, with `bytes_reserve` above the check;
+    - 453:51 (`string_from_bytes`, header `b.buf`) sits under l.452. A negative count there is the builtin's own trap: 94 with the check deleted and `len` −1 (`ev4_negcount.txt`).
+  - **(4) RX-061, `top_14`'s condition (1), discharged:**
+    - the invariant is `0 <= len <= buf.len` (`len` a `limit<ListLen>`);
+    - one constructor, `bytes.npk:130` (`len: 0`, `buffer_new(n)`, n ≥ 1);
+    - four writers: `:152` (`len = 0`), `:179` (`buf = move(bigger)`, capacity never shrinks), `:208` and `:226` (each after a reserve of what it adds);
+    - no other file writes either field, a default `Bytes` is refused (ASSIGN-001, D-010), and outside the module `len` is sealed (TYPE-079) and `buf` hidden (TYPE-080);
+    - the one road left is a consumer's own `Mirror` and `=>! wild`, program code and not an input, which is how the units drive the branches;
+    - each of the three branches is dead while the invariant holds.
+    - **Condition (2) is ABSENT from the plan:** regex's open question E1 carries no line that the search path must not call `bytes_extend` unless the invariant holds, and l.206–209 and l.838 still frame it as a question for management. It goes to the worker's `NOTES`.
+  - **(5) the mutation control:** 50 ×3 with the checks deleted, 94 ×3 with them. 50 is the unit's `exit 50i32` after the corrupting call returns; 94 is `failsafe`'s `OutOfBounds` arm. The sed deletes only the check lines, and the other paths exit 49 or 50. Unit 2 drives `b.len < 0` (`len` −1).
+  - **(6) the rulings** hold:
+    - PD-196: shape 1 stays in the unit; the fixture gives TYPE-104 at 22:25 and 23:19; `SAFETY.md`'s row and an `ENGINES.md` R-5 note are written; regex's open question E1 goes to 0.7.0 naming the fixture.
+    - PD-198: `parse_run` reads `p.c.src` with no report, named a re-spelling inside D-325.
+    - PD-194: `probe12b` gives exactly TYPE-117 at 66:5. Its claim stays right, but it no longer tells a borrow-holding `Matches` from another `Iterator`, which its dated note says.
+  - **(7) the end state:** block 5 gives **355/355 in 326.6 s, GREEN, exit 0**, 0 FAIL lines, self-check 32 ok, the same 4 PENDING, `baseline`, `rx120` and `libcheck` ok, 10 tree checks.
+    - The census is 192/158/34 at `84f79d41` and 192/67/125 at `c9baa9e` (`bytes.npk` a one-way door), compare `{DIFF 10, SAME 23, NEW-ACCEPTED 92, NEW-REFUSED 1, OK-BOTH 66}`, with 0 reports outside the fixtures.
+    - `census50`'s sums verified (`68dcdf91348a2f9b`).
+    - Step 6 ran: 347/347 GREEN at `c9baa9e` on the step-1 tree.
+  - **(8) the design rules:** `Mutex`/`RwLock` 0, so the five lock rules are vacuous here. `=>! wild` in `src` is the four crossings (3 lines) plus `vec.npk`'s 9 allocator crossings, which predate this plan and are clean in the census; the probes have 33 and the units 3 (the `Mirror` crossings).
+  - **(9) findings for the workers:**
+    - block 1 has no `mkdir "$S"` and leans on step 0;
+    - `# expect 2`'s TYPE-107 line prints a stray `:` (the grep also matches `expect-error-at:`), though the sites are right;
+    - `# expect 2y` labels the directory name only;
+    - `# expect 6`'s 195:10 and 204:10 read 198:10 and 207:10 as run, three lines down from step 2x's check;
+    - `probe12b`'s `// <-- NITPICK-BORROW-009` comment is stale and no step touches it;
+    - `ENGINES.md` R-10 states no swap, so only R-5 gets a note;
+    - S-26's two never-true disjuncts have no unit, which the row says openly;
+    - each run of steps fits one Sonnet worker.
+  - **Not run:** blocks 0a–0c (the scratch cannot give the tree-clean baseline), step 3's CI block and step 4's prose.
+- **Checked here (00:50):**
+  - the evidence's `SHA256SUMS` OK, 23 lines, digest `2b2e436de23877d6` as reported;
+  - `bytes.npk` l.174–178, 218–227 and 449–454 of its scripts' tree read as the table says;
+  - `out_5.txt` reads 355/355, GREEN, exit 0, and the compare figures;
+  - the one NEW-REFUSED file, found from `c5_old.txt` and `c5_new.txt` by script, is `tests/rejection/sparseset_field_swap_refused.npk`, PD-196's fixture, as the ruling makes it;
+  - the old-pin TYPE-007 at 198:10 and 207:10 is in `x6.txt`.
+  - The evidence is copied to `.internal/landing/r84L/pv51b/` (sums OK; the scratch trees left out), with the two census outputs under `census/` (`SHA256SUMS` `cdc5cf555c3a5325`).
+- **Next:** the workers, a fresh Sonnet per run of steps (time's form): w1 steps 0–2x (three commits), w2 steps 3–4 (two), w3 steps 5–7 (the suites, the old pin's word, the record). w1 carries RX-061's condition (2) and the findings above.
