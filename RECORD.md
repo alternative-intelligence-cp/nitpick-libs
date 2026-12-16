@@ -20696,3 +20696,17 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **Before it:** `weekly_all` 77 % at 00:20:56 (the log's latest); no other agent of this seat's (W-24).
 - **Then:** the plan verifier is re-dispatched with its whole brief on the fix's commit, the new digest in place of `52abd646b7ef9296`.
 - **Corrected in this commit:** the FAIL entry's time read 00:40, written ahead of the clock. The shell read 00:38:08 at its commit, and the entry now says 00:38.
+
+### Regex 0.3.0a — the title fix DONE at `4cf9243`; the plan verifier re-dispatched on it — 2026-12-16 00:40 (shell time)
+
+- **report `s1-nregex-0.3.0a-title-0038`: DONE**, 40.6 s, 9 tool uses, 70,090 tokens. **It ran on Opus, not Sonnet:** `agents/planner.md` says `model: inherit` and this seat passed no `model`, so the entry above is wrong to say `sonnet`. Planners from this seat get `model: sonnet` from now on.
+  - `4cf9243`, LOCAL on `main`, parent `423bda7`. Line 1 ends `— PLANNED` again, and the note sits at the scope blockquote's end as `> **Amended 2026-12-16** to the rulings on PD-196, PD-198 and Q2 (423bda7).`, after a bare `>`. The file is `66e1465003f5bf58…`, 865 lines (+2).
+- **Checked here (00:39):**
+  - regex is clean, 3 ahead of its tracking ref;
+  - `4cf9243` touches only `0.3.0a.md` (+3/−1), with the configured identity and this seat's two trailers;
+  - line 1 at `423bda7` equals line 1 at `4cf9243` plus ` (AMENDED 2026-12-16 to the rulings on PD-196, PD-198 and Q2)`, compared by script;
+  - the digest and line count are as reported;
+  - `check_record` gives `[no-report]` only, and `check_refs` gives all clean.
+- **dispatch `s1-nregex-0.3.0a-verify-0040`** (`npk:verifier`, `sonnet` by its definition) on `4cf9243`, TOOLCHAIN `84f79d41`, the old pin `c9baa9e`. Its text is `.internal/landing/r84L/dispatch_s1_0.3.0a_pv51b.txt` (`665b36aea05fc8f0`, 25 lines): the first dispatch's nine checks whole, with four lines changed (the commit, the digest, the hygiene's ancestry, the evidence directory `pv51b/`).
+  - **Before it:** `weekly_all` 77 % at 00:20:56, the log's latest; no other agent of this seat's (W-24).
+  - **Expect an hour or so.**
