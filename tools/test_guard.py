@@ -21,6 +21,22 @@ def board(writer, claims):
     return f"# The board\n\n**Workbench writer:** {writer}\n\n## Stream 1 — text\n\n| # | Repository | Cycles | State | Notes |\n|---|---|---|---|---|\n{rows}\n"
 
 
+def tools_board(t1_state, t1_notes="", inflight="", regex_state="—", regex_notes="", milestones="M0 … M6"):
+    """The default board plus the live board's two other table shapes: the tools
+    table (T1 is `nitpick-fuzz`) and the in-flight table. Measured 2026-12-15 on
+    the live board: the old claimed() unlocked `nitpick-fuzz` by T1's *Before:*
+    history and `nitpick-regex` and `nitpick-tui` by prose in other rows."""
+    rows = "\n".join(
+        f"| {i} | `{name}` | 0.0 … 1.0 | {regex_state if name == 'nitpick-regex' else ('CLAIMED s1' if name == 'nitpick-time' else '—')} | {regex_notes if name == 'nitpick-regex' else ''} |"
+        for i, name in enumerate(("nitpick-regex", "nitpick-tui", "nitpick-time", "nitpick-parse", "nitpick-posix"), 1))
+    fl = f"\n## In flight\n\n| Stream | Repository | Subcycle | Agent label | Since | Model | Note |\n|---|---|---|---|---|---|---|\n{inflight}\n" if inflight else ""
+    return ("# The board\n\n**Workbench writer:** none\n\n"
+            "## Outside the streams — tools\n\n| # | Repository | Milestones | State | Notes |\n|---|---|---|---|---|\n"
+            f"| T1 | `nitpick-fuzz` | {milestones} | {t1_state} | {t1_notes} |\n\n"
+            "## Legend\n\n| State | Means |\n|---|---|\n| `CLAIMED sN` | stream N owns this repository |\n"
+            f"{fl}\n## Stream 1 — text\n\n| # | Repository | Cycles | State | Notes |\n|---|---|---|---|---|\n{rows}\n")
+
+
 def fixture(tmp: Path):
     comp = tmp / "compiler"
     for d in ("build", "meta/specs", "runtime", "src/frontend", ".internal/quickemit", "tools"):
@@ -29,7 +45,7 @@ def fixture(tmp: Path):
               ".internal/quickemit/npkc", "tools/thing.py", "src/main.npk"):
         (comp / f).write_text("x")
     libs = tmp / "libs"
-    for name in ("nitpick-tui", "nitpick-regex", "nitpick-time", "nitpick-parse"):
+    for name in ("nitpick-tui", "nitpick-regex", "nitpick-time", "nitpick-parse", "nitpick-fuzz"):
         (libs / name / ".git").mkdir(parents=True)
         (libs / name / "meta").mkdir()
         (libs / name / "src").mkdir()
@@ -70,6 +86,19 @@ def main():
         TICKED_NONE = board("`none` — released by `sess-A` today", {"nitpick-tui", "nitpick-regex"})
         BARE_ID = board("sess-A since today", {"nitpick-tui", "nitpick-regex"})
         LONGER_ID = board("`sess-AB` since today", {"nitpick-tui", "nitpick-regex"})
+
+        # T1's live shape (2026-12-15): the State cell is dated prose, the history
+        # after *Before:* names `CLAIMED orchestrator`, and a code span holds `||`.
+        HIST = "**2026-12-15 12:25, `nitpick-libs_47`: the port DONE at `03ca0ef`** … *Before:* `CLAIMED orchestrator` — M11 COMPLETE"
+        FUZZ_HISTORY = tools_board(HIST, "`5 < || dbl` is 10 here")
+        FUZZ_CLAIMED = tools_board("**`CLAIMED T1` 2026-12-15 by `nitpick-libs_48`** for one item; " + HIST, "`5 < || dbl` is 10 here")
+        FUZZ_PIPE_BEFORE = tools_board("`CLAIMED T1`", milestones="`a || b` then M6")
+        FUZZ_PIPE_BEFORE_FREE = tools_board("— at rest", milestones="`a || b` then M6")
+        FUZZ_STRUCK = tools_board("~~`CLAIMED T1`~~ released 12-15", "")
+        FUZZ_INFLIGHT_ONLY = tools_board(HIST, "", inflight="| T1 | `nitpick-fuzz` | **CLAIMED 2026-12-15 12:22 by `nitpick-libs_47`** | t1-x | 12:22 | sonnet | |")
+        REGEX_NOTES = tools_board(HIST, "", regex_state="**at rest since 2026-10-21**", regex_notes="once `CLAIMED s1`; *Before:* CLAIMED")
+        REGEX_INFLIGHT_PROSE = tools_board(HIST, "", inflight="| s1 | `nitpick-regex` | **RECONCILED 11:50: `CLAIMED s2`, `nitpick-time`** | | | | |")
+        FZ, RG = f"{L}/nitpick-fuzz", f"{L}/nitpick-regex"
 
         # (label, board text, session, tool, project, cwd, payload, should_block)
         B, S = DEFAULT, "sess-A"
@@ -175,6 +204,23 @@ def main():
             ("writer", NAMED, "sess-B", "Bash", L, L, "echo x > nitpick-regex/src/a.npk", False),
             ("writer", NAMED, "sess-B", "Bash", L, L, "mkdir -p .internal && touch .internal/x", True),
             ("writer", NAMED, "sess-B", "Bash", L, L, "sed -i 's/a/b/' nitpick-regex/README.md", False),
+            # --- the claim is the State cell, nothing else (2026-12-15) ---------
+            ("claim-history", FUZZ_HISTORY, S, "Bash", L, L, "echo x > nitpick-fuzz/m11/a.npk", True),
+            ("claim-history", FUZZ_HISTORY, S, "Write", L, L, "nitpick-fuzz/PROGRESS.md", True),
+            ("claim-history", FUZZ_HISTORY, S, "Bash", L, L, "git -C nitpick-fuzz commit -am x", True),
+            ("claim-state", FUZZ_CLAIMED, S, "Bash", L, L, "echo x > nitpick-fuzz/m11/a.npk", False),
+            ("claim-state", FUZZ_CLAIMED, S, "Write", L, L, "nitpick-fuzz/PROGRESS.md", False),
+            ("claim-state", FUZZ_CLAIMED, S, "Bash", L, L, "git -C nitpick-fuzz commit -am x", False),
+            ("claim-span", FUZZ_PIPE_BEFORE, S, "Write", L, L, "nitpick-fuzz/PROGRESS.md", False),
+            ("claim-span", FUZZ_PIPE_BEFORE_FREE, S, "Write", L, L, "nitpick-fuzz/PROGRESS.md", True),
+            ("claim-struck", FUZZ_STRUCK, S, "Write", L, L, "nitpick-fuzz/PROGRESS.md", True),
+            ("claim-inflight", FUZZ_INFLIGHT_ONLY, S, "Write", L, L, "nitpick-fuzz/PROGRESS.md", True),
+            ("claim-notes", REGEX_NOTES, S, "Edit", L, L, "nitpick-regex/meta/DECISIONS.md", True),
+            ("claim-notes", REGEX_NOTES, S, "Edit", L, L, "nitpick-time/meta/DECISIONS.md", False),
+            ("claim-inflight", REGEX_INFLIGHT_PROSE, S, "Bash", L, L, "echo x > nitpick-regex/src/a.npk", True),
+            ("claim-inflight", REGEX_INFLIGHT_PROSE, S, "Bash", L, L, "echo x > nitpick-time/src/a.npk", False),
+            ("claim-own", FUZZ_HISTORY, S, "Bash", FZ, FZ, "echo x > m11/a.npk", False),
+            ("claim-own", REGEX_NOTES, S, "Bash", RG, RG, "echo x > src/a.npk", False),
             # --- only the first token is the lock ------------------------------
             ("writer-prose", PROSE_NONE, "sess-B", "Bash", L, L, "echo x > PLAYBOOK.md", True),
             ("writer-prose", PROSE_NONE, "sess-A", "Bash", L, L, "echo x > PLAYBOOK.md", False),

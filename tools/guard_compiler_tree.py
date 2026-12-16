@@ -217,9 +217,75 @@ def board_lines():
         return []
 
 
+SEP_ROW = re.compile(r"^\|\s*:?-{3,}")
+CLAIM_STATE = re.compile(r"^[\s*_`]*CLAIMED\b")
+
+
+def cells(row: str):
+    """A table row's cells: split on `|` outside backtick code spans, `\\|`
+    kept as text. A run of N backticks opens a span that only a run of
+    exactly N closes, as in CommonMark; an unclosed span runs to the row's
+    end, so a cell after it can only read as unclaimed (fails closed)."""
+    s, out, cur, span, i = row.strip(), [], [], 0, 0
+    while i < len(s):
+        ch = s[i]
+        if ch == "`":
+            j = i
+            while j < len(s) and s[j] == "`":
+                j += 1
+            span = (j - i) if span == 0 else (0 if j - i == span else span)
+            cur.append(s[i:j])
+            i = j
+            continue
+        if ch == "\\" and s[i + 1:i + 2] == "|":
+            cur.append("|")
+            i += 2
+            continue
+        if ch == "|" and span == 0:
+            out.append("".join(cur))
+            cur = []
+        else:
+            cur.append(ch)
+        i += 1
+    out.append("".join(cur))
+    if out and not out[0].strip():
+        out = out[1:]
+    if out and not out[-1].strip():
+        out = out[:-1]
+    return [c.strip() for c in out]
+
+
 def claimed(name: str, lines) -> bool:
+    """True only when a table whose header names both `Repository` and
+    `State` has a row whose Repository cell is exactly `name` in backticks
+    and whose State cell OPENS with CLAIMED (emphasis and backticks aside):
+    the Legend's `CLAIMED sN`, written by orchestrate §5 step 3. The word
+    anywhere else in a row -- a Notes cell, a *Before:* history, an
+    in-flight row -- is prose, not a claim. Measured 2026-12-15 (c469728):
+    the old test, CLAIMED anywhere in a `|` row naming the repository, read
+    `nitpick-fuzz`'s T1 history ("*Before:* `CLAIMED orchestrator`") as a
+    live claim, and `nitpick-regex` and `nitpick-tui`, both unclaimed, by
+    prose in other repositories' rows (the boards at b0509a7, 77de458,
+    c469728, e0f73dc, 4e353df and 8fe4d6b, each)."""
     tag = f"`{name}`"
-    return any(l.startswith("|") and tag in l and "CLAIMED" in l for l in lines)
+    repo_i = state_i = None
+    for k, l in enumerate(lines):
+        if not l.startswith("|"):
+            repo_i = state_i = None                # a table ends at its first non-row line
+            continue
+        if SEP_ROW.match(l):
+            continue
+        if k + 1 < len(lines) and SEP_ROW.match(lines[k + 1]):
+            hdr = cells(l)                         # a header row: where are the two columns?
+            repo_i = hdr.index("Repository") if "Repository" in hdr else None
+            state_i = hdr.index("State") if "State" in hdr else None
+            continue
+        if repo_i is None or state_i is None:
+            continue
+        c = cells(l)
+        if len(c) > max(repo_i, state_i) and c[repo_i] == tag and CLAIM_STATE.match(c[state_i]):
+            return True
+    return False
 
 
 def writer_value(lines):
