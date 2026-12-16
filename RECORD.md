@@ -20562,3 +20562,10 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - REFUSED: `command git --no-optional-locks -C <abs>/nitpick-regex commit --dry-run` and `git --no-optional-locks -C <abs>/nitpick-regex branch -D zz-…` (regex unclaimed), and `env --frobnicate git … log`, with the fail-closed message.
   - ALLOWED: `command git … -C <abs>/nitpick-time commit --dry-run` (exit 1, `HEAD` `74b6ee1` unchanged), and into unclaimed regex the reads `branch --show-current`, `log --oneline -1`, `command grep -c`, and `env LC_ALL=C git … status --short`.
 - `check_refs`: the 2 known leak lines. Commit LOCAL.
+
+### Release — `nitpick-libs_49` releases the workbench lock to `nitpick-libs_50` — 2026-12-15 23:30 (shell time)
+
+- **On `top_14`'s word of 23:29:37** ("libs_50 is OPEN (23:29:28, pid 1456566). Please release the libs lock now"), saved verbatim as `.internal/landing/r84L/t14_release49.txt` (`1ab73508d2a9d337`, 477 B); `nitpick-libs_50` checked in the registry (`~/.claude/sessions/1456566.json`: `nitpick-libs_50`, `b88f8dd5-…`, socket `1456566.sock` present).
+- **`top_14`'s acceptances, saved verbatim:** item 1 as `f4c6b82` (`t14_accept1_49.txt`, `c0b999bb5fa81c65`, 2,378 B, 22:10:38; it also ruled item 1b) and item 1b as `362f18d` (`t14_accept1b49.txt`, `563833e887b70ef0`, 918 B, 22:17:04; `top_14` re-ran the suite itself: 470/470).
+- **Line 14** reads `none`, with `_49`'s held line after *Before:*; the marker `.internal/orchestrator.session` is removed. The successor's brief is the handoff block (l.18, `0c90dde`; its copy `r84L/handoff49.md` `b7ac1b48fa5484e0`): regex's adoption next. An erratum carried there: the Item 1b entry's heading time reads "22:2x"; it was 22:15.
+- Nothing in flight: no agent, no claim moved (time `s2`, parse `s2`, sockets `s3` at rest; regex and fuzz unclaimed), no timer. `weekly_all` 75 % at 2026-12-15T23:20:42 (the log). Every commit after `aa7043e` LOCAL, and the fuzz clone's `03ca0ef` and `faa27bb`.
