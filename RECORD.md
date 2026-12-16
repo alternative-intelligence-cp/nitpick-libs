@@ -20830,3 +20830,34 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - **the hand-off is at WORKER 2's filed report,** not worker 3's. A fresh seat takes worker 3 and the final verifier, which costs one read-in and keeps the final read independent;
   - **the slots:** 03:03 is taken (`side_42`). The next 24-hour roll-offs are 03:30:58 and 03:49:33, and `libs_52` opens at whichever has passed when this seat is ready.
 - **This seat's lesson, saved to its memory** (`read-plan-dispatch-rules-before-dispatch`): read the plan's dispatch rules before any dispatch; name `model: sonnet` for planners and workers, whose definitions inherit; take every recorded time from `date`.
+
+### Regex 0.3.0a — the rebuild DONE: `7ddb060`, `1cd21e0`, `95537e9`, each with its step's decisions, RX-249 … RX-259 less 255 and 257; `top_14`'s three conditions met; `check_refs`' nine `defined-uncited`, cleared by worker 2's renumbering — 2026-12-16 01:25 (shell time)
+
+- **report `s1-nregex-0.3.0a-rebuild-0110`: DONE** (`claude-sonnet-5-5`, 13.2 min, 28 tool uses, 90,686 tokens). The three commits are LOCAL:
+  - `7ddb060` (step 1, 5 files, + RX-250, RX-251), parent `4cf9243`;
+  - `1cd21e0` (step 2, 11 files, + RX-249, RX-252 … RX-254, the R-10 fix), parent `7ddb060`;
+  - `95537e9` (step 2x, 7 files, + RX-256, RX-258, RX-259), parent `1cd21e0`.
+  - `backup/0.3.0a-w1-1ce1597` holds `1ce1597`, kept until the author's push (`top_14`'s condition 2).
+  - The old commit bodies are unchanged, plus a paragraph on the decisions numbered at the rebuild.
+- **`top_14`'s condition 1, checked here from command output (each by script):**
+  - `git diff --stat 1ce1597 main` shows 4 files: `meta/DECISIONS.md` (+74), and `meta/OPEN_QUESTIONS.md`, `tests/rejection/sparseset_field_swap_refused.npk` and `tests/unit/sparseset_alias_swap.npk`, one re-worded line each. That is 77 insertions and 3 deletions, nothing else;
+  - each new commit's files are its old commit's plus `meta/DECISIONS.md`, none missing (`comm` over the two lists), with this seat's `Claude-Session` trailer;
+  - the census at `84f79d41` (`rb_old_census.txt` against `rb_new_census.txt`) is byte-identical (`cmp`);
+  - the suite at `84f79d41` gives 355/355 at both tips, and its 516 output lines are identical with the timings stripped (`diff`, 0 lines);
+  - the branches are `main` (6 ahead) and the backup; the status shows the title alone; `check_record` gives `[no-report]` only.
+- **The R-10 slip, fixed in step 2's commit, line counts kept:**
+  - regex's open question E1 (l.980) now reads "R-10 draws the `Cache` that holds the two sets, and R-5 (its RX-161 note) draws their swap";
+  - the fixture's l.7 reads "the swap `ENGINES.md` R-5 draws (RX-161) of the `Cache` R-10 holds them in";
+  - the unit `sparseset_alias_swap.npk` l.16 is a third hit, which the dispatch had not listed. It reads "(`ENGINES.md` R-5, RX-161; R-10's `Cache` holds the sets)";
+  - `ENGINES.md` l.63 and l.91 are left, being right already. `step2.py` is left as committed, by `top_14`'s confirmed reading.
+- **Its two additions, not asked for and accepted:** RX-254's dating paragraph notes that R-10 states no swap, and an RX-249 clause says the plan's section and live-rules line numbers refer to the plan and to the workbench's live rules.
+- **The departure, ruled here:** `check_refs` is NOT clean at the three commits. It shows nine `[defined-uncited]` (RX-249 … RX-254, RX-256, RX-258, RX-259), and the worker committed anyway, reporting it openly, against its skill's "clean or no commit".
+  - **The cause is the plan's design, not the worker:** the plan wrote its text before the numbers existed, so the tree cites the plan-local labels (PD-194 … PD-198 in 17 lines of 12 files outside `meta/roadmap/` and `DECISIONS.md`), and `check_refs` counts no RX as cited from them. The plan's §2 anticipates this: "the dispatching seat renumbers at acceptance."
+  - **Ruled:** the three commits stand, since `top_14`'s conditions are met and a second rebuild for citations would be churn. **Worker 2 renumbers in step 4's commit:**
+    - every PD-191 … PD-201 label outside `meta/roadmap/` becomes its RX number, the provenance clauses in `DECISIONS.md` excepted;
+    - step 3 writes RX-255 where its text says PD-197;
+    - the cycle README's row for 0.3.0a names all eleven by number;
+    - `check_refs` must then be CLEAN.
+  - The intermediate commits keep the nine findings, named in their bodies.
+  - **Finding for the playbook (this seat's):** a plan that numbers decisions after its text is written leaves every step commit `defined-uncited` until the renumbering. Better: name the RX numbers in the dispatch, and have each step's text cite its RX, not its PD.
+- **The worker's slip:** one early command began `cd <repo> 2>/dev/null`. It relied on nothing from it, and every later command used absolute paths or `git -C`. Recorded (`no-cd-into-library-repos`).
