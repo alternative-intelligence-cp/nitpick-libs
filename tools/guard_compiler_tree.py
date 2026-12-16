@@ -39,6 +39,18 @@ applied that day in this workbench's project settings, `denyWrite` on
 `../nitpick` among them: the registry's Q-3, and PLAYBOOK.md's note of
 2026-10-09.)
 
+Two more limits, stated on top_14's ruling of 2026-12-15 (item 1b):
+- THE CLASS LIMIT: an interpreter is beyond any word parser -- `bash -c`,
+  `sh -c`, `eval`, `python3 -c`, a script, `find -exec` -- and this guard
+  does not try to parse one. Claim discipline holds those.
+- A file-descriptor digit before a redirection is read as a word:
+  `git 2>/dev/null -C <dir> commit` takes `2` for the subcommand and judges
+  nothing. Put redirections after the command.
+- Also unjudged, like an unexpanded variable: the words `xargs` reads from
+  its input, and a `GIT_DIR` exported by an earlier statement
+  (`export GIT_DIR=…; git commit`); a `GIT_DIR=…` on the command itself is
+  judged.
+
 The heredoc limit is ALSO named in the compiler refusal message itself, not
 only here. Guidance resists a temptation only where somebody is standing when
 it matters: a docstring is read by whoever edits this file, and a refusal is
@@ -79,6 +91,15 @@ GIT_WRITE = {
     "merge", "rebase", "cherry-pick", "push", "pull", "fetch", "stash",
     "clean", "rm", "mv", "apply", "am", "init", "gc", "prune", "worktree",
     "tag", "remote", "config",
+    # added 2026-12-15 on top_14's ruling (item 1b): each of these can write
+    # a ref, the index, the object store or the work tree. If in doubt, a
+    # subcommand that can write counts as a write.
+    "branch", "update-ref", "notes", "submodule", "symbolic-ref",
+    "update-index", "reflog", "replace", "sparse-checkout", "read-tree",
+    "checkout-index", "mktag", "mktree", "fast-import", "repack", "pack-refs",
+    "maintenance", "bisect", "filter-branch", "commit-graph",
+    "multi-pack-index", "prune-packed", "commit-tree", "write-tree",
+    "hash-object", "merge-file", "rerere", "unpack-objects", "index-pack",
 }
 # Several GIT_WRITE members have READ-ONLY forms, and refusing one of those is
 # a false positive -- this guard refused `git worktree list`, a read, as "a
@@ -92,10 +113,32 @@ GIT_READ_FORMS = {
     "remote": {"-v", "--verbose", "show", "get-url"},
     "tag": {"-l", "--list", "--contains", "--points-at", "--merged", "--no-merged"},
     "config": {"--get", "--get-all", "--get-regexp", "--list", "-l"},
+    "branch": {"-l", "--list", "-a", "--all", "-r", "--remotes", "-v", "-vv",
+               "--verbose", "--show-current", "--contains", "--no-contains",
+               "--merged", "--no-merged", "--points-at", "--format", "--sort"},
+    "notes": {"list", "show", "get-ref"},
+    "submodule": {"status", "summary"},
+    "reflog": {"show", "exists"},
+    "replace": {"-l", "--list"},
+    "sparse-checkout": {"list", "check-rules"},
+    "bisect": {"log", "visualize", "view"},
+    "commit-graph": {"verify"},
+    "multi-pack-index": {"verify"},
+}
+# A word that makes the subcommand write wherever it stands, even beside a
+# read form: `git branch -v -D x` deletes.
+GIT_WRITE_FLAGS = {
+    "branch": {"-d", "-D", "--delete", "-m", "-M", "--move", "-c", "-C", "--copy",
+               "-f", "--force", "-u", "--set-upstream-to", "--unset-upstream",
+               "--edit-description", "-t", "--track", "--no-track"},
+    "tag": {"-d", "--delete", "-a", "--annotate", "-s", "--sign", "-u",
+            "--local-user", "-f", "--force", "-m", "--message", "-F", "--file"},
+    "config": {"--unset", "--unset-all", "--add", "--replace-all", "--rename-section",
+               "--remove-section", "-e", "--edit"},
 }
 # Bare `git tag` and `git remote` LIST. Bare `git stash` CREATES one, so the
 # bare form is not a read for every subcommand and cannot be inferred.
-GIT_BARE_READS = {"tag", "remote"}
+GIT_BARE_READS = {"tag", "remote", "branch", "notes", "submodule", "reflog", "replace"}
 # git's GLOBAL options: the words between `git` and its subcommand. The first
 # parser took `-C` only as the word right after `git`, so any global option in
 # front of it hid both the directory and the subcommand: `git
@@ -123,8 +166,41 @@ GIT_GLOBAL_EXIT = {"--exec-path", "--html-path", "--man-path", "--info-path"}
 GIT_GLOBAL_EXIT_EQ = {"--list-cmds"}
 # These end option parsing and BECOME the command (git.c's legacy spellings).
 GIT_AS_COMMAND = {"-h": "help", "--help": "help", "-v": "version", "--version": "version"}
-# The target yielded for a git command this guard cannot read; judge() refuses it.
-UNKNOWN_GIT_OPTION = object()
+# The target yielded for a command this guard cannot read; judge() refuses it.
+UNKNOWN_OPTION = object()
+ASSIGN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=")
+# PREFIX WORDS run the command after them, so a guard that judged only the
+# first word let `command rm -rf <repo>`, `env git …`, `sudo git …` and
+# `GIT_DIR=… git commit` through (found 2026-12-15, fixed on top_14's ruling,
+# item 1b). Each is stripped, with its options and leading `VAR=val` words,
+# and the command after it is judged. Per prefix: (flags, options taking the
+# next word, long options taking `=value`, options that change directory,
+# options after which no command runs). An option not named FAILS CLOSED.
+# `xargs` adds words from its input: the words written here are judged, the
+# ones it reads are not (like an unexpanded variable).
+_SUDO_ARG = {"--user", "--group", "--close-from", "--host", "--prompt", "--role",
+             "--type", "--command-timeout", "--other-user", "--chdir"}
+_XARGS_ARG = {"--max-args", "--max-lines", "--max-procs", "--max-chars",
+              "--delimiter", "--arg-file", "--eof", "--replace"}
+PREFIXES = {
+    "command": ({"-p"}, set(), set(), set(), {"-v", "-V"}),
+    "env": ({"-i", "--ignore-environment", "-0", "--null", "-v", "--debug", "-"},
+            {"-u", "--unset", "-C", "--chdir"}, {"--unset", "--chdir"}, {"-C", "--chdir"}, set()),
+    "sudo": ({"-E", "-H", "-n", "-k", "-S", "-A", "-b", "-P", "-B", "-N", "--preserve-env",
+              "--set-home", "--non-interactive", "--reset-timestamp", "--stdin", "--askpass",
+              "--background", "--bell", "--no-update", "--preserve-groups"},
+             {"-u", "-g", "-C", "-h", "-p", "-r", "-t", "-T", "-U", "-D"} | _SUDO_ARG,
+             _SUDO_ARG | {"--preserve-env"}, {"-D", "--chdir"}, set()),
+    "nice": (set(), {"-n", "--adjustment"}, {"--adjustment"}, set(), set()),
+    "nohup": (set(), set(), set(), set(), set()),
+    "exec": ({"-c", "-l"}, {"-a"}, set(), set(), set()),
+    "time": ({"-p"}, set(), set(), set(), set()),
+    "timeout": ({"--preserve-status", "--foreground", "-v", "--verbose"},
+                {"-s", "--signal", "-k", "--kill-after"}, {"--signal", "--kill-after"}, set(), set()),
+    "xargs": ({"-0", "--null", "-r", "--no-run-if-empty", "-t", "--verbose", "-x", "--exit",
+               "-p", "--interactive", "-o", "--open-tty"},
+              {"-n", "-L", "-P", "-s", "-d", "-a", "-E", "-I"} | _XARGS_ARG, _XARGS_ARG, set(), set()),
+}
 HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1.*?^\s*\2\s*$", re.S | re.M)
 SEPARATORS = {"&&", "||", ";", ";;", "|", "|&", "&"}
 REDIRECTS = {">", ">>", "&>", "&>>"}
@@ -133,11 +209,18 @@ REDIRECTS = {">", ">>", "&>", "&>>"}
 def git_is_read(sub: str, after) -> bool:
     """True when a GIT_WRITE subcommand was invoked in one of its read forms;
     `after` is the words after the subcommand."""
+    words = {a.split("=")[0] for a in after}
+    if sub == "symbolic-ref":                  # one name reads it, two set it
+        return not ({"-d", "--delete", "-m"} & words) and sum(not a.startswith("-") for a in after) == 1
+    if sub == "hash-object":                   # writes the object only with -w
+        return "-w" not in words
+    if words & GIT_WRITE_FLAGS.get(sub, set()):
+        return False
     if sub not in GIT_READ_FORMS:
         return False
     if not after:
         return sub in GIT_BARE_READS
-    return bool(GIT_READ_FORMS[sub] & set(after))
+    return bool(GIT_READ_FORMS[sub] & words)
 
 
 def git_parse(rest):
@@ -184,15 +267,20 @@ def resolve_from(target: str, base):
     return resolve(target, base or "/")
 
 
-def git_targets(rest, eff):
+def git_targets(rest, eff, env=None):
     """Yield (target, description) for a `git` command, given the words after
-    `git`. Each `-C` changes directory from the one before (`-C ""` is a
-    no-op); a relative `--git-dir` or `--work-tree` resolves from the last
-    `-C` wherever it stands among them (both measured on git 2.43.0)."""
+    `git` and the command's own `VAR=val` words. Each `-C` changes directory
+    from the one before (`-C ""` is a no-op); a relative `--git-dir` or
+    `--work-tree` resolves from the last `-C` wherever it stands among them
+    (both measured on git 2.43.0); `GIT_DIR=` and `GIT_WORK_TREE=` stand in
+    for them when they are absent, as in git."""
     chdirs, gd, wt, sub, after, unknown = git_parse(rest)
     if unknown is not None:
-        yield UNKNOWN_GIT_OPTION, unknown
+        yield UNKNOWN_OPTION, ("git", unknown)
         return
+    env = env or {}
+    gd = gd if gd is not None else env.get("GIT_DIR")
+    wt = wt if wt is not None else env.get("GIT_WORK_TREE")
     if sub not in GIT_WRITE or git_is_read(sub, after):
         return
     d = eff
@@ -203,6 +291,86 @@ def git_targets(rest, eff):
     for opt, p in (("--git-dir", gd), ("--work-tree", wt)):
         if p is not None:
             yield resolve_from(p, d), f"a mutating git subcommand (its {opt})"
+
+
+def unwrap(seg, eff):
+    """Strip leading `VAR=val` words and PREFIXES words, with their options.
+    Returns (command words, directory, assignments, unknown): the command
+    that actually runs (empty when none does), the directory it runs in
+    (moved by `env -C`, `sudo -D`), the `VAR=val` words before it, and
+    (prefix, option) for the first option a prefix is not known to take."""
+    env, i = {}, 0
+    while True:
+        while i < len(seg) and ASSIGN.match(seg[i]):
+            k, _, v = seg[i].partition("=")
+            env[k] = v
+            i += 1
+        if i == len(seg):
+            return [], eff, env, None
+        base = os.path.basename(seg[i])
+        if base not in PREFIXES:
+            return seg[i:], eff, env, None
+        flags, takes, eqs, cds, stops = PREFIXES[base]
+        i += 1
+        while i < len(seg) and seg[i].startswith("-"):
+            a = seg[i]
+            name, eq, val = a.partition("=")
+            if a == "--":
+                i += 1
+                break
+            if a in stops:
+                return [], eff, env, None
+            if a in flags or (base == "nice" and re.fullmatch(r"-\d+", a)):
+                i += 1
+            elif a in takes:
+                if i + 1 == len(seg):
+                    return [], eff, env, None
+                if a in cds:
+                    eff = resolve_from(seg[i + 1], eff)
+                i += 2
+            elif eq and name in eqs:
+                if name in cds:
+                    eff = resolve_from(val, eff)
+                i += 1
+            elif not a.startswith("--") and len(a) > 2 and a[:2] in takes:
+                if a[:2] in cds:                   # an attached value: -n1, -I{}, -D/dir
+                    eff = resolve_from(a[2:], eff)
+                i += 1
+            elif not a.startswith("--") and len(a) > 2 and all("-" + c in flags for c in a[1:]):
+                i += 1                             # a cluster of flags: -0r
+            else:
+                return [], eff, env, (base, a)
+        if base == "timeout":                      # its duration
+            if i == len(seg):
+                return [], eff, env, None
+            i += 1
+
+
+def seg_targets(seg, eff):
+    """Yield (target, description) for every write one simple command does."""
+    core, eff, env, unknown = unwrap(seg, eff)
+    if unknown is not None:
+        yield UNKNOWN_OPTION, unknown
+        return
+    if not core:
+        return
+    base = os.path.basename(core[0])
+    args = [a for a in core[1:] if not a.startswith("-")]
+    if base in WRITE_CMDS:
+        for a in args:
+            yield resolve_from(a, eff), WRITE_CMDS[base]
+    elif base in BOTH_ENDS_CMDS:
+        for a in args:
+            yield resolve_from(a, eff), BOTH_ENDS_CMDS[base]
+    elif base in DEST_LAST_CMDS and args:
+        yield resolve_from(args[-1], eff), DEST_LAST_CMDS[base]
+    elif base in ("sed", "perl") and any(a.startswith("-") and "i" in a for a in core[1:4]):
+        for a in args:                             # the expression is not a file
+            r = resolve_from(a, eff)
+            if r and os.path.exists(r):
+                yield r, f"{base} -i"
+    elif base == "git":
+        yield from git_targets(core[1:], eff, env)
 
 
 def strip_heredocs(cmd: str) -> str:
@@ -277,23 +445,7 @@ def targets(cmd: str, cwd: str):
         # judge write commands as their arguments arrive, against the CURRENT eff
         i += 1
         if i == n or toks[i] in SEPARATORS or toks[i] in ("(", ")") or toks[i] in REDIRECTS:
-            base = os.path.basename(seg[0])
-            args = [a for a in seg[1:] if not a.startswith("-")]
-            if base in WRITE_CMDS:
-                for a in args:
-                    yield resolve(a, eff), WRITE_CMDS[base]
-            elif base in BOTH_ENDS_CMDS:
-                for a in args:
-                    yield resolve(a, eff), BOTH_ENDS_CMDS[base]
-            elif base in DEST_LAST_CMDS and args:
-                yield resolve(args[-1], eff), DEST_LAST_CMDS[base]
-            elif base in ("sed", "perl") and any(a.startswith("-") and "i" in a for a in seg[1:4]):
-                for a in args:                 # the expression is not a file
-                    r = resolve(a, eff)
-                    if r and os.path.exists(r):
-                        yield r, f"{base} -i"
-            elif base == "git":
-                yield from git_targets(seg[1:], eff)
+            yield from seg_targets(seg, eff)
     # (a trailing segment is judged by the loop above on its last token)
 
 
@@ -415,19 +567,20 @@ def repo_of(path: str):
 
 def judge(target, what, project, session_id, lines):
     """None, or (rule, reason) for a target this session may not write."""
-    if target is UNKNOWN_GIT_OPTION:
-        return "git-option", (
-            f"Refused: a git command with `{what}` before its subcommand. `{what}` "
-            "is not one of git's global options as this guard knows them "
-            "(measured on git 2.43.0), so the guard cannot tell which word is "
-            "the subcommand or which directory the command writes, and a git "
+    if target is UNKNOWN_OPTION:
+        cmd, opt = what
+        return "unknown-option", (
+            f"Refused: `{cmd} {opt} …`. `{opt}` is not an option of `{cmd}` "
+            "as this guard knows them (git's global options measured on git "
+            "2.43.0; the prefix words' from their manuals), so the guard cannot "
+            "tell which word is the command or which directory it writes, and a "
             "command it cannot read is refused rather than waved through "
-            "(unknown options fail closed: top_14's ruling of 2026-12-15). If "
-            "it is the subcommand's own option, put it after the subcommand "
-            "(`git -C <dir> log --flag`). If git really takes it before the "
-            "subcommand, add it to GIT_GLOBAL_FLAGS or GIT_GLOBAL_ARG in "
-            "tools/guard_compiler_tree.py, with a block-and-allow twin in "
-            "tools/test_guard.py.")
+            "(unknown options fail closed: top_14's rulings of 2026-12-15). If "
+            f"`{opt}` belongs to the command after `{cmd}`, put it after that "
+            "command (`git -C <dir> log --flag`). If "
+            f"`{cmd}` really takes it, add it to GIT_GLOBAL_FLAGS/GIT_GLOBAL_ARG "
+            "or PREFIXES in tools/guard_compiler_tree.py, with a block-and-allow "
+            "twin in tools/test_guard.py.")
     if target is None:
         return None
     if inside(target, COMPILER):

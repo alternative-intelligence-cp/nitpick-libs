@@ -309,6 +309,74 @@ def main():
                      "--shallow-file sh", "--exec-path=/usr/lib/git-core"):
             CASES.append(("git-each", B, S, "Bash", L, L, f"git {flag} -C nitpick-time commit -am x", True))
             CASES.append(("git-each", B, S, "Bash", L, L, f"git {flag} -C nitpick-regex commit -am x", False))
+
+        # --- item 1b (2026-12-15): prefix words, VAR=val, the missing git writes ---
+        # Each write is a twin: `{r}` unclaimed nitpick-time (block), then claimed
+        # nitpick-regex (allow). The first guard judged only the first word.
+        PREFIXED = [
+            "command rm -rf {r}/src", "command git -C {r} commit -am x", "command -p git -C {r} commit -am x",
+            "command -- rm {r}/x", "env git -C {r} commit -am x", "env -i PATH=/usr/bin rm {r}/x",
+            "env -u HOME -- rm {r}/x", "env -C {r} git commit -am x", "env --chdir={r} touch x",
+            "env - rm {r}/x", "GIT_DIR={r}/.git git commit -am x", "LC_ALL=C rm {r}/x",
+            "GIT_WORK_TREE={r} git --git-dir={r}/.git checkout -- .",
+            "sudo git -C {r} commit -am x", "sudo -u root -E rm {r}/x", "sudo -uroot -n rm {r}/x",
+            "sudo -D {r} git commit -am x", "sudo --chdir={r} git commit -am x", "sudo -n -- rm {r}/x",
+            "nice -n 10 rm {r}/x", "nice -5 git -C {r} commit -am x", "nice --adjustment=5 rm {r}/x",
+            "nohup rm -rf {r}/build", "exec -a x rm {r}/x", "time git -C {r} commit -am x",
+            "time -p rm {r}/x", "timeout 10 git -C {r} commit -am x", "timeout -s KILL 5m rm {r}/x",
+            "timeout --kill-after=5 10 rm {r}/x", "git -C {r} branch --merged | xargs git -C {r} branch -d",
+            "ls | xargs -0 -n1 rm {r}/x", "ls | xargs -r -I{{}} cp {{}} {r}/", "ls | xargs -0r rm {r}/x",
+            "ls | xargs --max-args=1 rm {r}/x", "sudo env GIT_DIR={r}/.git nice git commit -am x",
+            "env GIT_DIR={r}/.git sudo -E git commit -am x",
+        ]
+        GIT_WRITES = [
+            "branch -D x", "branch -d x", "branch -m a b", "branch -c a b", "branch newbr", "branch -v -D x",
+            "branch --set-upstream-to=origin/main", "update-ref refs/heads/x HEAD", "update-ref -d refs/heads/x",
+            "notes add -m x", "notes edit", "notes remove", "notes append -m x", "notes copy a b",
+            "notes merge x", "notes prune", "submodule update --init", "submodule add url p",
+            "submodule deinit p", "submodule sync", "submodule foreach true", "symbolic-ref HEAD refs/heads/x",
+            "symbolic-ref -d HEAD", "update-index --refresh", "reflog expire --all", "reflog delete HEAD@{{1}}",
+            "replace a b", "sparse-checkout set src", "sparse-checkout add src", "sparse-checkout init",
+            "sparse-checkout disable", "read-tree HEAD", "checkout-index -a", "mktag", "mktree",
+            "fast-import", "gc", "prune", "repack -ad", "pack-refs --all", "maintenance run",
+            "bisect start", "bisect reset", "hash-object -w x", "commit-tree HEAD^{{tree}}", "write-tree",
+            "tag -l -d v1", "config -l --unset x", "commit-graph write", "filter-branch",
+        ]
+        for w in PREFIXED + [f"git -C {{r}} {g}" for g in GIT_WRITES]:
+            CASES.append(("1b-write", B, S, "Bash", L, L, w.format(r="nitpick-time"), True))
+            CASES.append(("1b-write", B, S, "Bash", L, L, w.format(r="nitpick-regex"), False))
+        # read twins: the read forms of the same subcommands, and every read
+        # form that management and the other seats use into these repositories
+        GIT_READS = [
+            "branch", "branch -a", "branch -vv", "branch --show-current", "branch --list 'f*'",
+            "branch --sort=-committerdate", "branch --merged", "notes", "notes list", "notes show HEAD",
+            "submodule", "submodule status", "submodule summary", "symbolic-ref HEAD",
+            "symbolic-ref --short HEAD", "symbolic-ref -q HEAD", "reflog", "reflog show",
+            "replace", "replace -l", "sparse-checkout list", "bisect log", "hash-object x",
+            "commit-graph verify", "log --oneline -3", "status --short", "rev-parse HEAD",
+            "diff --stat HEAD~1", "show HEAD:README.md", "ls-files", "cat-file -p HEAD",
+        ]
+        for t in ("nitpick-time", C):
+            for g in GIT_READS:
+                CASES.append(("1b-read", B, S, "Bash", L, L, f"git --no-optional-locks -C {t} {g}", False))
+        READS = [
+            f"command grep -rn x {L}/nitpick-time", f"command grep -rn x {C}/src", "command -v git",
+            "command -V rm", "env", "env | command grep HOME", "GIT_PAGER=cat git -C nitpick-time log",
+            "GIT_DIR=../compiler/.git git log", "LC_ALL=C command grep -c x nitpick-time/README.md",
+            "sudo -n -- git -C ../compiler log", "nice -n 5 git -C ../compiler status",
+            "timeout 10 git -C ../compiler log", "time -p git -C ../compiler log",
+            "ls nitpick-time | xargs -n1 command grep -l x", "nohup git -C nitpick-time log",
+            "timeout 60 python3 tools/check_refs.py . nitpick-tui",
+        ]
+        for r in READS:
+            CASES.append(("1b-read", B, S, "Bash", L, L, r, False))
+        # a prefix's unknown option fails closed, even for a read into a claimed repo
+        for u in ("command -Z git -C nitpick-regex log", "env -S 'git -C nitpick-regex commit'",
+                  "env --frob rm nitpick-regex/x", "sudo -Z git -C nitpick-regex log",
+                  "nice -q rm nitpick-regex/x", "nohup -x rm nitpick-regex/x", "exec -Z rm nitpick-regex/x",
+                  "time -o out git -C nitpick-regex log", "timeout --frob 10 rm nitpick-regex/x",
+                  "ls | xargs --frob rm nitpick-regex/x"):
+            CASES.append(("1b-unknown", B, S, "Bash", L, L, u, True))
         fails, seen_kinds = [], {}
         for label, btext, session, tool, project, cwd, payload, should in CASES:
             (libs / "BOARD.md").write_text(btext)

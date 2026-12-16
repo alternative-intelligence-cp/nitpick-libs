@@ -20533,3 +20533,32 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - a file-descriptor digit before a redirection, read as a word: `git 2>/dev/null -C <dir> commit`.
   - To `top_14` with this entry.
 - `check_refs`: the 2 known leak lines. Commit LOCAL.
+
+### Item 1b — the guard's prefix words and missing git writes FIXED, on `top_14`'s ruling — 2026-12-15 22:2x (shell time)
+
+- **The ruling, of ~22:11** (in this seat's transcript; it accepts item 1 as `f4c6b82`): fix (a) and (b), found at item 1, before regex's planner. (c) and the interpreter class become stated limits.
+- **(a) Prefix words:** `unwrap()` strips leading `VAR=val` words and the prefix words `command`, `env`, `sudo`, `nice`, `nohup`, `exec`, `time`, `timeout` (and its duration) and `xargs`, each with its options, nested to any depth.
+  - `env -C`/`--chdir` and `sudo -D`/`--chdir` move the directory.
+  - `command -v`/`-V` run nothing.
+  - An option a prefix is not known to take FAILS CLOSED (`UNKNOWN_OPTION`, generalised from item 1's, one message for both).
+  - `GIT_DIR=`/`GIT_WORK_TREE=` on the command are judged as targets, as git's `--git-dir`/`--work-tree`.
+  - The rule covers every command the guard judges (`seg_targets()`), not only git.
+- **(b) `GIT_WRITE`** gains `branch`, `update-ref`, `notes`, `submodule`, `symbolic-ref`, `update-index`, `reflog`, `replace`, `sparse-checkout`, `read-tree`, `checkout-index`, `mktag`, `mktree`, `fast-import`, `repack`, `pack-refs`, `maintenance`, `bisect`, `filter-branch`, `commit-graph`, `multi-pack-index`, `prune-packed`, `commit-tree`, `write-tree`, `hash-object`, `merge-file`, `rerere`, `unpack-objects` and `index-pack` (`gc` and `prune` were in it).
+  - Their read forms are allowed: `branch` bare/`-a`/`-vv`/`--show-current`/`--list`/`--merged`, `notes` bare/`list`/`show`, `submodule` bare/`status`/`summary`, `reflog` bare/`show`, `replace` bare/`-l`, `sparse-checkout list`, `bisect log`, `commit-graph verify`, `symbolic-ref` with one name, `hash-object` without `-w`.
+  - `GIT_WRITE_FLAGS` makes a write flag win over a read form (`branch -v -D`, `tag -l -d`, `config -l --unset`).
+- **Stated limits, in the guard's header:**
+  - the CLASS limit: interpreters (`bash -c`, `sh -c`, `eval`, `python3 -c`, scripts, `find -exec`) are beyond a word parser, and claim discipline holds them;
+  - (c): a file-descriptor digit before a redirection is read as a word;
+  - unjudged: the words `xargs` reads from its input, and a `GIT_DIR` exported by an earlier statement.
+- **Files:** `tools/guard_compiler_tree.py` `fcd07296fc167cb1` → `1ed16938b8f8e70d`; `tools/test_guard.py` `43e425a3bfe7fe21` → `816fe32df8664b42`.
+- **Tests:** **470/470** (198 block, 272 allow): `r84L/guard_fix49/suite_1b.txt` (`d0dc937124dcab0c`). The 260 new cases:
+  - 86 writes as twins (block into unclaimed time, allow into claimed regex): 36 prefixed forms, 50 git writes;
+  - 62 git read forms into time and the compiler in management's form `git --no-optional-locks -C … <read>`;
+  - 16 more reads (`command grep` into both, `command -v`, `env`, `GIT_PAGER=cat git … log`, prefixed reads into the compiler);
+  - 10 unknown prefix options failing closed into claimed regex.
+  - **The old 210 on the new guard:** 210/210.
+  - **The negative control:** the new suite on `f4c6b82`'s guard fails 94 cases, all block cases (84 writes, 10 unknown options), 0 allow cases: `suite_1b_tests_on_f4c6b82_guard.txt` (`bcbfa4d2dffae70a`). The 2 writes it already caught were `gc` and `prune`.
+- **The hook LIVE, nothing written:**
+  - REFUSED: `command git --no-optional-locks -C <abs>/nitpick-regex commit --dry-run` and `git --no-optional-locks -C <abs>/nitpick-regex branch -D zz-…` (regex unclaimed), and `env --frobnicate git … log`, with the fail-closed message.
+  - ALLOWED: `command git … -C <abs>/nitpick-time commit --dry-run` (exit 1, `HEAD` `74b6ee1` unchanged), and into unclaimed regex the reads `branch --show-current`, `log --oneline -1`, `command grep -c`, and `env LC_ALL=C git … status --short`.
+- `check_refs`: the 2 known leak lines. Commit LOCAL.
