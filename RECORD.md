@@ -20590,3 +20590,8 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **Compactions:** 0 at this take.
 
   Nothing is dispatched, nothing is written in a library; the pin stays `84f79d41`, the claims at rest (time `s2`, parse `s2`, sockets `s3`, regex and fuzz unclaimed). Next: item 1, regex's adoption: claim `s1`, then its planner.
+
+### `nitpick-regex` 0.3.0a, the adoption of `84f79d41`, claimed for s1; its planner dispatched — 2026-12-15 23:34 (shell time)
+
+- **claim:** the stream table's State cell → `CLAIMED s1` (the guard reads only that cell, `f262dd5`); the in-flight row prepended, its old text kept after *Before:*. Regex `main` `14817a1` = its tracking ref (`0/0` at the take's sweep), clean, on `c9baa9e`.
+- **dispatch `s1-nregex-0.3.0a-2334`** (`npk:planner`, `sonnet`) on `14817a1`, TOOLCHAIN `84f79d41`, the old pin `c9baa9e`. **Reason:** item 1 of `_49`'s handoff block (stage 4 of `top_14`'s brief to `_48`): 0.3.0a's subcycle file does not exist, so its planner is the stream's item (orchestrate §5.1). **Scope:** `meta/roadmap/0.3/0.3.0a.md` and its README row; the 2 TYPE-106 sites (§4 l.1751–1753); `_46`'s item-2 list (`r84L/handoff46.md` l.11); the census against §4's 17, the rest NEW; the five live design rules, with a `Mutex`/`RwLock` re-check. The text: `.internal/landing/r84L/dispatch_s1_0.3.0a_plan50.txt` (`3da4b654a1d13134`, 20 lines), orchestrate §6's form. The only agent of this seat's (W-24). **The meter:** `weekly_all` 75 % at 23:20:45, under 90.
