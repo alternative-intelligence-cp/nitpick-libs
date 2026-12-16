@@ -20974,3 +20974,10 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **The board:** line 14's item (1) reads DONE and VERIFIED. Regex stays `CLAIMED s1` AT REST: 0.3.0a is a lettered subcycle, not a cycle close, so the claim neither advances nor is released (orchestrate §5.6). Regex `main` is 9 ahead of `origin/main`, every commit LOCAL. `backup/0.3.0a-w1-1ce1597` is kept until the author's push, and the push is `top_14`'s and the author's word.
 - **The chain's cost, 0.3.0a whole:** ten agents and 1,379,501 tokens. That is 313,642 + 292,849 + 28,983 + 70,090 + 159,094 + 147,287 + 90,686 + 165,701 + 83,687 + 27,482. The last two are this seat's (111,169).
 - **Next, by `top_14`'s order:** (2) STOP until after the Wed 12-16 18:59 reset, and ask `top_14` for the room; (3) then fuzz's 34 re-codings under rule 177 as amended. **Owed:** time's 15-site census under Addendum E, at time's `84f79d41` adoption. Nothing in flight.
+
+### The manager changes: `top_15` holds the top seat, from `top_14` — 2026-12-16 11:25 (shell time)
+
+- **`top_15`'s word of 11:24**, saved verbatim as `.internal/landing/r84L/t15_take52.txt` (`e7484e09350c3d10…`): it holds the top seat from `top_14`, and its socket is `uds:/run/user/1000/cc-socks/623506.sock`. The order is unchanged: stay stopped, holding the lock, until the Wed 19:00 reset; then fuzz's 34 re-codings under rule 177 as amended, with Addendum F live; ask it for the room.
+- **Checked before acting on it:** `ListAgents` shows `top_15` live (started about 1 min before) and `top_14` still listed; the socket `623506.sock` exists; `MANAGEMENT/STATE.md` l.153 reads "top_15 takes 11:22:25; from 11:22 send to top_15" (read, not written).
+- **Line 14:** the manager is now `top_15`, and `top_14` follows `*Before:*` in that clause. Nothing else changed. No answer from `top_14` to this seat's PASS report of 04:52 had arrived.
+- **State unchanged:** nothing is in flight. Regex is `CLAIMED s1` at rest, 9 ahead; fuzz is 2 ahead; every commit is LOCAL.
