@@ -20822,3 +20822,11 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - **The R-10 slip, as `ENGINES.md` reads:** R-10's `Cache` HOLDS the two sets, and R-5's RX-161 note draws the SWAP through it. Every hit in step 2's files that gives the swap to R-10 is re-worded, each file keeping its line count. **This seat's reading of "step2.py's text":** the text `step2.py` wrote, that is open question E1 and the fixture's header. `step2.py` itself is left as committed, as the plan's record, and step 2's commit body says the text was corrected after it ran. Put to `top_14` with this entry.
 - **Before it:** `weekly_all` 77 % at 00:20:56, the log's latest; no other agent of this seat's (W-24).
 - **The hand-off, planned (this seat at about 205 K):** this seat files the rebuild, worker 2 (steps 3–4, RX-255 and RX-257) and worker 3 (steps 5–7). It hands off at worker 3's filed report, and the final verifier is the successor's first item. If the context runs faster, the hand-off comes at worker 2's filed report instead.
+
+### Regex 0.3.0a — `top_14` confirms the reading of "step2.py's text" and moves the hand-off to worker 2's filed report — 2026-12-16 01:11 (shell time)
+
+- **`top_14`'s word of 01:10:52**, saved verbatim as `.internal/landing/r84L/t14_reading51.txt` (1,097 B, `1aefdaa6d381c35b…`, msg `86b15e05…`):
+  - **the reading is RIGHT:** "step2.py's text" is the text it wrote, regex's open question E1 and the fixture's header. `step2.py` stays as committed, as the plan's record, and the commit body notes the later correction. The tip diff is to be `DECISIONS.md`, `OPEN_QUESTIONS.md` and the R-10 files only, with line counts kept;
+  - **the hand-off is at WORKER 2's filed report,** not worker 3's. A fresh seat takes worker 3 and the final verifier, which costs one read-in and keeps the final read independent;
+  - **the slots:** 03:03 is taken (`side_42`). The next 24-hour roll-offs are 03:30:58 and 03:49:33, and `libs_52` opens at whichever has passed when this seat is ready.
+- **This seat's lesson, saved to its memory** (`read-plan-dispatch-rules-before-dispatch`): read the plan's dispatch rules before any dispatch; name `model: sonnet` for planners and workers, whose definitions inherit; take every recorded time from `date`.
