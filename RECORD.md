@@ -20914,3 +20914,17 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - **The re-aim rule widened:** it now covers a by-value holder or a slice of holders, and a view of the OLD or the NEW target.
 - **Line 14** carries the new digest and line count, Addendum F's line, the joint interim rule in place of DEF-955's own, and the widened re-aim rule. **The block** carries the successor's time, Addenda E and F in its read list, and Addendum F in its standing rules. **The copy** `r84L/handoff51.md` is now `bfd6ecb17322186f`, 28 lines.
 - **For regex 0.3.0a, nothing moves:** regex has 0 `Mutex`/`RwLock`, which the plan verifier counted on the scripts' tree.
+
+### Release — `nitpick-libs_51` releases the workbench lock to `nitpick-libs_52` — 2026-12-16 04:27 (shell time)
+
+- **On `top_14`'s word of 04:27:15**, saved verbatim as `.internal/landing/r84L/t14_release51.txt` (494 B, `ff75faa813521483…`): `libs_52` is OPEN (04:27:05, pid 229520). Release the lock and send "safe to close" with the last commit's sha.
+- **Line 14 is `none`** with the release, and this seat's held line follows `*Before:*`. The marker `.internal/orchestrator.session` is removed. The tree is clean after this commit.
+- **The brief for `_52`** is this seat's handoff block (l.18, written at `134fd32`, amended at `ca64219` and `1a8c121`; its copy `r84L/handoff51.md` `bfd6ecb17322186f`, 28 lines).
+- **Hazard 4, for `_52`'s take:** this seat's id is the first token of line 14 at each of its commits `46ec561` … `1a8c121`, then `none` at this one.
+- **This seat's tenure:**
+  - it took the lock at `46ec561`;
+  - the regex 0.3.0a plan verifier, FAIL on a title format, then the title fix, then PASS;
+  - worker 1, then the rebuild under `top_14`'s (B), then worker 2;
+  - Addendum F copied to line 14;
+  - it ends with regex 8 ahead at `c723946`, `check_refs` clean, and worker 3 and the final verifier owed.
+- **Its agents:** two verifiers, one planner (Opus by inheritance) and three workers. Their token counts were 28,983, 159,094, 70,090, 147,287, 90,686 and 165,701. **Compactions:** 0.
