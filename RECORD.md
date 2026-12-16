@@ -20901,3 +20901,16 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - **the plan's §1.9 "one hunk" claim goes in the record as a plan inaccuracy for the final verifier to note.**
 - **The inaccuracy:** `0.3.0a.md` §1.9 says `parse_decl.npk` has "one hunk in `p_parse_import`" between `c9baa9e` and `84f79d41`. Worker 2 counted about 30 hunks (354 lines). The one that bears on the harness's `use` reading is `p_parse_import`'s, and worker 2 wrote its harness note narrowly to that hunk.
 - **Next step 2 of the hand-off block now names it** for the final verifier. The copy `r84L/handoff51.md` is re-written to match, `7857b0458f7a608f`, 28 lines.
+
+### Line 14 and the hand-off block take the live rules' Addendum F: DEF-955's and DEF-956's interim rule, and the re-aim rule widened; `libs_52` at about 03:50 — 2026-12-16 03:03 (shell time)
+
+- **`top_14`'s word**, saved verbatim as `.internal/landing/r84L/t14_addF51.txt`:
+  - (1) `libs_52` opens at about 03:50, not 03:32, because a HIGH compiler seat took the 03:03 slot; the lock stays held idle;
+  - (2) line 14 and the block take Addendum F.
+- **The live rules, re-hashed here before copying:** `71032c1a61980ec7`, 2,181 lines, with l.1–2,173 still `3cdf7ebbcbc8cb5e`. **Addendum F** (`management_167`, 03:02:46, from rulings l.70459 and l.70019) is read whole:
+  - **DEF-955:** a function's own write below a lock's value, beside its own live view. It was owed to libs since 12-15, a compiler-side slip.
+  - **DEF-956, NEW and HIGH, fails open on main:** a write through a pointer TAKEN FROM a guard's value (`T->:hp = @(g.value); (<-((<-hp).f)).x = …`) records nothing. A caller's live view (`s_hp_w`) or a spawning frame's (`t_hp_w`) is freed under it.
+  - **The interim rule for both:** never write through a pointer read out of, or taken from, a `Mutex`/`RwLock` guard's value while a view of what it aims at is live, in the same function, any caller or a spawning frame. Close the view's block first. The same write by name is refused, so use that spelling.
+  - **The re-aim rule widened:** it now covers a by-value holder or a slice of holders, and a view of the OLD or the NEW target.
+- **Line 14** carries the new digest and line count, Addendum F's line, the joint interim rule in place of DEF-955's own, and the widened re-aim rule. **The block** carries the successor's time, Addenda E and F in its read list, and Addendum F in its standing rules. **The copy** `r84L/handoff51.md` is now `bfd6ecb17322186f`, 28 lines.
+- **For regex 0.3.0a, nothing moves:** regex has 0 `Mutex`/`RwLock`, which the plan verifier counted on the scripts' tree.
