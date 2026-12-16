@@ -20679,13 +20679,20 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **Before it:** `weekly_all` 77 % at 00:20:56 (the log's latest), below 90; 126 GiB available; no other agent of this seat's (W-24). **Expect an hour or so:** it runs the full harness at the new pin on its own tree.
 - **On PASS:** the workers, a fresh Sonnet per run of steps (time's form), carrying RX-061's condition (2) if the plan lacks it. **On FAIL:** the planner is re-dispatched with the FAIL text in `NOTES`.
 
-### Regex 0.3.0a — the plan verifier FAILS at its step 4, on the title line's status: the amend wrote `— PLANNED (AMENDED …)` — 2026-12-16 00:40 (shell time)
+### Regex 0.3.0a — the plan verifier FAILS at its step 4, on the title line's status: the amend wrote `— PLANNED (AMENDED …)` — 2026-12-16 00:38 (shell time)
 
 - **report `s1-nregex-0.3.0a-verify-0036`: `VERIFY nitpick-regex 0.3.0a FAIL`** (`sonnet`, 27 s, 3 tool uses, 28,983 tokens). By its procedure it stopped at the first failure, so checks (2)–(9) were NOT run:
   - step 1: regex clean, `main...origin/main [ahead 2]`;
   - step 2: `423bda7`, parent `1adc7b3`, subject `cycle 0.3.0a: …`; it touches only `meta/roadmap/0.3/` (`0.3.0a.md`, `0.3.0a_tools/s26.md`, `step2.py`, `step2x.py`, `README.md`); the file `52abd646b7ef9296…`, 863 lines. Its `Claude-Session` trailer is `_50`'s (`…MAcpifmzMBSYPdQGBS5eVC`), the ATTRIBUTION line `_50` gave the planner, as expected;
   - step 3: `check_refs` exit 0;
   - **step 4: `check_record` exit 1, `[bad-status]` and `[no-report]`.** The amend rewrote line 1's status from `— PLANNED` (at `1adc7b3`) to `— PLANNED (AMENDED 2026-12-16 to the rulings on PD-196, PD-198 and Q2)`, which the checker's title pattern (l.20: `PLANNED`, `RUNNING (…)` or `DONE (…)` ending the line) refuses. The amend's own commit fails the record check.
-- **Checked here (00:40):** `check_record` re-run gives the same two findings; line 1's tail read at `423bda7` and at `1adc7b3` as quoted; the evidence `SHA256SUMS` OK, its digest `3c21950448520426` as reported, copied to `.internal/landing/r84L/pv51/`.
+- **Checked here (00:38):** `check_record` re-run gives the same two findings; line 1's tail read at `423bda7` and at `1adc7b3` as quoted; the evidence `SHA256SUMS` OK, its digest `3c21950448520426` as reported, copied to `.internal/landing/r84L/pv51/`.
 - **The plan's substance is not judged.** Nothing about the crossings, RX-061, the units, the rulings or the end state was read or run.
 - **Next, by §7 (a finding is a re-dispatch with the finding in `NOTES`):** a narrow planner (`sonnet`) to restore line 1's `— PLANNED` and move the amendment note into the scope blockquote, word for word, in one local commit, with nothing else changed. Then the plan verifier is re-dispatched whole on the fix's commit.
+
+### Regex 0.3.0a — the title fix dispatched — 2026-12-16 00:38 (shell time)
+
+- **dispatch `s1-nregex-0.3.0a-title-0038`** (`npk:planner`, `sonnet`) on `423bda7`; its text `.internal/landing/r84L/dispatch_s1_0.3.0a_title51.txt` (`5313d502ec5e8b33`, 14 lines). **Why:** the plan verifier's FAIL (above): `check_record`'s `[bad-status]` on line 1. **Its one edit:** line 1 ends `— PLANNED` again, and the amendment note moves word for word into the scope blockquote as a line of its own. It reads only the plan's lines 1–20 and the checker's l.1–90, and makes one local commit. It must show `check_record` `[no-report]` only and `check_refs` 0.
+- **Before it:** `weekly_all` 77 % at 00:20:56 (the log's latest); no other agent of this seat's (W-24).
+- **Then:** the plan verifier is re-dispatched with its whole brief on the fix's commit, the new digest in place of `52abd646b7ef9296`.
+- **Corrected in this commit:** the FAIL entry's time read 00:40, written ahead of the clock. The shell read 00:38:08 at its commit, and the entry now says 00:38.
