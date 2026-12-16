@@ -96,19 +96,113 @@ GIT_READ_FORMS = {
 # Bare `git tag` and `git remote` LIST. Bare `git stash` CREATES one, so the
 # bare form is not a read for every subcommand and cannot be inferred.
 GIT_BARE_READS = {"tag", "remote"}
+# git's GLOBAL options: the words between `git` and its subcommand. The first
+# parser took `-C` only as the word right after `git`, so any global option in
+# front of it hid both the directory and the subcommand: `git
+# --no-optional-locks -C <dir> commit`, the standing rules' own form, was never
+# judged (found live at f262dd5; fixed on top_14's ruling of 2026-12-15).
+# Measured against this machine's git 2.43.0 by `git OPT version`, one OPT at
+# a time: a flag prints the version, an option that takes a value eats the
+# word `version`, and a word git does not know is "unknown option". A word
+# before the subcommand that these tables do not name FAILS CLOSED: the guard
+# cannot tell which word is the subcommand, so the command is refused.
+GIT_GLOBAL_FLAGS = {
+    "-p", "--paginate", "-P", "--no-pager", "--no-replace-objects", "--bare",
+    "--literal-pathspecs", "--no-literal-pathspecs", "--glob-pathspecs",
+    "--noglob-pathspecs", "--icase-pathspecs", "--no-optional-locks",
+    "--no-lazy-fetch", "--no-advice",    # git 2.44 and 2.46; 2.43 refuses both itself
+}
+# These take the NEXT word as their value, and that word is never the subcommand.
+GIT_GLOBAL_ARG = {"-C", "-c", "--git-dir", "--work-tree", "--namespace",
+                  "--config-env", "--attr-source", "--shallow-file"}
+# These carry their value after `=` in the same word.
+GIT_GLOBAL_EQ = {"--git-dir", "--work-tree", "--namespace", "--config-env",
+                 "--attr-source", "--exec-path"}
+# These print and exit, so nothing after them runs.
+GIT_GLOBAL_EXIT = {"--exec-path", "--html-path", "--man-path", "--info-path"}
+GIT_GLOBAL_EXIT_EQ = {"--list-cmds"}
+# These end option parsing and BECOME the command (git.c's legacy spellings).
+GIT_AS_COMMAND = {"-h": "help", "--help": "help", "-v": "version", "--version": "version"}
+# The target yielded for a git command this guard cannot read; judge() refuses it.
+UNKNOWN_GIT_OPTION = object()
 HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1.*?^\s*\2\s*$", re.S | re.M)
 SEPARATORS = {"&&", "||", ";", ";;", "|", "|&", "&"}
 REDIRECTS = {">", ">>", "&>", "&>>"}
 
 
-def git_is_read(sub: str, rest) -> bool:
-    """True when a GIT_WRITE subcommand was invoked in one of its read forms."""
+def git_is_read(sub: str, after) -> bool:
+    """True when a GIT_WRITE subcommand was invoked in one of its read forms;
+    `after` is the words after the subcommand."""
     if sub not in GIT_READ_FORMS:
         return False
-    after = rest[rest.index(sub) + 1:]
     if not after:
         return sub in GIT_BARE_READS
     return bool(GIT_READ_FORMS[sub] & set(after))
+
+
+def git_parse(rest):
+    """Read the words after `git` the way git 2.43's handle_options() does.
+    Returns (chdirs, git_dir, work_tree, sub, after, unknown): every `-C` value
+    in order, the last `--git-dir` and `--work-tree`, the subcommand (None when
+    no subcommand runs) with the words after it, and the first word before the
+    subcommand that is not a global option this guard knows (else None)."""
+    chdirs, gd, wt, i = [], None, None, 0
+    while i < len(rest):
+        a = rest[i]
+        if not a.startswith("-"):
+            return chdirs, gd, wt, a, rest[i + 1:], None
+        if a in GIT_AS_COMMAND:
+            return chdirs, gd, wt, GIT_AS_COMMAND[a], rest[i + 1:], None
+        name, eq, val = a.partition("=")
+        if a in GIT_GLOBAL_EXIT or (eq and name in GIT_GLOBAL_EXIT_EQ):
+            return chdirs, gd, wt, None, [], None
+        if a in GIT_GLOBAL_FLAGS:
+            i += 1
+            continue
+        if a in GIT_GLOBAL_ARG:
+            if i + 1 == len(rest):                 # git refuses a missing value; nothing runs
+                return chdirs, gd, wt, None, [], None
+            name, val, i = a, rest[i + 1], i + 2
+        elif eq and name in GIT_GLOBAL_EQ:
+            i += 1
+        else:
+            return chdirs, gd, wt, None, [], a
+        if name == "-C":
+            chdirs.append(val)
+        elif name == "--git-dir":
+            gd = val
+        elif name == "--work-tree":
+            wt = val
+    return chdirs, gd, wt, None, [], None
+
+
+def resolve_from(target: str, base):
+    """resolve() against a base that may itself be unresolvable (None): an
+    absolute target still resolves, a relative one cannot be judged."""
+    if base is None and not os.path.isabs(os.path.expanduser(target or "")):
+        return None
+    return resolve(target, base or "/")
+
+
+def git_targets(rest, eff):
+    """Yield (target, description) for a `git` command, given the words after
+    `git`. Each `-C` changes directory from the one before (`-C ""` is a
+    no-op); a relative `--git-dir` or `--work-tree` resolves from the last
+    `-C` wherever it stands among them (both measured on git 2.43.0)."""
+    chdirs, gd, wt, sub, after, unknown = git_parse(rest)
+    if unknown is not None:
+        yield UNKNOWN_GIT_OPTION, unknown
+        return
+    if sub not in GIT_WRITE or git_is_read(sub, after):
+        return
+    d = eff
+    for c in chdirs:
+        if c:
+            d = resolve_from(c, d)
+    yield d, "a mutating git subcommand"
+    for opt, p in (("--git-dir", gd), ("--work-tree", wt)):
+        if p is not None:
+            yield resolve_from(p, d), f"a mutating git subcommand (its {opt})"
 
 
 def strip_heredocs(cmd: str) -> str:
@@ -199,13 +293,7 @@ def targets(cmd: str, cwd: str):
                     if r and os.path.exists(r):
                         yield r, f"{base} -i"
             elif base == "git":
-                rest = seg[1:]
-                gdir = None
-                if len(rest) >= 2 and rest[0] == "-C":
-                    gdir, rest = rest[1], rest[2:]
-                sub = next((r for r in rest if not r.startswith("-")), None)
-                if sub in GIT_WRITE and not git_is_read(sub, rest):
-                    yield resolve(gdir if gdir is not None else ".", eff), "a mutating git subcommand"
+                yield from git_targets(seg[1:], eff)
     # (a trailing segment is judged by the loop above on its last token)
 
 
@@ -327,6 +415,19 @@ def repo_of(path: str):
 
 def judge(target, what, project, session_id, lines):
     """None, or (rule, reason) for a target this session may not write."""
+    if target is UNKNOWN_GIT_OPTION:
+        return "git-option", (
+            f"Refused: a git command with `{what}` before its subcommand. `{what}` "
+            "is not one of git's global options as this guard knows them "
+            "(measured on git 2.43.0), so the guard cannot tell which word is "
+            "the subcommand or which directory the command writes, and a git "
+            "command it cannot read is refused rather than waved through "
+            "(unknown options fail closed: top_14's ruling of 2026-12-15). If "
+            "it is the subcommand's own option, put it after the subcommand "
+            "(`git -C <dir> log --flag`). If git really takes it before the "
+            "subcommand, add it to GIT_GLOBAL_FLAGS or GIT_GLOBAL_ARG in "
+            "tools/guard_compiler_tree.py, with a block-and-allow twin in "
+            "tools/test_guard.py.")
     if target is None:
         return None
     if inside(target, COMPILER):

@@ -20501,3 +20501,35 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **Compactions:** 0 at this take.
 
   Nothing is dispatched, nothing is written in a library; the pin stays `84f79d41`, the claims at rest (time `s2`, parse `s2`, sockets `s3`, regex and fuzz unclaimed). Next: item 1, the guard's git-parser fail-open.
+
+### Item 1 — the guard's second fail-open FIXED: git's global options before `-C` and the subcommand — 2026-12-15 22:09 (shell time)
+
+- **On `top_14`'s ruling of 21:36:51** (`r84L/t14_failopen48.txt`, `515f820b60d58e2f`), the handoff block's item 1. **The fault, as found by `_48` at `f262dd5`:** `targets()` took `-C` only as the word right after `git`, and the subcommand as the first word not starting with `-`. So in `git --no-optional-locks -C <dir> commit`, the standing rules' own form, it read `<dir>` as the subcommand and judged nothing.
+- **Wider than reported, by the control below:** the same parser also let through `git -c k=v commit` (the value read as the subcommand), a second `-C` (`git -C claimed -C ../unclaimed commit`), `--namespace`/`--attr-source`/`--config-env`/`--shallow-file` with a value, and any `--git-dir`/`--work-tree` pointing elsewhere (the target was the cwd).
+- **The fix** (`tools/guard_compiler_tree.py` `38304ae85693fbf5` → `fcd07296fc167cb1`): `git_parse()` reads the words after `git` the way git's `handle_options()` does. The tables, **measured on this machine's git 2.43.0** by `git OPT version`, one OPT at a time:
+  - 12 flags, plus `--no-lazy-fetch` and `--no-advice` (git 2.44/2.46; 2.43 refuses both itself);
+  - 8 options that take the next word (`-C -c --git-dir --work-tree --namespace --config-env --attr-source --shallow-file`);
+  - 6 `=` forms;
+  - 5 that print and exit (`--exec-path --html-path --man-path --info-path --list-cmds=`);
+  - `-h --help -v --version`, which become `help`/`version`.
+  - **A word before the subcommand that none of these names FAILS CLOSED:** `judge()` refuses it, with a message naming the word and the two remedies.
+- **The targets** (`git_targets()`):
+  - every `-C` chains from the one before; `-C ''` is a no-op;
+  - a relative `--git-dir`/`--work-tree` resolves from the last `-C`, wherever it stands (measured);
+  - both are judged as targets beside the directory;
+  - an absolute path still resolves after an unresolvable `$VAR`.
+- **Also:** `git_is_read()` now takes the words after the subcommand, not `rest.index(sub)`.
+- **Tests** (`tools/test_guard.py` `79a10b8d85acb6bb` → `43e425a3bfe7fe21`): 97 new cases, block-and-allow twins. They cover the standing form, `-c`, the `-C` chain and `-C ''`, a value that looks like a subcommand (both ways), `--git-dir`/`--work-tree` (`=` and separate forms, relative after `-C`), the exits, 8 unknown forms failing closed, the `$VAR` limit unchanged, and every option above in front of `-C` as a twin.
+  - **210/210** (102 block, 108 allow): `r84L/guard_fix49/suite_new.txt` (`95b246ffefe2c044`).
+  - **The old suite on the new guard:** 113/113.
+  - **The negative control:** the new suite on `HEAD`'s old guard fails 47 cases, every one a block case, 0 allow cases: `suite_new_tests_on_old_guard.txt` (`f6b27e7a3341eee0`).
+- **The hook LIVE, both ways, nothing written:**
+  - `git --no-optional-locks -C <abs>/nitpick-regex commit --dry-run -m live-hook-test` REFUSED (regex unclaimed);
+  - its twin into `nitpick-time` (`CLAIMED s2`) ALLOWED: git ran, exit 1 "nothing to commit", `HEAD` unchanged `74b6ee1`, 0 changed paths;
+  - `git --frobnicate -C <abs>/nitpick-time log -1` REFUSED, with the fail-closed message.
+- **FOUND, NOT FIXED (outside the ruling), probed by feeding the guard JSON, nothing run.** Each of these is ALLOWED into unclaimed regex:
+  - a prefix word hides ANY command, not only git: `command git …`, `env git …`, `sudo git …`, `GIT_DIR=… git commit`, `command rm -rf …`, `env rm …`;
+  - git subcommands that write but are not in `GIT_WRITE`: `branch -D`, `update-ref`, `notes add`, `submodule update`, `symbolic-ref`;
+  - a file-descriptor digit before a redirection, read as a word: `git 2>/dev/null -C <dir> commit`.
+  - To `top_14` with this entry.
+- `check_refs`: the 2 known leak lines. Commit LOCAL.

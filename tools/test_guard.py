@@ -233,7 +233,82 @@ def main():
             ("writer-bare", BARE_ID, "sess-B", "Bash", L, L, "echo x > PLAYBOOK.md", True),
             ("writer-exact", LONGER_ID, "sess-A", "Bash", L, L, "echo x > PLAYBOOK.md", True),
             ("writer-exact", LONGER_ID, "sess-AB", "Bash", L, L, "echo x > PLAYBOOK.md", False),
+            # --- git's global options before -C and the subcommand (2026-12-15) ---
+            # The first parser took -C only as the word right after `git`, so the
+            # standing rules' own form, `git --no-optional-locks -C <dir> <write>`,
+            # was never judged. In B, nitpick-time is unclaimed, nitpick-regex claimed.
+            ("git-global", B, S, "Bash", L, L, "git --no-optional-locks -C nitpick-time commit --dry-run -m x", True),
+            ("git-global", B, S, "Bash", L, L, "git --no-optional-locks -C nitpick-regex commit --dry-run -m x", False),
+            ("git-global", B, S, "Bash", L, L, f"git --no-optional-locks -C {L}/nitpick-time commit -am x", True),
+            ("git-global", B, S, "Bash", L, L, f"git --no-optional-locks -C {C} commit -am x", True),
+            ("git-global", B, S, "Bash", L, L, "git --no-optional-locks -C ../compiler log --oneline -3", False),
+            ("git-global", B, S, "Bash", L, L, "git --no-optional-locks -C ../compiler worktree list", False),
+            ("git-global", B, S, "Bash", L, L, "git --no-optional-locks -C ../compiler worktree add /tmp/wt", True),
+            ("git-global", B, S, "Bash", L, L, "git --no-optional-locks -C ../compiler stash list", False),
+            ("git-global", B, S, "Bash", L, L, "git --no-optional-locks -C ../compiler stash", True),
+            ("git-global", B, S, "Bash", L, L, "git -C nitpick-time --no-optional-locks commit -am x", True),
+            ("git-global", B, S, "Bash", L, L, "git -C nitpick-regex --no-optional-locks commit -am x", False),
+            # with no -C, the target is the command's own directory
+            ("git-global", B, S, "Bash", L, TIME, "git --no-optional-locks commit -am x", True),
+            ("git-global", B, S, "Bash", L, RG, "git --no-optional-locks commit -am x", False),
+            ("git-global", B, S, "Bash", L, TIME, "git -c user.name=x commit -am x", True),
+            ("git-global", B, S, "Bash", L, RG, "git -c user.name=x commit -am x", False),
+            # -C chains: each one moves from the one before, and -C '' is a no-op
+            ("git-chain", B, S, "Bash", L, L, "git -C nitpick-regex -C ../nitpick-time commit -am x", True),
+            ("git-chain", B, S, "Bash", L, L, "git -C nitpick-time -C ../nitpick-regex commit -am x", False),
+            ("git-chain", B, S, "Bash", L, L, "git -C '' -C nitpick-time commit -am x", True),
+            ("git-chain", B, S, "Bash", L, L, "git -C '' -C nitpick-regex commit -am x", False),
+            ("git-chain", B, S, "Bash", L, L, "git -C nitpick-regex -C ../../compiler commit -am x", True),
+            ("git-chain", B, S, "Bash", L, L, "git -C nitpick-regex -C ../../compiler log", False),
+            # a value is never the subcommand: `commit` as a value hides no read,
+            # `log` as a value hides no write
+            ("git-value", B, S, "Bash", L, L, "git --namespace log -C ../compiler commit -am x", True),
+            ("git-value", B, S, "Bash", L, L, "git --namespace commit -C ../compiler log", False),
+            ("git-value", B, S, "Bash", L, L, "git -c commit.gpgsign=false -C ../compiler reset --hard", True),
+            ("git-value", B, S, "Bash", L, L, "git -c commit.gpgsign=false -C ../compiler status", False),
+            # --git-dir and --work-tree are judged as targets too, relative ones
+            # from the last -C wherever they stand (measured on git 2.43.0)
+            ("git-dir", B, S, "Bash", L, L, "git --git-dir=nitpick-time/.git commit -am x", True),
+            ("git-dir", B, S, "Bash", L, L, "git --git-dir=nitpick-regex/.git commit -am x", False),
+            ("git-dir", B, S, "Bash", L, L, "git --git-dir ../compiler/.git commit -am x", True),
+            ("git-dir", B, S, "Bash", L, L, "git --git-dir ../compiler/.git log", False),
+            ("git-dir", B, S, "Bash", L, L, "git --git-dir=.git -C nitpick-time commit -am x", True),
+            ("git-dir", B, S, "Bash", L, L, "git --git-dir=.git -C nitpick-regex commit -am x", False),
+            ("git-dir", B, S, "Bash", L, L, "git --work-tree=nitpick-time --git-dir=nitpick-regex/.git checkout -- .", True),
+            ("git-dir", B, S, "Bash", L, L, "git --work-tree=nitpick-regex --git-dir=nitpick-regex/.git checkout -- .", False),
+            ("git-dir", B, S, "Bash", L, L, "git --work-tree nitpick-time --git-dir nitpick-regex/.git add -A", True),
+            ("git-dir", B, S, "Bash", L, L, "git --work-tree nitpick-regex --git-dir nitpick-regex/.git add -A", False),
+            ("git-dir", B, S, "Bash", L, L, f"git -C \"$REPO\" --git-dir={C}/.git commit -am x", True),
+            # these print and exit, or become `help`/`version`: nothing after them runs
+            ("git-exit", B, S, "Bash", L, L, "git --exec-path -C ../compiler commit -am x", False),
+            ("git-exit", B, S, "Bash", L, L, "git --exec-path=/usr/lib/git-core -C ../compiler commit -am x", True),
+            ("git-exit", B, S, "Bash", L, L, "git --list-cmds=main -C ../compiler commit -am x", False),
+            ("git-exit", B, S, "Bash", L, L, "git --html-path", False),
+            ("git-exit", B, S, "Bash", L, L, "git --help commit", False),
+            ("git-exit", B, S, "Bash", L, L, "git --version", False),
+            # a word before the subcommand that the guard does not know FAILS CLOSED,
+            # into a claimed repository and for a read too; its known twin passes
+            ("git-unknown", B, S, "Bash", L, L, "git --frobnicate -C nitpick-regex log", True),
+            ("git-unknown", B, S, "Bash", L, L, "git --no-pager -C nitpick-regex log", False),
+            ("git-unknown", B, S, "Bash", L, L, "git --no-optional-locks=1 -C nitpick-regex log", True),
+            ("git-unknown", B, S, "Bash", L, L, "git -cuser.name=x -C nitpick-regex log", True),
+            ("git-unknown", B, S, "Bash", L, L, "git -C=nitpick-regex log", True),
+            ("git-unknown", B, S, "Bash", L, L, "git --super-prefix x/ -C nitpick-regex log", True),
+            ("git-unknown", B, S, "Bash", L, L, "git -- commit -am x", True),
+            ("git-unknown", B, S, "Bash", L, L, "git log --frobnicate", False),
+            # the known limit is unchanged: an unexpanded variable is not judged
+            ("git-limit", B, S, "Bash", L, L, 'git --no-optional-locks -C "$REPO" commit -m x', False),
         ]
+        # every global option git 2.43 takes, as a block-and-allow twin in front of -C
+        for flag in ("-p", "--paginate", "-P", "--no-pager", "--no-replace-objects", "--bare",
+                     "--literal-pathspecs", "--no-literal-pathspecs", "--glob-pathspecs",
+                     "--noglob-pathspecs", "--icase-pathspecs", "--no-optional-locks",
+                     "--no-lazy-fetch", "--no-advice",
+                     "-c log.x=1", "--namespace ns", "--namespace=ns", "--config-env a.b=HOME",
+                     "--config-env=a.b=HOME", "--attr-source HEAD", "--attr-source=HEAD",
+                     "--shallow-file sh", "--exec-path=/usr/lib/git-core"):
+            CASES.append(("git-each", B, S, "Bash", L, L, f"git {flag} -C nitpick-time commit -am x", True))
+            CASES.append(("git-each", B, S, "Bash", L, L, f"git {flag} -C nitpick-regex commit -am x", False))
         fails, seen_kinds = [], {}
         for label, btext, session, tool, project, cwd, payload, should in CASES:
             (libs / "BOARD.md").write_text(btext)
