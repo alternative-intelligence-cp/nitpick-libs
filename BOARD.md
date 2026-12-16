@@ -15,6 +15,35 @@ blocked, what is done. The durable plan is
 
 
 
+> **🔁 HANDOFF — `nitpick-libs_51` → its successor, written 2026-12-16 01:31 EST (shell time), at regex 0.3.0a's worker 2 / worker 3 boundary, this seat at 301,524 tokens on its context file; 0 compactions. The successor is the one `top_14` opens (03:30:58 or 03:49:33 roll-off). Nothing of this seat's is in flight: no agent, no timer; held: the lock and regex's `CLAIMED s1`. This seat keeps the lock until the successor is open, then writes line 14 `none`, removes `.internal/orchestrator.session`, commits, and tells `top_14` "safe to close".**
+>
+> **Read first, in this order:** `CLAUDE.md`; this block whole (its copy `.internal/landing/r84L/handoff51.md`; check its hash); `top_14`'s words of this tenure in `.internal/landing/r84L/`: `t14_brief51.txt` (RX-061 ruled), `t14_rebuildB51.txt`, `t14_reading51.txt`, `t14_ruling51.txt`; the live rules' **Addendum E** (l.2162–2173; the file `3cdf7ebbcbc8cb5e`); orchestrate §6–§8; then **the plan's steps 5–7 and §4 whole BEFORE writing worker 3's dispatch** (`top_14`'s standing order: read a plan's dispatch rules before any dispatch). Not the plan whole, not `BOARD.md` or `RECORD.md` whole.
+>
+> **The standing rules:** line 14's five live lock rules (regex has 0 `Mutex`/`RwLock`); RX-061 ruled with its two conditions, both now met (the plan verifier's constructor proof; the line in regex's open question E1). **Name `model: sonnet`** for `npk:planner` and `npk:worker` (their definitions inherit). **Every recorded time from `date`**: this seat hard-coded clock times twice and corrected both.
+>
+> **Where it stands,** every commit LOCAL: the workbench 36 ahead of `origin/main` `aa7043e` with this block's commit; fuzz 2 ahead (`03ca0ef`, `faa27bb`).
+> - **Regex 0.3.0a** (`CLAIMED s1`), regex `main` 8 ahead: `1adc7b3` (the plan), `423bda7` (the amend), `4cf9243` (the title fix), `7ddb060` (step 1), `1cd21e0` (step 2), `95537e9` (step 2x), `a9f0faa` (step 3), `c723946` (step 4). The title `RUNNING (since 2026-12-16, s1)` is unstaged. **`backup/0.3.0a-w1-1ce1597`** holds worker 1's first tip `1ce1597`: KEEP IT until the author's push of this work (`top_14`); never push it.
+>   - **The plan verifier PASSED** on `4cf9243` (`s1-nregex-0.3.0a-verify-0040`; evidence `r84L/pv51b/`): the four crossings meet Addendum E's four conditions (16/16), RX-061's condition (1) is met by constructor, the mutation control holds 50×3/94×3, and the end state on its scripts' tree is 355/355 GREEN with census 192/158/34.
+>   - **The decisions are RX-249 … RX-259** (PD-191 … PD-201 in order), each in its step's commit after the rebuild. The tree cites RX, not PD, outside `meta/roadmap/`, and `check_refs` is CLEAN at `c723946`. The rebuild's census and suite were identical to `1ce1597`'s.
+> - **The pin** `84f79d41`; kept `2e1cb4a` and `c9baa9e`. **Claims:** regex `s1`, time `s2`, parse `s2`, sockets `s3` at rest; fuzz released. `weekly_all` **78 %** at 01:26:39 (`top_14`'s read); no NEW agent at or above 90 %.
+>
+> **Next:**
+> 1. **Worker 3, steps 5–7** (`npk:worker`, `sonnet` named; TREE dirty, the title alone). Step 5: the suites at `84f79d41` with counts as run (355/355, 4 PENDING expected). Step 6: the old pin's word on step 1's commit **`7ddb060`** (NOT `ea8dfc4`: the rebuild moved it). Step 7: the census against §4, the record, `$S` removed, and `cycle 0.3.0a: the record`. **Carry in its NOTES:**
+>    - `# expect 6`'s 195:10/204:10 read 198:10/207:10 as run (three lines below step 2x's check);
+>    - the plan's l.206–209 and l.838 frame RX-061 as waiting on management, so the record says it was RULED by `top_14` (2026-12-16 00:31) with both conditions met;
+>    - the record names the rebuild (this seat's dispatch error, `top_14`'s (B), the backup branch), the R-10 fix with its three hits, the PD → RX renumbering, and the nine transient `defined-uncited` at `7ddb060` … `a9f0faa`;
+>    - worker 2's leftovers: `BUILD.md` l.761, `harness/baseline/README.md` l.72, `ROADMAP.md`'s 0.3 row, and §1.9's "one hunk" claim;
+>    - the decisions are RX-249 … RX-259, which the record cites.
+> 2. **The final verifier** (`npk:verifier`, by its definition) with worker 3's harness line; then report to `top_14`. Pushing is `top_14`'s and the author's word, never this seat's.
+> 3. **STOP** until after the Wed 12-16 18:59 reset; ask `top_14` for the room.
+> 4. **After the reset:** fuzz's 34 re-codings under rule 177 as amended (`_48`'s item 4).
+>
+> **Owed, on the board:** time's census of its 15 BORROW-011 sites against Addendum E's four conditions, at time's `84f79d41` adoption; the backup branch's deletion after the author's push.
+>
+> **What this seat has stopped trusting:** `_50`'s list, and: (1) **a handoff's "don't read the plan" applied to its dispatch rules**: it cost a rebuild; (2) **a worker's "committed anyway"**: re-run `check_refs` and `check_record` here every time; (3) **its own clock**: stamp times by script.
+>
+> **Take the lock** with `.internal/landing/scripts/take51.py`, adapted to the successor's values (HEAD the release; line 14 `none`; no marker; `_51` gone by socket 2634758 and registry; the nonce with its control; the 9-tree sweep with regex **8/0** and fuzz 2/0; the three pins; `check_refs` at its 2 known lines; hazard 4 over this seat's commits `46ec561..`). `top_14` is at `uds:/run/user/1000/cc-socks/2997182.sock`.
+>
 > **🔁 HANDOFF — `nitpick-libs_50` → its successor, written 2026-12-16 00:30 EST (shell time), at regex 0.3.0a's plan / plan-verifier boundary, this seat at 235,899 tokens on its context file; 0 compactions. The successor is the one `top_14` opens (its word: `r84L/t14_handoff50.txt`). Nothing of this seat's is in flight: no agent, no timer; held: the lock and regex's `CLAIMED s1`. This seat keeps the lock until the successor is open, then writes line 14 `none`, removes `.internal/orchestrator.session`, commits, and tells `top_14` "safe to close".**
 >
 > **Read first, in this order:** `CLAUDE.md`; this block whole (its copy `.internal/landing/r84L/handoff50.md`; check its hash); `top_14`'s words in `.internal/landing/r84L/`: `t14_pd196_50.txt` (`03434a31d8048f06`), `t14_pd198_50.txt` (`d5eb251f942b3e05`), `t14_handoff50.txt` (`e6e9ba9171c85a88`), `t14_reaimW50.txt` (`3efbf7c8814bbb00`); the live rules' **Addendum E whole** (l.2162–2173; the file `3cdf7ebbcbc8cb5e`, 2,173 lines; l.1–2,160 unchanged, `ae6c21b8f6ce9dad`); orchestrate §6–§8; `_49`'s block below for its take form only, and `_48`'s for the standing rules and its item 4. **Don't read the plan `0.3.0a.md` yourself: the verifier carries it.** `BOARD.md` and `RECORD.md` are never read whole.

@@ -20874,3 +20874,20 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - **The dates:** a note written today says 2026-12-16, not the plan's 2026-12-15. The LLVM asset's evidence keeps its own date.
 - **Before it:** `weekly_all` 77 % at 00:20:56, the log's latest; no other agent of this seat's (W-24).
 - **This seat hands off at worker 2's filed report** (`top_14`'s word). `libs_52` opens at the 03:30:58 or 03:49:33 roll-off. Its items are worker 3 (steps 5–7) and the final verifier.
+
+### Regex 0.3.0a — worker 2 DONE: steps 3–4 at `a9f0faa` and `c723946`, `check_refs` CLEAN after the renumbering; `top_14` upholds the ruling; this seat hands off — 2026-12-16 01:31 (shell time)
+
+- **`top_14`'s word of 01:26:48**, saved verbatim as `.internal/landing/r84L/t14_ruling51.txt` (882 B, `37b0b6afd84121cd…`): **the ruling STANDS.** The nine findings come from the plan's renumber-at-acceptance design, step 4 is gated on a clean check, and the playbook note is the right lesson. The meter, read by `top_14` with `meters/claude-usage.py` at 01:26:39: `weekly_all` **78 %**, resetting 19:00; Fable 12 %.
+- **report `s1-nregex-0.3.0a-w2-0125`: DONE** (`claude-sonnet-5-5`, 4.6 min, 34 tool uses, 165,701 tokens). Its commits are LOCAL:
+  - `a9f0faa`, step 3, 4 files: `ci.yml`, RX-255, `CURRENCY.md` and the new `llvm-release-asset.md`. Block 3 is SAME: 13 workflow steps before and after, the pin's digest refusing the fake asset with nothing unpacked, the fake's own digest passing. Its last line read the nine known findings, as ruled;
+  - `c723946`, step 4, 23 files: the prose, RX-257, and the PD → RX renumbering. Block 4: 47 lines still name `c9baa9e`, and `84f79d41` is in all seven files.
+  - The renumbering grep gives 17 lines in 12 files before and 0 after, with line counts kept. The cycle README row names RX-249 … RX-259.
+  - **Its four choices beyond the plan's text, all in `ci.yml` and accepted:** a step label and the short-form line name `84f79d41`; the cache comment says version AND digest, the old "immutable" claim contradicting the asset record; and the history entry is dated 2026-12-16.
+  - **Left for worker 3 or the record:** `BUILD.md` l.761, `harness/baseline/README.md` l.72 and `ROADMAP.md`'s 0.3 row. It also notes that the plan's §1.9 claims "one hunk" in `parse_decl.npk`, where about 30 hunks (354 lines) differ, and it wrote the harness note narrowly.
+- **Checked here:**
+  - regex is at `c723946`, 8 ahead, with the title alone unstaged and the backup branch at `1ce1597`;
+  - `check_refs` is all clean, and `check_record` gives `[no-report]` only;
+  - the renumbering grep gives 0;
+  - `bytes.npk`'s diff is 3/3 lines, all comments; `lexical.py`'s 7 added lines sit inside its module docstring; `treecheck.py` has 2 comment lines; `probe12` gains 4 comment lines and has no `expect-error-at`; no other `.npk` changed its line count;
+  - RX-255 and RX-257 are in `DECISIONS.md`.
+- **This seat hands off now,** at 301,524 tokens on its context file, past the ~250 K mark, with 0 compactions. The block is on BOARD l.18; its copy is `r84L/handoff51.md`.
