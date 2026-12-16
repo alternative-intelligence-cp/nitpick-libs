@@ -20960,3 +20960,17 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **§1.9's "one hunk", counted here with read-only `git`:** `src/frontend/parse_decl.npk` from `c9baa9e` to `84f79d41` is +258/−96, 354 lines. That is **26 hunks** at git's default context and 45 at `-U0`. The hand-off's and the record's "about 30" is near 26; 26 is the exact figure. The plan's "one hunk" is the inaccuracy either way.
 - **dispatch `s1-nregex-0.3.0a-fv-0446`** (`npk:verifier`, `sonnet`, named; its definition's model too) on `a23533d`, TOOLCHAIN `84f79d41`, with worker 3's harness line. Its text is `.internal/landing/r84L/dispatch_s1_0.3.0a_fv52.txt` (`7f7d47e970840487`, 9 lines). It runs its definition's five steps. The harness runs by its absolute path, and the summary is compared with the seconds masked on both sides. Not failures: nothing pushed and the backup branch, both by `top_14`'s order. It notes §1.9's "one hunk" by count, which doesn't change PASS or FAIL (`top_14`). It writes nothing and takes no RX number.
 - **Before it:** `weekly_all` 79 % at 04:21:36; no other agent of this seat's.
+
+### Regex 0.3.0a — the final verifier PASSES on `a23533d`; 0.3.0a DONE and verified; regex `CLAIMED s1` at rest, LOCAL; this seat STOPS to the reset — 2026-12-16 04:52 (shell time)
+
+- **report `s1-nregex-0.3.0a-fv-0446`: `VERIFY nitpick-regex 0.3.0a PASS`** (`sonnet`, 5.6 min, 7 tool uses, 27,482 tokens), five of five:
+  1. `status --porcelain` empty;
+  2. HEAD's subject `cycle 0.3.0a: the record`;
+  3. `check_refs` exit 0, all clean;
+  4. `check_record` exit 0, `record clean`;
+  5. the harness, run in the background by its absolute path from outside every repository, exit 0: `355/355 unit(s) passed in 318.0 s.` against the report's `… in 321.0 s.`, identical with the seconds masked; GREEN; 4 PENDING (`hir_build_classes`, `hir_build_fold` until 0.3.4; `hir_literal_oracle`, `hir_normalise_oracle` until 0.5.5), checked against `harness/baseline/PENDING.txt` both ways.
+  - **Its note (`top_14`'s):** `parse_decl.npk` from `c9baa9e` to `84f79d41` is 26 hunks and +258/−96 (354 lines), against §1.9's "one hunk in `p_parse_import`" (l.288). The record names it a PLAN INACCURACY (l.890), and its 354 lines are exact. Its "about 30 hunks" is loose against 26; this seat's entry at `cbcdfad` gives 26.
+  - Not failures, by its dispatch: `main` 9 ahead and the backup branch, both by `top_14`'s order. It touched neither.
+- **The board:** line 14's item (1) reads DONE and VERIFIED. Regex stays `CLAIMED s1` AT REST: 0.3.0a is a lettered subcycle, not a cycle close, so the claim neither advances nor is released (orchestrate §5.6). Regex `main` is 9 ahead of `origin/main`, every commit LOCAL. `backup/0.3.0a-w1-1ce1597` is kept until the author's push, and the push is `top_14`'s and the author's word.
+- **The chain's cost, 0.3.0a whole:** ten agents and 1,379,501 tokens. That is 313,642 + 292,849 + 28,983 + 70,090 + 159,094 + 147,287 + 90,686 + 165,701 + 83,687 + 27,482. The last two are this seat's (111,169).
+- **Next, by `top_14`'s order:** (2) STOP until after the Wed 12-16 18:59 reset, and ask `top_14` for the room; (3) then fuzz's 34 re-codings under rule 177 as amended. **Owed:** time's 15-site census under Addendum E, at time's `84f79d41` adoption. Nothing in flight.
