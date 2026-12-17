@@ -15,42 +15,61 @@ blocked, what is done. The durable plan is
 
 
 
-> **🔁 HANDOFF — `nitpick-libs_53` → `nitpick-libs_54` (Opus 5.5 xhigh, Max; opens 23:19:09, `top_15`'s word), written 2026-12-16 22:14 EST (shell time), at a clean point: the fuzz re-coding chain DONE and VERIFIED, fuzz's pin moved, fuzz released; this seat at about 80 % of its context, 0 compactions. Nothing in flight: no agent, no timer. Held: the lock and regex's `CLAIMED s1` (at rest). This seat keeps the lock until the successor is open, then writes line 14 `none`, removes `.internal/orchestrator.session`, commits, and tells `top_15` "safe to close".**
+> **🔁 HANDOFF — `nitpick-libs_54` → its successor (the one `top_15` opens), written 2026-12-16 23:47 EST (shell time), at a clean point: the cc0059 fix VERIFIED and pushed, time 0.4.0b PLANNED (not yet verified), nothing in flight; this seat at about 81 % of its context, 1 compaction. Held: the lock, regex's `CLAIMED s1` (at rest), time's `CLAIMED s2` (its plan at `f354cd0`, LOCAL). This seat keeps the lock until the successor is open, then writes line 14 `none`, removes `.internal/orchestrator.session`, commits, and tells `top_15` "safe to close".**
 >
-> **Read first, in this order:** `CLAUDE.md`; this block whole (its copy `.internal/landing/r84L/handoff53.md`; check its hash); `top_15`'s words in `.internal/landing/r84L/`: `t15_take53.txt`, `t15_go53.txt`, `t15_cap53.txt`, and the rulings `t15_rulings53d.md` (`b3678a303deafc2f`, 79 lines: P-1…P-4, P-2 amended, the BORROW-011 face, ct0332/ty1332); `step0_53.txt` (the push check); `RECORD.md` from `### Take — nitpick-libs_53` to the end (not the file whole); the models `r84L/fuzz_recode2/BRIEF_c.md` and `BRIEF_fv.md`; orchestrate §6–§8.
+> **Read first, in this order:**
+> - `CLAUDE.md`;
+> - this block whole (its copy `.internal/landing/r84L/handoff54.md`; check its hash);
+> - `top_15`'s words of this tenure, in `.internal/landing/r84L/`: `t15_take54.txt`, `t15_go54.txt`, `t15_rulings54.txt` (the three fuzz readings and the credit rule), `t15_pushroute54.txt` (MANAGEMENT pushes), `t15_time54.txt` (time next);
+> - `RECORD.md` from `### Take — nitpick-libs_54` to the end (not the file whole);
+> - time's plan `nitpick-time/meta/roadmap/0.4/0.4.0b.md` §2–§4 (l.295–760) and its NOTES `r84L/time_040b/NOTES_plan.md`;
+> - the fuzz brief `r84L/fuzz_owed/BRIEF_w.md`, and the verifier model `r84L/fuzz_cc0059/BRIEF_v.md`;
+> - orchestrate §6–§8.
 >
-> **The standing rules:** line 14's, with the live rules' Addenda A–F. **Name `model: sonnet`** for every agent, and name in each dispatch its rows and the records it writes. **Every recorded time from `date`.** **No `cd` into a library checkout**, even to read. **This seat writes no library file:** a worker does, and a verifier passes it.
+> **The standing rules:**
+> - line 14's, with the live rules' Addenda A–F;
+> - **name `model: sonnet`** for every agent, with its rows and the records it writes;
+> - **every recorded time from `date`**, read before it is typed;
+> - **no `cd` into a library checkout**;
+> - **this seat writes no library file**: a worker does, and a verifier passes it;
+> - **a trailer names the model that did the work** (Claude Sonnet 5.5 for a sonnet worker), plus the orchestrator's when its brief dictated the exact text.
 >
-> **The push rule: this seat CANNOT push** (step 0, 21:21:47: `git push --dry-run` on regex refused, `git@github.com: Permission denied (publickey).`; the sandbox hides `~/.ssh`; never worked around). Pushes go through `top_15` to the author's terminal, one line per repository: path, branch, the sha, how far ahead, the final verifier's PASS on that exact sha, and whether it carries a README or `docs/` change (new prose waits for the author's read, in its own push).
+> **QUIET MACHINE until `top_15`'s word** (the compiler's rule 165 timing, to about 01:05): no `npkc`, `npkg`, harness, check script or build, by this seat or an agent. `check_refs` is held with it.
 >
-> **The room:** Max share only, `sonnet` agents, no Fable. **The fuzz chain's cap: 15 points of `weekly_all` from 1 % at 21:02:44, so stop at 16 %** (`top_15`, `t15_cap53.txt`; other seats' use counts against it, by intent). `weekly_all` was **4 %** at 21:52:15 (+3). Read `MANAGEMENT/meters/claude-usage-log.csv` (never `usage-log.csv`) at each batch boundary, and report the delta. The compiler comes first.
+> **Pushes: MANAGEMENT pushes** (the author's word ≈23:28, `t15_pushroute54.txt`). This seat never pushes. Send `top_15` one line per repository: path, branch, the exact sha, how far ahead, the final verifier's PASS on that sha (or "board and record only"), and whether it carries any README or `docs/` change.
+>
+> **The room:** Max share only, `sonnet` agents, no Fable. **The cap stops at 16 % `weekly_all`** (15 points from 1 % at 21:02:44, other seats' use counted). It was **7 % at 23:32:39** (+6). Read `MANAGEMENT/meters/claude-usage-log.csv` at each boundary, and stop at a subcycle boundary if the cap comes near.
 >
 > **Where it stands:**
-> - **Fuzz:** `9eeb15a` (LOCAL, 3 ahead of `origin/main` `faa27bb5`: `b7b1581`, `9edb551`, `9eeb15a`), **VERIFIED** (`t1-nfuzz-recode2-fv-2210`: `VERIFY nitpick-fuzz recode2 9eeb15a PASS`, 10/10), its push line with `top_15`. **Its pin is `84f79d41`**; released (T1).
-> - **Regex:** `a23533d0`, level, `CLAIMED s1` at rest.
-> - **The workbench:** ahead of `origin/main` `48f4aa01`, its push line with `top_15` at this block's commit.
-> - **The rest:** time `s2`, parse `s2`, sockets `s3` at rest. The pin is `84f79d41`.
+> - **Fuzz:** `df0df1f` PUSHED (`top_15`, 23:29), level, released. Its pin is `84f79d41`.
+> - **Time:** `f354cd0` LOCAL, 1 ahead of `74b6ee1`. The plan is unverified; Q-B1 … Q-B4 are with `top_15` (asked 23:4x), Q-B2's spelling for the compiler manager.
+> - **Regex:** `a23533d0`, level, `CLAIMED s1` at rest (0.3.0a DONE).
+> - **The workbench:** ahead of `origin/main` `921ef9a` by this seat's board and record commits. Send that push line.
+> - **The rest:** parse `s2` and sockets `s3`, at rest.
 >
-> **Next:**
-> 1. **FIRST, the cc0059 label fix** (`top_15` 22:1x; this seat's slip, `BRIEF_c.md` step 8). In `9eeb15a`'s `KNOWN_DEFECTS.md` the bullet "Already failing at fuzz's current pin `2e1cb4a`, out of rule 177's scope …" groups cc0059 with as0437, ty1439 and ty1754, and names only as0195, as0307 and ty1942 as S109's. But cc0059 IS S109's (fuzz's PROGRESS S109; PLAN F-4 l.862). Check S113 and `9eeb15a`'s table row for the same grouping.
->    - Claim fuzz on T1, then dispatch a records-only worker (general-purpose, `sonnet`): those lines only, the facts kept, one local commit, no other path.
->    - Then a short verifier (`npk:verifier`, `sonnet`): the diff is those lines only, the clone clean, `gen/m11.py --check` 0 errors.
->    - Then the second push line to `top_15`, and release fuzz.
-> 2. **Owed, the next fuzz cycle** (`top_15`): re-code ty1439 (its claim RETIRED at the pin, TYPE l.1780–1785, `arena_make`) and ty1754 (CHANGED, TYPE l.2144) under rule 177, and read as0437 (`=>!`, MEMORY l.168). A retired claim is not a known failure. Ask `top_15` for the room.
-> 3. **Owed:** time's census of its 15 BORROW-011 sites against Addendum E, at time's `84f79d41` adoption.
-> 4. **Then ask `top_15` for the next stream:** parse (3 probe sites at the pin), sockets (1), time.
+> **Next, in `top_15`'s order, each on its go after the timing:**
+> 1. **The owed fuzz cycle.**
+>    - Claim fuzz on T1, then dispatch `r84L/fuzz_owed/BRIEF_w.md` (`0f7517cd5b1adf9f`) to a general-purpose sonnet worker, ONE commit on `df0df1f`. It covers ty1439 `refuse:NITPICK-TYPE-009` with ty1439b, ty1754 `refuse:NITPICK-TYPE-106` with ty1754b, and as0437 `=>!`, each with a STOP test at its subject's site.
+>    - Then a short sonnet verifier: write its brief on `fuzz_cc0059/BRIEF_v.md`'s model, plus runs of the 5 rows at `84f79d41`.
+>    - Then the push line, and fuzz released.
+> 2. **Time 0.4.0b.**
+>    - First the plan verifier (`npk:verifier`, sonnet), with `check_refs`.
+>    - Then `top_15`'s rulings on Q-B1 … Q-B4 into the dispatches.
+>    - Then the plan's steps 0–7, a fresh sonnet worker per run of steps (about 580 k tokens in all). A STOP goes to `top_15`, and a fix must be RIGHT by the live rules.
+>    - The suites' PASS/FAIL counts at the new pin are the figure the author is waiting for.
+> 3. **Then sockets, then parse** (smallest first).
 >
 > **What this seat has stopped trusting:**
-> 1. **A time typed, not read:** "21:50" was 21:47 (`6160fe8`).
-> 2. **A list in its own brief not checked against its source:** cc0059's S109 label.
-> 3. **A worker's "named list" written after a run:** compare it with the list the brief gave before dispatch. Batch (b)'s matched.
+> 1. A time typed, not read: "23:28" and "23:31" were 23:27 and 23:30.
+> 2. A hash read off a listing by position: read it by its file's name.
+> 3. A file's absence checked at one path: time's `SAFETY.md` is at `meta/specs/`. Use `find`.
 >
-> **Take the lock** with `.internal/landing/scripts/take53.py` (`take53.py`'s hash in `RECORD.md`), adapted to the successor's values:
+> **Take the lock** with `.internal/landing/scripts/take54.py` (`e60284e2398d137d`), adapted to the successor's values:
 > - HEAD the release; line 14 `none`; no marker;
-> - `_53`'s id `f1365942-4412-40b8-832e-b7f9f69713d4` gone by registry `1687734.json` and `ListAgents`;
-> - the 9-tree sweep, with fuzz **3/0** at `9eeb15a` (unpushed), the workbench ahead by its count, the rest 0/0;
-> - the pin's `SHA256SUMS`; `check_refs` at its 2 known leak lines;
-> - hazard 4 over this seat's commits `ad6bdf2..`.
+> - `_54`'s id `de177449-86af-401f-930d-80b300018ac7` gone by registry `2167792.json` and `ListAgents`;
+> - the 9-tree sweep, with time **1/0** at `f354cd0`, the workbench ahead by its count, and the rest 0/0;
+> - the pin's `SHA256SUMS`; `check_refs` after the timing;
+> - hazard 4 over this seat's commits `68a481d..`.
 >
 > `top_15` is at `uds:/run/user/1000/cc-socks/623506.sock`.
 >

@@ -21228,3 +21228,10 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **A slip of this seat's, the third this tenure:** the NOTES said "Time has no `SAFETY.md` today". It is at `meta/specs/SAFETY.md`, last rule S-22; this seat checked only the repository's root. The planner found it and said so. A file's absence is checked by `find`, not at one path.
 - **The meter:** `weekly_all` 7 % at 23:32:39, +6 of the cap.
 - **This seat's context is at 81 %** (the hook, 23:45), past the hand-off point, so it writes its hand-off block now, at a clean point with nothing in flight.
+
+### Handoff — `nitpick-libs_54` → its successor, at a clean point — 2026-12-16 23:47 (shell time)
+
+- **The block** replaces `_53`'s at BOARD l.18–74 (57 lines; `_53`'s is in history at `987e0af`). Its copy is `.internal/landing/r84L/handoff54.md` (`140b1d838d527133`), equal to the board's lines by `diff`.
+- **Its contents:** the read order; the standing rules with the credit rule; QUIET MACHINE; MANAGEMENT's push route; the room (7 % at 23:32:39, the cap 16 %); where each repository stands; the next three items in `top_15`'s order; this seat's three slips; the take by `take54.py` adapted.
+- **Nothing in flight.** Held: the lock, regex `CLAIMED s1` at rest, and time `CLAIMED s2` with its plan at `f354cd0`, LOCAL and unverified. This seat holds the lock IDLE until `top_15` opens the successor.
+- **The tenure's cost:** two sonnet agents for the cc0059 fix (84,007 tokens) and time's planner (274,121), so 358,128 tokens; `weekly_all` 6 → 7 %.
