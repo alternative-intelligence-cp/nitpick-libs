@@ -21866,3 +21866,21 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **The meter:** `weekly_all` **39 %** at 2026-12-17T14:31:36 (fetched; logged 14:31:40), the newest `weekly_all` row of `MANAGEMENT/meters/claude-usage-log.csv`, 11 minutes old at the take. Under 44 %.
 - **A slip of this seat's, the first this tenure:** at 14:40:3x a `cd` into `.internal/landing` (inside a listing of the scripts) moved the session's primary directory, the thing the standing rules warn against. It was undone at once (14:40:43). Nothing was written there.
 - **The model:** Opus 5.5 (`claude-opus-5-5`).
+
+### Time 0.4.0b — step 4b dispatched: probe10 by `management_172`'s (a′), case1b and case5b by Addendum I — 2026-12-17 14:45 (shell time)
+
+- **The worker** `s2-ntime-0.4.0b-w04b-1445` (`npk:worker`, `model: sonnet`), the §6 header lines with NOTES naming `.internal/landing/r84L/time_040b/dispatch_w04b_58.txt` (`4bb1b8b27408c316`, 39 lines), read whole first.
+- **Its run:** "step 4b", `_57`'s small step of its own (RECORD, 10:44), finishing step 4's held rows by the two rulings `top_17` relayed at 10:43 (`t17_m172_57.txt` `b6f2ce5b71321387`), in ONE commit:
+  - **probe10 by (a′):** from step 4's scratch copy `$A/s4/probe10_view_edges.npk` (Q-B3 (a)'s out-parameter already in it), exactly 172's three changes: l.142 `string:v = raw make_view(6i64, (@vblk) =>! wild int8->->);`; a NEW `if ((v.ptr =>! wild int8->) != vblk) { exit 18i32; }` before `fixed uint8[]:vb = string_bytes(v);` (exit 18 is unused in the file, checked here); l.153 `string:t = raw tail_view(vblk, 6i64, 4i64);`. The two crossings carry probe06c l.85's test-only comment; the header one dated paragraph. **Teeth:** mutant A (no `drop drop_view(vblk);`) must exit 96 at -O0 and -O2; mutant B (no `<-blk_out = blk;`) is recorded as information.
+  - **case1b and case5b by Addendum I:** from `$A/s4/notkept/`, `pass move(<-(#ptr_add<T>(v.items, v.count))) =>! T;` and `T:dying = move(<-(#ptr_add<T>(v.items, i))) =>! T;`; never `move((…) =>! T)` (TYPE-024); no other spelling tried; the headers' TYPE-107 quote replaced by Addendum I's with the old kept in a dated sentence.
+  - **The "not written" lines** (case1 and case5 headers, `generic_element_move/README.md`, `TRANSCRIPT.txt`, `tests/probe/README.md`'s probe10 row) by dated notes, never rewrites.
+  - `check_denominators`' forced numerals.
+- **The expectations, written here BEFORE the run, by script:** `r84L/time_040b/expect4b_58.py` (`683e4c9f69ee5c49`) over step 4's `c4_new.tsv` (`e324d9942e78ec50`), `r4_new.txt` (`48b139440b8abb61`) and `r0_old.txt` writes `expect4b_58.txt` (`cea4cba504fe05c5`, 25 lines):
+  - (a) the census: 171 files, 119 compile, 52 refused; probe10 (TYPE-085 at 66:18 at `c4_new`) and the two new rows with no report; case1 and case5 TYPE-107 moved by their header's line change only; the other 166 rows byte-equal;
+  - (b) the harness RED with EXACTLY r0_old's two failures (probe22, system_zone_etc, exit 20), `152 unit(s) of 154 passed`, probe10 ok as r0_old (exit 0, both legs), the new rows ok at exit 0;
+  - (c) the heap instruments unmoved; (d) `q4b_units.tsv` against `r4_new`;
+  - (e) **`check_denominators`, `_57`'s lesson:** `npk_total` 169 → 171 and `defect_total` 38 → 40; `suite_roots`, `probe_dir`, `probe_error`, `probe_exit` and `tests_error` unmoved (step 4's own diff shows defect rows are not suite roots and the probe glob is not recursive);
+  - (f) the teeth; (g) README changes, so the push line will say README.
+- **Addenda F, G and H:** the step adds no lock, task, spawn, `atomic` or `shared_arena`; the worker greps every touched `.npk` (expected 0).
+- **The meter:** `weekly_all` **39 %** at 2026-12-17T14:31:36 (the log's newest row, 14 minutes old at dispatch), under the 44 % pause line.
+- **Reason:** `top_17`'s order (≈14:40, `t17_take58.txt`): step 4b, then 7, then 6b. W-16: this seat writes no library file; one agent at a time, nothing else live.
