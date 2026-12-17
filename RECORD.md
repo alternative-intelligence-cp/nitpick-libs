@@ -21533,3 +21533,28 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **probe03's crossing is a stored `wild int64->` local in a test** (the plan's, M4, D-019). Addendum E's four conditions are written for the library's crossings ("this binds time's 15 sites"), and this step makes none in `src/`. This seat reads the probe's fixture as outside them, as regex 0.3.0a's `Mirror` units hold their crossings in the test (its PD-201). That reading is put to `top_16` with this entry.
 - **The meter:** `weekly_all` **18 %** at 2026-12-17T05:22:25 (the log's newest row, 5 minutes old at dispatch), +2 since 04:23:29 with no libs agent live. That is under the 20 % line. If it crosses 20 % during this unit, the unit (worker, then verifier) finishes, and `top_16` is told at its boundary.
 - **Reason:** `top_16`'s GO (05:21, `t16_go56.txt`); W-16, this seat writes no library file; one agent at a time, nothing else live.
+
+### Time 0.4.0b — probe03's test-held crossing RULED in step 2 on regex's S-26 and RX-259; the step-2 verifier's belt for it set — 2026-12-17 05:31 (shell time)
+
+- **`top_16` 05:29**, saved verbatim as `.internal/landing/r84L/t16_probe03_56.txt` (1,117 B, `505bba8adeb10f82`). It pushed the workbench `9108432..63514d4`, and **TOOK this seat's reading of probe03 on two conditions:**
+  1. PD-201 cited exactly: file, line, words. If it doesn't say test-held crossings are outside the library's rules, STOP.
+  2. A one-line comment at the crossing.
+- **Condition 1, found and shown, at 05:30:07 to `top_16`.** PD-201's own words do not carry the exemption; the precedent is a rule plus ratified practice:
+  - **PD-201** is at nitpick-regex `meta/roadmap/0.3/0.3.0a.md` l.317: "The checks' failing branches are driven by a `Mirror` struct and the one crossing `(@b) =>! wild Mirror->` …". It is ratified as **RX-259**, `meta/DECISIONS.md` l.6922.
+  - **The scope is S-26's**, `meta/specs/SAFETY.md` l.376: "a `=>! wild uint8->` **in `src/`** stands DIRECTLY under a runtime check …". Its condition (3) is "never stored in a local".
+  - **The practice:** `tests/unit/bytes_check_reserve_past_header.npk` l.27 holds `wild Mirror->:m = (@b) =>! wild Mirror->;`, stored and unchecked, in a test. It passed regex's plan verifier and final verifier.
+  - `top_16`'s grep had found nothing. Outside `meta/roadmap/`, regex's tree cites RX-259, not PD-201 (0.3.0a's renumbering).
+- **`top_16` 05:3x, saved as `t16_pd201_56.txt`** (1,006 B, `5b6141592b3e88fe`): **condition 1 MET**, read by `top_16` at all four lines. **probe03 stays in step 2.**
+  - **The difference, recorded here as asked:** Mirror's crossing retypes a struct pointer. probe03's feeds `#ptr_add<int64>`, which has no count, so a fault in the probe could read out of bounds inside the test.
+  - Hence a detector run of probe03 in the step-2 verifier.
+- **Condition 2:** this seat sent the running worker (05:30) one comment line for each of probe03's three crossings: "Test-only crossing (2026-12-17): Addendum E binds the library's crossings in src/; a probe's fixture ships nothing (cf. nitpick-regex S-26, "in `src/`", and RX-259's test-held `Mirror` crossing)." It was told that if it has already committed, it must not amend, and must say the comment is missing.
+- **The detector, measured here, not assumed** (told to `top_16` 05:31:18):
+  - the pin `84f79d41` holds only `npkc` and `npkrt.o`, with no detector runtime. The "olddet/newdet" links of `management_171`'s result are the compiler runner's, and W-18 forbids building the compiler here;
+  - `nm npkrt.o` shows only `main` and `npk_failsafe` undefined: the runtime has its own allocator, so ASan's and valgrind's malloc interposition cannot see a `buffer_new` block's bounds;
+  - `valgrind` is `/usr/bin/valgrind`; clang 20.1.2's ASan runtime is on disk, unused.
+- **`top_16` 05:3x, saved as `t16_v02plan_56.txt`** (695 B, `6cccf7b8e592df5d`): **APPROVED (i)–(iii) with two planted controls.** The step-2 verifier:
+  - (i) bounds every `#ptr_add<int64>` offset in probe03 by reading: a literal 0 or 1 over `buffer_new(16i64)`;
+  - (ii) runs probe03 under `valgrind --tool=memcheck --error-exitcode=99` at -O0 and -O2, at both pins;
+  - (iii) plants two controls in scratch, `k = 2` (just past the block) and a far read `k = 1<<20`, to show what the belt catches.
+  - The record will say plainly: **the bound rests on (i); (ii) shows only that no far or uninitialised read happens.**
+- Nothing else in flight: the step-2 worker `s2-ntime-0.4.0b-w02-0527` is running.
