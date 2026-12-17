@@ -21464,3 +21464,9 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **Nothing in flight.** The in-flight row is removed. Time's row says steps 0+1 DONE and VERIFIED, and step 2 is next for `libs_56`.
 - **The tenure's cost:** nine sonnet agents, 1,072,056 tokens. `weekly_all` 15 → 16 % (`top_16`'s 04:12:06 reading).
 - **This seat now holds the lock IDLE** until `top_16`'s word to release it at `libs_56`'s opening (04:51:12).
+
+### `libs_56` moves to the 05:18:57 roll-off; this seat stays parked — 2026-12-17 04:31 (shell time)
+
+- **`top_16` 04:3x**, saved verbatim as `.internal/landing/r84L/t16_slot55.txt` (268 B, `a1a76340e6882404`): `libs_56` opens at the **05:18:57** roll-off, not 04:51:12, because the compiler found a release in its landing and needs the 04:51 slot for the fix. This seat stays idle with the lock, dispatches nothing, and releases on `top_16`'s word.
+- **Line 14's HAND-OFF clause** now names 05:18:57, with 04:51:12 after *Before:*. **The hand-off block is unchanged** (`b07f9910c60e1a8f`): its "opening on the 04:51:12 roll-off" is superseded by line 14, which `libs_56` reads first.
+- Nothing in flight; no agent live.
