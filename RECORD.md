@@ -21162,3 +21162,24 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **Corrected forward (a slip of this seat's):** the DONE line was first written "23:28", a time typed, not read. `date` read 23:27:10, and the line now says 23:27.
 - **The push lines to `top_15`:** fuzz `df0df1f`, 1 ahead of `9eeb15a`, PASS on that sha, no README or `docs/`; and the workbench, board and record only.
 - **The meter:** `weekly_all` 6 % at 23:23:01, +5 of the cap.
+
+### `top_15`'s rulings on the owed fuzz cycle; MANAGEMENT now pushes; the pushes of `df0df1f` and `921ef9a`; item 4 read — 2026-12-16 23:31 (shell time)
+
+- **The rulings** (`top_15`, after this seat's message of 23:27:29), saved verbatim as `.internal/landing/r84L/t15_rulings54.txt` (1,672 B, `b176f268921939d2…`):
+  - **ty1439** is a SUBJECT re-code with ty1439b (`arena_make(4i64)`), and NOT plain `refuse`: P-4 (i)'s lesson is that a subject row names its code. The code is the census's pin measurement (`fz_moved.tsv`) at the subject's site, the expectation written before this cycle's runs, recorded as "measured at `84f79d41` (census); no reference line names the code".
+  - **ty1754** is SUBJECT, at the census's code, with ty1754b (the `=>!` binding, `run:0`).
+  - **as0437** is INCIDENTAL: re-spelled `p =>! wild int8->`, keeping `compile`. AST l.470 goes to the compiler manager as stale.
+  - **Credit:** a trailer names the model that did the work, plus this seat's when its brief dictated the exact text. `df0df1f`'s stands.
+  - **The go** is `top_15`'s word after the timing (~01:05): one sonnet worker, then a short verifier.
+- **The census's codes, read here** (`MANAGEMENT/keep/2026-12-15/management_165/fuzzclaims/fz_moved.tsv`; its PIN column is `2e1cb4a`, its MAIN column `84f79d41`, as batch (c)'s evidence l.59–61 agrees):
+  - ty1439 `TYPE-009:1` → `TYPE-009:1+TYPE-097:1`;
+  - ty1754 `TYPE-097:1` → `TYPE-106:2`;
+  - as0437 `BORROW-011:1` at both.
+  - The census holds no sites, so the brief has the worker measure the sites first (as batch (c)'s step 1) and STOP if the chosen code is not at the subject's site.
+  - This seat's reading for ty1439: TYPE-009 is the cast's own refusal, printed at both pins. TYPE-097 is the wild-provenance crossing that `84f79d41` added (MEMORY l.236).
+- **MANAGEMENT pushes** (`top_15` 23:29:19, by the author's word at ~23:28; saved as `r84L/t15_pushroute54.txt`, 703 B, `eb55df2bb7a8a111…`). It pushed fuzz `9eeb15a..df0df1f` and the workbench `987e0af..921ef9a`, both confirmed by `ls-remote`. This seat still never pushes. Line 14's push wording is rewritten to the new route, and the credit rule is added.
+- **Item 4, read here before asking:**
+  - Every library's `nitpick.toml` has an empty `[dependencies]`, and no `src/` holds a `use "n…/"` of another library, so dependency order decides nothing.
+  - The sizes: sockets has no `src/` and 20 probe programs (1 site at the pin, TYPE-106); parse has 65 lines of `src/` and 31 test programs (3 sites); time has 3,049 lines and 155 test programs (its 15 BORROW-011 sites and the owed Addendum E census).
+  - Board line 13's standing order (`top_13`, 12-15) is "regex first, then time, then the rest". Regex's 0.3.0a is DONE and verified at `a23533d` (this record, 04:52), though its s1 row still opens with the amended plan.
+  - So the standing order and `top_15`'s smallest-first test disagree (time against sockets). Put to `top_15`.
