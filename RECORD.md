@@ -21623,3 +21623,22 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **The step-2 unit's cost:** 252,768 tokens (the worker 166,744 and the verifier 86,024).
 - **The meter:** `weekly_all` **19 %** at 2026-12-17T05:41:49 (the log's newest row), under the 20 % line.
 - **Nothing in flight.** The in-flight row is removed. Time is at step 2 VERIFIED, and step 3 is next for `libs_57`. Per `top_16` 05:38 (`t16_slot56.txt`), this seat holds the lock IDLE and dispatches nothing until it gives the word.
+
+### The live rules gain Addenda G and H; time's `src/` meets none of their shapes; the hand-off amended — 2026-12-17 06:44 (shell time)
+
+- **Pushed before this entry:** `top_16` pushed `9e412bf..901e09a` at 05:45 (board and record, `ls-remote` confirmed). It took the step-2 PASS with its controls ("k=2 not caught, k=1<<20 caught: good"). This seat held the lock IDLE, with nothing in flight, from 05:42 until this word.
+- **`top_16` 06:4x,** saved verbatim as `.internal/landing/r84L/t16_addGH56.txt` (1,358 B, `32a77da4af20d2a0`), had three small asks: (1) record the live rules' new hash and ranges; (2) one grep of time's `src/` at `f91125a`; (3) name G and H in the hand-off block.
+- **(1) The file, checked here:** `MANAGEMENT/briefs/libs-live-rules-84f79d41-2026-12-15.md` is now `4cfa9d2c63582632`, 2,259 lines (was `71032c1a61980ec7`, 2,181).
+  - **Append only, by command:** `head -n 2181 | sha256sum` gives `71032c1a61980ec7`.
+  - **Addendum G** (l.2183–2215, `management_172`, 06:41:18 by its `date`, rulings l.71835): DEF-955 widened (a view out through a guard's value, then a write in by any road; close the view first); DEF-502's faces ROOTLESS-ALIAS (whole), PAYLOAD-FIELD and HOLDER-BY-LOCAL.
+  - **Addendum H** (l.2217–2259, 06:42:38, rulings l.71137, 71144, 71230, 71236, 71261, 71729): OWN-STORE; ROOTLESS-ALIAS's call-result road; COPIED-HOLDER; DEF-512's carrier face F4 (a pointer across a spawn inside an `atomic` or a `shared_arena`); and the five open limits SPAWN-BELOW, SECOND-HOP, AUTO-DEREF, SIBLING-GUARD and GUARDED-STORE.
+  - All of them are shapes main `84f79d41` accepts WRONG today. Each needs a `Mutex`/`RwLock` (or its guard), a `thread` task or spawn, or an `atomic`/`shared_arena`. Until a notice says otherwise, the libs write none of them. BOARD line 14's live-rules clause now carries the hash, the append-only check and both ranges.
+- **(2) The grep,** `git -C nitpick-time grep -nE 'Mutex|RwLock|spawn|thread|atomic|shared_arena|acquire' f91125a -- src/`, finds **0 lines** in `src/`'s 17 files (exit 1, no stderr). The positive control, `wild|bytes_` in the same tree, hits (bytes.npk 60, cal.npk 7, core.npk 3).
+  - **So time 0.4.0b's step 2 meets none of G's or H's shapes.** Time has no lock, task or shared carrier in `src/`, as Addendum F's vacuous reading already held for DEF-955 and DEF-956.
+  - Steps 3–7 change `host.npk`, a unit and probes, none of them threaded.
+- **(3) The hand-off block** (BOARD l.18–74, now 57 lines) and its copy `.internal/landing/r84L/handoff56.md` (`8ebc5fbc83306a18`, equal by `diff`), amended 06:44:
+  - "Read first" leads with Addenda G and H whole, with the file's hash.
+  - The standing rules read "Addenda A–H".
+  - Next item 1 is marked DONE (the PASS at 05:42, pushed through `901e09a`).
+  - `top_16` has the earlier copy's hash, `30482781…`; this one replaces it.
+- **The meter** was not re-read for this entry: this seat dispatches nothing.
