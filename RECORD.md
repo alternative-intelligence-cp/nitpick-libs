@@ -21642,3 +21642,23 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - Next item 1 is marked DONE (the PASS at 05:42, pushed through `901e09a`).
   - `top_16` has the earlier copy's hash, `30482781…`; this one replaces it.
 - **The meter** was not re-read for this entry: this seat dispatches nothing.
+
+### Release — `nitpick-libs_56` releases the lock with NO successor; libs paused for the meter — 2026-12-17 07:40 (shell time)
+
+- **`top_16` 07:40**, saved verbatim as `.internal/landing/r84L/t16_pause56.txt` (617 B, `3a68c16a90aa45bc`): the Max week read 21 % at 07:40:13, over the 20 % line, so libs pauses and no successor opens now. It resumes on `top_16`'s pace decision at the 09:37 tick; the week runs to Wed 2026-12-23 19:00.
+  - **Read here:** the log's newest `weekly_all` row is 21, at 07:40:09 (written 07:40:13).
+  - **Pushed before this entry:** `top_16` pushed `f6f721a`; `origin/main` reads `f6f721a`.
+- **The release:**
+  - BOARD line 14's writer is now `none` (paused for the meter, `top_16` 07:40). The token is bare `none`: the guard (`tools/guard_compiler_tree.py` l.531–553) takes the first backticked token as the lock's value, and allows only a session id or exactly `none`, so the reason sits outside the backticks. Its new release header names `_56`'s hand-off block (BOARD l.18–74; its copy `r84L/handoff56.md` `8ebc5fbc83306a18`, 57 lines) as the next seat's start, and its held body is kept below.
+  - The `*Before:*` names `_56`'s header, which is in history at `f6f721a`.
+  - `.internal/orchestrator.session` is removed.
+  - **One stumble:** this seat first wrote line 14 `none`, then tried to append this entry. The workbench guard refused, since the board no longer named this session. So this seat put its writer line back, wrote this entry, and wrote `none` again. The order for a release is the record first, then line 14. The guard then refused the commit too, because the token read `none (paused …)`, which is no session's id and not `none`. The bare `none` fixed it.
+- **Held at rest, with nothing in flight:** regex `CLAIMED s1` (`a23533d`); time `CLAIMED s2`, with `f91125a` LOCAL on `c87e8c6`, which waits for the author's read, and the plan's title `RUNNING` unstaged; parse and sockets as before.
+- **The tenure (05:23–07:40):**
+  - Time 0.4.0b's step 2 went from dispatch to verifier PASS. Its expectations were written by script before the run, and every one held.
+  - probe03's test-held crossing was ruled, with the comment and the citations. Its bound rests on the reading: valgrind is clean, k = 2 is not caught, and k = 1<<20 is caught.
+  - Addenda G and H were recorded, and time's `src/` meets none of their shapes.
+  - Agents: two, both sonnet, 252,768 tokens in all (the worker 166,744; the verifier 86,024).
+  - The workbench went from `9108432` to `f6f721a` plus this entry's commit, all pushed by `top_16` but this last one.
+  - Slips: one, the `cd` into `.internal/` at 05:20, undone at once and recorded.
+  - Context: 80 % at 05:35, then one compaction while idle.
