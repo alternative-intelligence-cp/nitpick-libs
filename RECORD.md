@@ -21353,3 +21353,18 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - Regex's 0.3.0a met the same `[bad-status]` at its first plan verifier (FAIL, then a fix of line 1, `4cf9243`). Fixing both first costs one small worker; a verifier FAIL would cost a verifier as well.
 - **The fix** `s2-ntime-0.4.0b-fix-0347` (general-purpose, `model: sonnet`), brief `.internal/landing/r84L/time_040b/BRIEF_fix.md` (`6210d4da1535b8a6`): ONE commit on `f354cd0` changing two lines of `0.4.0b.md` by exact text (line 1 → `— PLANNED`; l.104 → `git -C ../../nitpick show 84f79d41:<path>` "(the compiler tree, two levels above this repository's root)"), `check_refs` 0 findings and `check_record` `[no-report]` only before the commit, else restore and BLOCKED. Its trailers name Claude Sonnet 5.5 and, since this brief dictates the exact text, Claude Opus 5.5 (the credit rule). Time stays `CLAIMED s2`; the in-flight row heads `## In flight`. Reason: `top_16`'s GO; W-16.
 - **The meter:** `weekly_all` 15 % at 03:37:47 (the log's newest row), under the 20 % line.
+
+### Time 0.4.0b — the plan's fix DONE at `c87e8c6`; the plan verifier dispatched — 2026-12-17 03:49 (shell time)
+
+- **The fix** `s2-ntime-0.4.0b-fix-0347` (general-purpose, sonnet, 50,424 tokens, 4 tool uses, 16 s): time's `c87e8c6a8b255e0885172204515d6ea79a426c98`, parent `f354cd0`, LOCAL (2 ahead of the tracking ref `74b6ee1`), clean. `0.4.0b.md` `2985e2ce769db491` → `2f4125c5364f8e3c`, 801 lines, two lines changed (l.1 `— PLANNED`; l.104 `git -C ../../nitpick show …`). Checked here: `git diff --numstat f354cd0 HEAD` = `2 2` on that file alone; the trailers (Sonnet, Opus, this session); `check_refs` all clean; `check_record` `[no-report]` only (it exits 1 on that, which is right for a plan).
+- **The plan verifier** `s2-ntime-0.4.0b-pv-0349` (`npk:verifier`, `model: sonnet`), on the §6 template, `.internal/landing/r84L/time_040b/dispatch_pv55.txt` (`a5cd2de1baa3c54a`, 24 lines), modelled on regex's `dispatch_s1_0.3.0a_pv51b.txt`. PASS needs (1)–(6):
+  1. hygiene;
+  2. §1 against `management_165`'s measure, and `npkc` at both pins on `src/` (the 15 BORROW-011 at their ledger positions);
+  3. the census of the 15, each with its fix spelling and the rule line naming it, plus **one out-of-range scratch program per distinct fix spelling, run at `84f79d41`, which must trap or return an Error and never clamp** (Q-B4's first term, measured, not read);
+  4. Q-B1 … Q-B4 against the plan: Q-B1's "not exported where the language allows" read from the pin's reference; Q-B2's sites mapped to `management_171`'s three shapes; Q-B3's out-parameter; **Q-B4's second term (units' right-input results unchanged) present in step 3 or ABSENT, absent being a finding this seat carries into step 3's dispatch**;
+  5. the design rules (`Mutex`/`RwLock`/`spawn`/`await` as code: 0 expected; every `=>! wild`);
+  6. the decisions' quotes verbatim.
+  - (7) worker-readiness and (8) anything else are findings.
+  - No harness suite run. Evidence only in this seat's scratchpad `pv55/`.
+  - Reason: `top_16`'s GO; a plan is accepted only at its verifier's PASS.
+- **The meter:** `weekly_all` 15 % at 03:37:47 (the log's newest row), under the 20 % line.
