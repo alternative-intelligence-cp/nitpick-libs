@@ -21207,3 +21207,24 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - its writes: the plan file, an optional tools folder and the README's row, ONE local commit.
   - Reason: `top_15`'s ruling; one agent at a time, and nothing else is running.
 - **The meter:** `weekly_all` 6 % at 23:23:01, +5 of the cap.
+
+### Time 0.4.0b — the planner DONE at time `f354cd0`; four questions to `top_15`; a slip of this seat's in its NOTES — 2026-12-16 23:45 (shell time)
+
+- **The planner** `s2-ntime-0.4.0b-plan-2334` (`npk:planner`, sonnet, 274,121 tokens, 39 tool uses, 11 min): time's `f354cd0` `cycle 0.4.0b: the plan — …`, parent `74b6ee1`, LOCAL. It holds `meta/roadmap/0.4/0.4.0b.md` (`2985e2ce769db491`, 801 lines) and the README's 0.4.0b row, 2 files +813. The trailer is Claude Sonnet 5.5's. It ran no `npkc`, harness, check script or build. `check_refs` is deferred to the plan verifier.
+- **The plan:**
+  - PD-204 … PD-208; all 44 measured sites in its §1 table (rows 1–41, some grouped).
+  - **The census of the 15:** each is a `.ptr` use the door refuses, not a crossing, so none meets Addendum E today.
+    - The primary fixes remove the crossing: `bytes.npk`'s six take the buffer's own checked range or index; `host.npk` l.257 and l.298 read `b[0…n]`; l.295 is `read(d.value, b.ptr, b.len)`, the door's own spelling.
+    - The six timespec reads (`host.npk` l.128–171) take an `int64[2]` array the kernel fills, if measure M3 accepts it by the live rules' wording; that is Q-B1.
+    - The fallback (step 3x) is a crossing under a fail-closed check with an S-23 row and a failing-branch unit.
+  - Steps 0–7 for fresh sonnet workers, about 580 k tokens in all, with a stop after each step. CI's three values are copied from regex's; the suites' PASS/FAIL table is step 7's.
+- **The questions** (§4, l.722–760):
+  - **Q-B1, a STOP for the six timespec reads:** (a) the array if M3 accepts it by the rules' words; else (b) a core helper. (b) or (c) changes a public surface, so the author's or management's.
+  - **Q-B2, a STOP for `probe06`, `probe06c`, `probe12`, `probe12b`:** the live rules spell no read or move of an owning element out of a `wild T->` field. (a) a one-line spelling from the compiler manager; else (c) retire three and (a) for `probe12`.
+  - **Q-B3, a STOP for `probe10`'s `drop_view`:** (a) a `wild int8->->` out-parameter.
+  - **Q-B4, management's reading, not a STOP:** does a fix with no crossing satisfy Addendum E? The planner recommends yes; the fallback costs about 70 k more.
+  - **For the compiler seat:** `BUILTIN_REFERENCE.md` l.262 still gives `.ptr` with `#ptr_add` as the way to read at another width.
+- **Checked here:** HEAD `f354cd0`, parent `74b6ee1`, the clone clean; `git diff --stat` the 2 files; the plan's hash; the site rows run 1–41 over the 44; spot checks of `bytes.npk:141`, `:451`, `host.npk:128`, `:298`, `probe08_readlink` and `probe22_private_etc` each named. Step 0's expectation of 148/146 units agrees with time's CLAUDE.md.
+- **A slip of this seat's, the third this tenure:** the NOTES said "Time has no `SAFETY.md` today". It is at `meta/specs/SAFETY.md`, last rule S-22; this seat checked only the repository's root. The planner found it and said so. A file's absence is checked by `find`, not at one path.
+- **The meter:** `weekly_all` 7 % at 23:32:39, +6 of the cap.
+- **This seat's context is at 81 %** (the hook, 23:45), past the hand-off point, so it writes its hand-off block now, at a clean point with nothing in flight.
