@@ -21452,3 +21452,15 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - the steps-0+1 verifier, not yet in;
   - `weekly_all` 15 → 16 %.
 - **A typed time, the first of this tenure:** the 04:00 entry's heading was typed before `date` was read. It matched the commit's own time (04:00:06), so nothing needs correcting, but it was luck, not discipline.
+
+### Time 0.4.0b — the steps-0+1 verifier PASSES; nothing in flight; this seat parks with the lock — 2026-12-17 04:13 (shell time)
+
+- **The verifier** `s2-ntime-0.4.0b-v01-0411` (`npk:verifier`, sonnet, 60,727 tokens, 16 tool uses, 75 s): **`VERIFY nitpick-time 0.4.0b-steps0-1 PASS`**, 4/4. Evidence in this seat's scratchpad `v01/` (`SHA256SUMS` 47 lines, its digest `c766989306755ed3`).
+  - (1) The tree: HEAD `c87e8c6`, only l.1 of the plan changed (the `RUNNING` title), `step0.txt` and `matrix.tsv` at their hashes.
+  - (2) Step 0's figures, re-read from `$A`'s files: r0_old l.254 "RED -- 146 unit(s) of 148 passed … 4 pending", its two FAIL lines (l.189, l.217); r0_new l.492 "RED -- 115 unit(s) of 148 passed", 34 FAIL lines, the self-check passing, [7/9]'s library build FAIL (l.145), no [8/9] header; c0_old 165/118/47, c0_new 165/85/80; 26 BORROW-011 sites, the 15 `src/` ones exactly; the measure's 44 all present.
+  - (3) Its own programs at both pins, each SAME as `matrix.tsv`: M1e 0/0 at both; M3 `a.ptr` TYPE-019 at both; `@a` 0/0; **`@a[0i64]` 0/0 at both** (with `a[0] > 1.6e9` and `a[1] < 1e9`; no matrix row, since the plan stopped at the first accepted); M4 0/0; M5a TYPE-082 at both; **M5a2 `(<-b)[i]` 0/0 at both, the byte read back through the caller's buffer**; M6x BORROW-011 at `84f79d41`, 0/0 at `2e1cb4a`; **M6x by PD-205's view form 0/0 at both.**
+  - (4) probe22 l.91 `string:got = string_from_bytes(b.ptr, r.value);` is a second BORROW-011 site the measure lacks, hidden behind TYPE-085 at l.89:45.
+  - Findings: (a) the worker's `m3c3.npk` is the never-run candidate 3, so no row; (b) the 33 failing units were not mapped one-to-one to the 33 NEW-REFUSED files (step 7's census will).
+- **Nothing in flight.** The in-flight row is removed. Time's row says steps 0+1 DONE and VERIFIED, and step 2 is next for `libs_56`.
+- **The tenure's cost:** nine sonnet agents, 1,072,056 tokens. `weekly_all` 15 → 16 % (`top_16`'s 04:12:06 reading).
+- **This seat now holds the lock IDLE** until `top_16`'s word to release it at `libs_56`'s opening (04:51:12).
