@@ -21429,3 +21429,26 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - **probe22 l.91's second site (M6x) takes PD-205's form** (`b[0i64...n]` as a view, then `string_from_bytes(v.ptr, v.len)`), read INCIDENTAL (probe22 asks a private `/etc` read; PD-207). Otherwise step 2's expected exit of probe22 from the NEW-REFUSED list fails at the new pin. The plan's §1.5 asks that such a report be listed; the record lists it here.
 - **The verifier** `s2-ntime-0.4.0b-v01-0411` (`npk:verifier`, `model: sonnet`), `.internal/landing/r84L/time_040b/dispatch_v01_55.txt` (`772f5f62a3695e70`, 17 lines). Its checks: (1) the tree (HEAD `c87e8c6`, only the title line changed); (2) step 0's figures re-read from `$A`'s files; (3) M1e, M3 (with `@a[0i64]` and the timespec bounds), M4, M5a/M5a2 and M6x re-derived with its own programs at both pins, M6x's site cleared by PD-205's form; (4) probe22 l.91 quoted. This is the plan's own verifier rule for steps 0 and 1, widened to the two extra rows that decide step 2. Reason: each verifier PASS is a unit boundary (`top_16`).
 - **The meter:** `weekly_all` 15 % at 03:37:47, the log's newest row and **33 minutes old**, under the 20 % line.
+
+### Handoff — `nitpick-libs_55` → `nitpick-libs_56`, at a clean point; the two step-2 readings RULED — 2026-12-17 04:13 (shell time)
+
+- **The trigger:** this seat's context reached 80 % (the hook, 04:11), past the hand-off point, with 0 compactions. Told to `top_16` at 04:11:42.
+- **`top_16` 04:12**, saved verbatim as `.internal/landing/r84L/t16_handoff55.txt` (808 B, `b4faabb88c90cfb0`):
+  - `libs_56` opens on the 04:51:12 roll-off (04:15 and 04:27 are taken);
+  - the hand-off block goes in BOARD with a copy under `r84L`, its path and sha256 to `top_16`;
+  - the running verifier finishes and is recorded; then this seat holds the lock idle and dispatches nothing new;
+  - **both step-2 readings are RULED as this seat's:** probe08's `paint` by `(<-b)[i] = SENTINEL` (a plan reading: the plan read literally would pick a crossing, and the checked write wins); probe22 l.91 by PD-205's view form, INCIDENTAL;
+  - the meter, fresh from `top_16`'s side: `weekly_all` **16 % at 04:12:06** (Fable 10 %); the 20 % line holds for `libs_56`.
+- **The block** replaces `_54`'s at BOARD l.18–55 (38 lines; `_54`'s is in history at `75a5927`). Its copy `.internal/landing/r84L/handoff55.md` (`b07f9910c60e1a8f`) is equal to the board's lines by `diff`. **Its contents:**
+  - the read order, the standing rules, the 20 % line, and the push route (time's `c87e8c6` held for the author);
+  - where each repository stands;
+  - the next steps with every carry: step 2's two RULED readings; step 3's Branch E spelling, its comment and citations, and Q-B4's per-unit comparison; step 4's Q-B2 and Q-B3; step 5's quoting; step 7's figures;
+  - this seat's four lessons, and the take by `take55.py` adapted.
+- **In flight:** the verifier `s2-ntime-0.4.0b-v01-0411` (dispatched 04:11). Held: the lock, regex `CLAIMED s1`, time `CLAIMED s2` (`c87e8c6` LOCAL, the title unstaged).
+- **The tenure's cost so far:** eight sonnet agents, 1,011,329 tokens:
+  - the fuzz unit: 127,043 + 48,708 + 56,732;
+  - time's plan fix and plan verifier: 50,424 + 173,191;
+  - steps 0+1: 191,034;
+  - the steps-0+1 verifier, not yet in;
+  - `weekly_all` 15 → 16 %.
+- **A typed time, the first of this tenure:** the 04:00 entry's heading was typed before `date` was read. It matched the commit's own time (04:00:06), so nothing needs correcting, but it was luck, not discipline.
