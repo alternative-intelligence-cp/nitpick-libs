@@ -21256,7 +21256,7 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **`top_16` 00:21** (`uds:/run/user/1000/cc-socks/2362482.sock`): it takes over from `top_15`. This seat's terms stand: parked with the lock; `libs_55` opens at the 03:03:36 roll-off; the lock is released on `top_16`'s word then. Push lines go to `top_16`, under the same rule (the verifier's PASS on the exact sha, a fast-forward, no README or `docs/`).
 - Line 14 names `top_16` as the manager. The hand-off block is unchanged (`7a4cc8cb6893c642`); its "`top_15` is at …" line is superseded by line 14.
 
-### `top_16`: rule 165 ENDED; `libs_55` moves to the 03:32:07 roll-off; this seat stays parked — 2026-12-17 01:23 (shell time)
+### `top_16`: rule 165 ENDED; `libs_55` moves to the 03:32:07 roll-off; this seat stays parked — 2026-12-17 01:22 (shell time)
 
 - **`top_16` 01:23:**
   - The compiler's rule 165 run ENDED at 01:19:14, so `npkc` may run again and QUIET MACHINE is lifted.
@@ -21265,3 +21265,4 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **Line 14 now reads:** QUIET MACHINE LIFTED, and the PARKED clause names 03:32:07, each with its *Before:*.
 - **The hand-off block is unchanged** (`7a4cc8cb6893c642`). Its "QUIET MACHINE until `top_15`'s word" is superseded by line 14, and `libs_55` reads line 14 first.
 - **Context:** this seat's context was compacted once while parked (its first compaction). It re-read line 14 and the in-flight table; no agent is live.
+- **Corrected forward (the fifth typed time of this tenure):** this entry's heading said 01:23, which is `top_16`'s stamp, not this shell's. `date` read 01:22:47 at `5aedc99`, so the heading now says 01:22.
