@@ -21402,3 +21402,16 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - the plan's stop rules; the two baseline suites run in the background, one at a time.
   - Reason: `top_16`'s GO; the plan's §9 ("dispatch step 0+1 first … ~130 k").
 - **The meter:** `weekly_all` 15 % at 03:37:47 (the log's newest row), under the 20 % line.
+
+### Time 0.4.0b — Q-B1 answered: Branch E is right, `sys(228i64, clk, @a[0i64])` — 2026-12-17 04:00 (shell time)
+
+- **`top_16` 03:59**, saved verbatim as `.internal/landing/r84L/t16_qb1ans55.txt` (1,293 B, `ee0dc6660e2a4c02`), relaying `management_171`: **YES, right at `84f79d41`.**
+  - The spelling: `sys(228i64, clk, @a[0i64])` with a local `int64[2]:a`, then the checked reads `a[0i64]`, `a[1i64]`. `@a` is also right, but the element form is the tested one.
+  - `a.ptr` is rightly TYPE-019: a fixed array has no header.
+  - The caution to keep: the compiler never checks that the kernel's write fits the buffer. A timespec is 16 bytes and so is `int64[2]`; a comment at each call says so.
+  - **GO for `host.npk` rows 7–12 in step 3**, with no crossing and no public helper. The step's record cites the rule line and the result file.
+- **Checked here, by command:**
+  - the result file `MANAGEMENT/keep/2026-12-17/management_171/qb1/result.txt` hashes `cc7c2252719fbfff` (15 lines): cells `qb1_whole` (`@a`) and `qb1_elem` (`@a[0i64]`) exit 67 at `-O0` (old/olddet/new/newdet) and `-O2` on both compilers named, and the control `qb1_ctl` exits 1;
+  - the rule: the pin's `BUILTIN_REFERENCE.md` l.355–358, in the D-192 box under the `sys` row (l.349), "… integer-family at 64 bits or below, a kernel identifier (`fd`, `pid`, …), or a pointer (the one place an address becomes a number, at the trampoline)". l.349 itself says `sys` is "a road no rule checks: its arguments are kernel registers, with no bound and no direction";
+  - the tested form: the compiler's `tests/backend/programs/header_ptr_uses_ok.npk` at `84f79d41`, l.501, `sys(22i64, @fds[0i64])` on an `int32[2]` (read by `git show`).
+- **So Q-B1 takes (a), Branch E**, and step 3x is not needed for rows 7–12. Step 3's dispatch will carry the spelling, the comment and the citations. The plan's M3 (step 1, running now) tests only `a.ptr`, `@a` and `a.ptr =>! int64->`, so the worker's matrix stays as written.
