@@ -15,7 +15,7 @@ blocked, what is done. The durable plan is
 
 
 
-> **🔁 HANDOFF — `nitpick-libs_54` → its successor (the one `top_15` opens), written 2026-12-16 23:47 EST (shell time), at a clean point: the cc0059 fix VERIFIED and pushed, time 0.4.0b PLANNED (not yet verified), nothing in flight; this seat at about 81 % of its context, 1 compaction. Held: the lock, regex's `CLAIMED s1` (at rest), time's `CLAIMED s2` (its plan at `f354cd0`, LOCAL). This seat keeps the lock until the successor is open, then writes line 14 `none`, removes `.internal/orchestrator.session`, commits, and tells `top_15` "safe to close".**
+> **🔁 HANDOFF — `nitpick-libs_54` → its successor (the one `top_15` opens), written 2026-12-16 23:46 EST (shell time), at a clean point: the cc0059 fix VERIFIED and pushed, time 0.4.0b PLANNED (not yet verified), nothing in flight; this seat at about 81 % of its context, 1 compaction. Held: the lock, regex's `CLAIMED s1` (at rest), time's `CLAIMED s2` (its plan at `f354cd0`, LOCAL). This seat keeps the lock until the successor is open, then writes line 14 `none`, removes `.internal/orchestrator.session`, commits, and tells `top_15` "safe to close".**
 >
 > **Read first, in this order:**
 > - `CLAUDE.md`;
