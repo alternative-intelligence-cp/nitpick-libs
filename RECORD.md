@@ -21094,3 +21094,20 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **`top_15` 22:11:** batch (c) ACCEPTED (all 8 refused only by their subject's code at their subject's site, at both pins). Its correction: **cc0059 is S109's, not one of F-4's older three.** Checked here: fuzz's `PROGRESS.md` S109 (l.3968–3997) names cc0059 five times, and the plan's F-4 (l.862) lists "S109's `as0195`, `as0307`, `cc0059`, `ty1942`" beside the older `as0437`, `ty1439`, `ty1754`. **The slip is this seat's:** `BRIEF_c.md` step 8 named "the 4 … that are not S109's (as0437, cc0059, ty1439, ty1754)", and its worker followed it. So `9eeb15a`'s new KNOWN_DEFECTS bullet groups cc0059 with the older three, and names only as0195, as0307 and ty1942 as S109's. What it states of cc0059 is true (refused at both pins, out of 177's scope), but the grouping is wrong. This seat's own entry at `3358c4f` and its 22:10 message to `top_15` carry the same grouping. Corrected here: the 7 are S109's as0195, as0307, cc0059, ty1942 and the older as0437, ty1439, ty1754.
 - **Owed, on line 14:** (1) a records-only fix to that bullet in fuzz, by a worker with its own verifier, after the final verifier on `9eeb15a` returns (this seat writes no library file); (2) `top_15`'s owed item for the next fuzz cycle: re-code ty1439 (its claim RETIRED at the pin, TYPE l.1780–1785, `arena_make`) and ty1754 (CHANGED, TYPE l.2144) under rule 177, and read as0437; filing a retired claim as a known failure is the untrue record ruled against for ct0332 and ty1332.
 - **The hand-off:** `top_15` holds 22:40:05 for `nitpick-libs_54` (Opus 5.5 xhigh). The block names its first job and the rest of the cap (+3 of 15 so far).
+
+### Fuzz re-coding — the final verifier PASSES on `9eeb15a`; fuzz's pin moves to `84f79d41`, fuzz released; the push line to `top_15`; the handoff `nitpick-libs_53` → `nitpick-libs_54` — 2026-12-16 22:14 (shell time)
+
+- **The final verifier** `t1-nfuzz-recode2-fv-2210` (`npk:verifier`, sonnet, 56,178 tokens, 19 tool uses, 109 s): **`VERIFY nitpick-fuzz recode2 9eeb15a PASS`**, 10/10:
+  - V1: 3 commits since `faa27bb`, 71 paths in `gen/`, `m10/`, `m11/`, `KNOWN_DEFECTS.md`, `PROGRESS.md`; no README or `docs/`.
+  - V2: both pins' `SHA256SUMS` OK, LLVM 20.1.8.
+  - V3: a scratch regeneration of `m10/` and `m11/` byte-equal to HEAD (3394 claims, 0 errors; 230 m10 items).
+  - V4: the 56 changed claims (54 m11, 2 m10) AGREE at `84f79d41`.
+  - V5: **35/35 of `claims_moved.txt` AGREE at `84f79d41`, 0 still NEW-REFUSED**, no exception.
+  - V6: the 29: 22 AGREE; the recorded 7 DISAGREE `refused` at both pins; the 8 masked rows print only their subject's code at one site.
+  - V7: the 4 `sh` AGREE.
+  - V8: at `2e1cb4a` exactly the 13 recorded known failures disagree (`accepted`): ct0184, ty1635, ty1646, bi0418c, bi0419b, ty1745, ty1203, ty1211, ty1343, ct0332, ty1332, r10, bi0148c.
+  - V9: every changed claim is named in the rule-177 section, S111–S113 have their Log lines, and the two record files are pure insertions with no heading.
+  - V10: the clone clean.
+- **The pin moves:** T1's State cell opens with the DONE line; **fuzz's pin is `84f79d41`** (line 14, *before:* `2e1cb4a`); the in-flight row removed; fuzz released (the guard's `claimed()` reads fuzz False, regex True). The chain's cost: planner 338,126, workers 153,034 + 189,213 + 120,847, verifier 56,178, so **857,398 tokens over five sonnet agents**; `weekly_all` 4 % at 21:52:15 (+3 of the 15-point cap).
+- **`top_15`'s word on the push** (22:1x, option (1)): `9eeb15a`'s line goes as verified now; `libs_54`'s first job is the records-only cc0059 fix with a short verifier, as a second line; whichever lines are verified when the author is back go together.
+- **The handoff block** replaces `_52`'s at BOARD l.18–55 (38 lines; `_52`'s is in history at `82c5b72`); its copy `r84L/handoff53.md` `e5222c2c795711d5`. `libs_54` opens at 23:19:09 (`top_15`: `management_169`'s successor takes the reserve at 22:21, so the window refuses a non-management open before 23:19:09). This seat holds the lock IDLE until then.
