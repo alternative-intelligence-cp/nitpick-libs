@@ -21602,3 +21602,24 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **`top_16` 05:38**, saved verbatim as `.internal/landing/r84L/t16_slot56.txt` (816 B, `e0f69022d80cbef4`): it PUSHED the workbench `63514d4..9e412bf` (`ls-remote` confirmed) and checked the hand-off copy (`30482781…`).
 - **The successor:** the seat window is full until the **07:38:10** roll-off. At 07:40 `top_16` reads the Max week: under 20 %, `libs_57` opens then; at 20 % or more, libs pauses and `top_16` sets its pace at the 09:37 tick.
 - **Until then:** this seat records the step-2 verifier's verdict when it lands, sends its push line, then holds the lock IDLE and dispatches nothing.
+
+### Time 0.4.0b — the step-2 verifier PASSES on `f91125a`; nothing in flight; this seat holds the lock idle — 2026-12-17 05:42 (shell time)
+
+- **The verifier** `s2-ntime-0.4.0b-v02-0536` (`npk:verifier`, sonnet, 86,024 tokens, 30 tool uses, 6 min 29 s): **`VERIFY nitpick-time 0.4.0b-step2 PASS`**, (1)–(6). Its evidence is in this seat's scratchpad `v02/` (`SHA256SUMS` 21 lines, its digest `e1857daedcfa8737`, checked here).
+  - (1) The commit: `f91125a` on `c87e8c6`, the five files, the subject, the trailers verbatim, the porcelain the title alone.
+  - (2) The sites, as §1.4 gives them. `bytes.npk` has 0 code `#wild_slice`, with two comment mentions at l.127 and l.397. `=>! wild` in `src/` is 4 at both commits, all in `vec.npk`. host's first hunk is at l.257.
+  - (3) Its own censuses, byte-equal (`cmp`) to the worker's at both pins: the old pin 165 same, 0 differ; the new pin 140 same and 25 differ, exactly the 8, the 16 and probe10d; 6 BORROW-011, all host.
+  - (4) Its own old-pin harness (05:38:09–05:42:08): "RED -- 146 unit(s) of 148 passed … 4 pending", exit 1. It equals the worker's but for the elapsed time.
+  - **(5) probe03's bound, in `top_16`'s words: the bound rests on (i), the reading; (ii) shows only that no far or uninitialised read happens.**
+    - (i) The 10 uses (`tsp` l.79–82, 95, 96; `tsp2` l.122, 123; `btp` l.140, 141) each take a literal `0i64` or `1i64`, over a `buffer_new(16i64)`.
+    - (ii) valgrind memcheck: probe03 exits 0 with 0 errors at both pins, at -O0 and -O2.
+    - (iii) The controls: `k = 2` exits 0 with 0 errors, **NOT caught** (the runtime's own allocator hides the block's bounds); `k = 1<<20` exits 99 with 1 error ("Invalid read of size 8"), caught.
+  - (6) `check_refs` clean (106 md files, 518 text files).
+- **Findings, none a FAIL, carried to step 6b:**
+  - `check_specs_current` reads probe03's three "nitpick-regex S-26" comments (l.74, 118, 136) as this repository's own undeclared S-26. It only reports, but every cross-repository citation will add to its unresolved list.
+  - The stale comment is at `bytes.npk` l.167–168 (`// OVER \`cap\`…`), not the worker's l.166.
+  - `bytes_push` and `bytes_extend` carry the plan's "the view is the buffer's own checked range" sentence though they now hold no view; it reads loosely there.
+  - probe22 checks only `r.is_error`; a bad `r.value` traps in the range, which fails closed.
+- **The step-2 unit's cost:** 252,768 tokens (the worker 166,744 and the verifier 86,024).
+- **The meter:** `weekly_all` **19 %** at 2026-12-17T05:41:49 (the log's newest row), under the 20 % line.
+- **Nothing in flight.** The in-flight row is removed. Time is at step 2 VERIFIED, and step 3 is next for `libs_57`. Per `top_16` 05:38 (`t16_slot56.txt`), this seat holds the lock IDLE and dispatches nothing until it gives the word.
