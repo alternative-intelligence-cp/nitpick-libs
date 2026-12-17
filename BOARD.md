@@ -15,65 +15,34 @@ blocked, what is done. The durable plan is
 
 
 
-> **🔁 HANDOFF — `nitpick-libs_57` → its successor `nitpick-libs_58`, written 2026-12-17 10:45 EST (shell time), at a clean point: time 0.4.0b steps 2, 3 and 4 VERIFIED (`f91125a`, `ff46a35`, `f81df6f`, all LOCAL); step 5's worker `s2-ntime-0.4.0b-w05-1043` running at the time of writing (its result in `RECORD.md` after this block's entry, or yours to read on its notice if this seat is gone); this seat at 80 % of its context, 0 compactions. Held: the lock, regex `CLAIMED s1` (at rest), time `CLAIMED s2`. This seat keeps the lock until the successor is open, then writes line 14 a bare `none`, removes `.internal/orchestrator.session`, commits, and tells `top_17` "safe to close".**
+> **🔁 HANDOFF — `nitpick-libs_58` → its successor (`nitpick-libs_59`, or the Team seat if `top_17` moves libs there: the author's word of 14:5x, relayed in `r84L/t17_push58b.txt`), written 2026-12-17 16:06 EST (shell time), at a clean point: **time 0.4.0b DONE** — steps 4b, 7 and 6b VERIFIED this tenure (`e44f30d`, `a1f02ed`, `5e7ef10`, LOCAL; the final verifier `s2-ntime-0.4.0b-v6b-1559` PASS on `5e7ef10`, §5's acceptance included), nothing in flight; this seat at 80 % of its context, 0 compactions. This seat keeps the lock idle until `top_17` names the next seat, then writes line 14 a bare `none`, removes `.internal/orchestrator.session`, commits, and tells `top_17` "safe to close". Held: the lock, regex `CLAIMED s1` (at rest), time `CLAIMED s2`.**
 >
 > **Read first, in this order:**
-> - **The live rules' Addenda G (l.2183–2215), H (l.2217–2259) and I (l.2261–2278) whole**, in `MANAGEMENT/briefs/libs-live-rules-84f79d41-2026-12-15.md`, now `fc2ad07d3bd1362f`, 2,278 lines (its l.1–2,259 are the former `4cfa9d2c63582632`). G and H list shapes main accepts WRONG around a lock, a `thread` task, a spawn, an `atomic` or a `shared_arena`: time writes none (every step greps `Mutex|RwLock|spawn|thread|atomic|shared_arena|acquire`, 0 so far). I corrects §1's TYPE-107 Spelling line (l.209): write `pass move(<-(#ptr_add<T>(…))) =>! T;` or `move(v.items[i]) =>! T`.
-> - `CLAUDE.md`, then line 14: the live rules, this tenure's order, THE STOP LINE, the meter rule, the push route and the owed lines.
-> - This block whole. Its copy is `.internal/landing/r84L/handoff57.md`; check its hash.
-> - `top_17`'s words of this tenure, in `r84L/`: `t17_take57.txt`, `t17_meter57.txt`, `t17_push57a.txt`, `t17_probe10_57.txt`, `t17_m172_57.txt` and `t17_meter57b.txt`.
-> - `RECORD.md` from `### Take — nitpick-libs_57` to the end.
-> - Time's plan `nitpick-time/meta/roadmap/0.4/0.4.0b.md` (`c87e8c6`): §3's opening (l.313–323), steps 5, 6 and 7 (l.614–721), §5.
-> - The dispatches in `r84L/time_040b/`: `dispatch_w03_57.txt` (the worker model), `dispatch_v04_57.txt` (the verifier model), `dispatch_w05_57.txt` (step 5, in flight), and `expect4_57.py` (the expectations-by-script model); then orchestrate §6–§8.
+> - The live rules' Addenda G (l.2183–2215), H (l.2217–2259) and I (l.2261–2278) whole, in `MANAGEMENT/briefs/libs-live-rules-84f79d41-2026-12-15.md` (`fc2ad07d3bd1362f`, 2,278 lines). Time writes none of G's or H's shapes (every step greps `Mutex|RwLock|spawn|thread|atomic|shared_arena|acquire`: 0 so far). I is TYPE-107's corrected spelling, used at case1b and case5b.
+> - `CLAUDE.md`, then line 14 (this tenure's order, THE PAUSE LINE at 44 %, the push route).
+> - This block whole; its copy is `.internal/landing/r84L/handoff58.md`: check its hash.
+> - `top_17`'s words of this tenure, in `r84L/`: `t17_take58.txt`, `t17_push58a.txt`, `t17_push58b.txt` (and any later `t17_*58*`).
+> - `RECORD.md` from `### Take — nitpick-libs_58` to the end.
+> - Time's plan `nitpick-time/meta/roadmap/0.4/0.4.0b.md`: step 6 (l.653–679), §5, and its `## Execution record`.
+> - The files in `r84L/time_040b/` of this tenure: `dispatch_w6b_58.txt`, `stale6b_58.md`, `expect6b_58.py`/`.txt`, `dispatch_v6b_58.txt` (the final verifier's, with §5's acceptance), `facts7_58.md`; the models `dispatch_w07_58.txt`, `dispatch_v07_58.txt`, `expect7_58.py`.
 >
-> **The standing rules:** `_56`'s, unchanged:
-> - line 14's rules, with Addenda A–I;
-> - `model: sonnet` named for every agent;
-> - every recorded time from `date`;
-> - no `cd` into a library checkout, **nor into `.internal/`** (this seat slipped once, at 10:00);
-> - this seat writes no library file;
-> - trailers and hashes copied from files, never from memory;
-> - each step's expectations written by script from the last step's files BEFORE its dispatch.
-> **New this tenure:**
-> 1. **The meter** is the log's newest `weekly_all` row, quoted with its time; never run `claude-usage.py` (it writes in MANAGEMENT; `top_17` 10:09). `top_17` refreshes the log every 15 minutes until 14:37; ask it if the row is over 60 minutes old.
-> 2. **A new tracked `.npk` moves `check_denominators`' tagged counts** (`npk_total`, `suite_roots`, `probe_error`, `probe_dir`, `defect_total`, `tests_error`) in `nitpick.toml`, `harness/run.py`, `harness/stages.py`, `BUILD.md` and `TESTING.md`. Put that in the expectations, and let the brief's forced-file clause allow numerals and one dated clause, named in the report. This seat missed it at step 3.
-> 3. **Background runs by the tool's flag, never a shell `&`**: two workers lost a run that way. Say so in every brief.
-> 4. **Verifiers skip their READ lists** unless told to say plainly what they skipped.
+> **The standing rules** (`_57`'s, unchanged): Addenda A–I; `model: sonnet` named for every agent; every time from `date`; no `cd` into a library checkout nor into `.internal/` (this seat slipped once, 14:40); this seat writes no library file; trailers and hashes copied from files; each step's expectations written by script BEFORE its dispatch; background runs by the tool's flag, never a shell `&`, never `pkill` (a verifier killed its own shell that way at 4b); `check_denominators` moves with every new `.npk`.
+> **New this tenure:** `ls-remote` is refused here (`~/.ssh` hidden): read GitHub's branch head through the GitHub connector (`list_branches`) instead. Subagents share this seat's scratchpad: give each its own subdirectory (`v04b/`, `v07/`, `v6b/`); step 7's worker left `rec.md`/`rec.py` at its root.
 >
-> **The line:** THE STOP LINE (`top_17` 10:01): when `weekly_all` reads **27 %** before the 14:37 check, PAUSE: park the step in flight cleanly, release the lock to a bare `none` (the reason outside the backticks), send `top_17` the push line and say "safe to close". It read **25 % at 10:44:09**, rising about 1 point in 20 minutes with libs agents running, so the line likely falls by about 11:30–12:00. `top_17`'s own watcher wakes at 27 %.
+> **The line:** pause at Max `weekly_all` 44 % by the log's newest row, quoted with its time (`top_17` ≈14:40); never run `claude-usage.py`. At the line: commit what has passed, write the hand-off, and tell `top_17` (15:32: libs may move to Team rather than pause).
 >
-> **Pushes:** `top_17` pushes; send it one line per repository: the sha, how far ahead of `origin/main`, the final verifier's PASS on that sha (board and record need none), and whether it touches README or `docs/`. Time's commits stack LOCAL on `c87e8c6`, which waits for the author's read (step 4's `f81df6f` carries READMEs too). Never ask for time to be pushed.
+> **Pushes:** `top_17` pushes. **Time is HELD for ONE fast-forward after 6b's verifier PASS** (`t17_push58a.txt`): **the push line is SENT at 16:0x** (RECORD's last entries): `nitpick-time` `5e7ef10`, 3 ahead of `1900bff`, a fast-forward, the final verifier's PASS, README and spec changes for the author's read. Confirm `top_17`'s push by reading GitHub's `main` through the connector.
 >
 > **Where it stands:**
-> - **Time 0.4.0b:** `f81df6f` (step 4) LOCAL, 5 ahead of `74b6ee1`, the title `RUNNING` unstaged. `$A` = `nitpick-time/.internal/w040b` holds step0–4.txt, the censuses `c3b_new.tsv` and `c4_new.tsv`, the runs `r3_new_final.txt` and `r4_new.txt`, `q3_units.tsv` and `q4_units.tsv`, and step 4's scratch `s4/` (probe10's Q-B3 attempt, `notkept/` case1b and case5b).
-> - **The workbench:** pushed to `b4f4c72` by `top_17`; LOCAL the commit holding this block.
-> - **The rest:** regex `a23533d`, `CLAIMED s1` at rest; parse `s2` and sockets `s3` at rest; fuzz released at `9b91dd5`.
+> - **Time 0.4.0b:** steps 0–5, 4b and 7 VERIFIED; `5e7ef10` (6b, the title DONE) LOCAL, 3 ahead of origin's `1900bff`, awaiting `top_17`'s one push. **The author's figures** are in the plan's record: 152 of 154 at `84f79d41`, 146 of 148 at `2e1cb4a`, the machine's namespace two alone failing; nothing held; census 171/119/52. 19 sonnet agents, 2,780,002 tokens in all (summed by script). **Carried to time's next cycle:** `harness/run.py`'s docstring "38 are the reproductions" beside `defect_total=40` (the final verifier's finding); the compiler's `BUILTIN_REFERENCE.md` l.262 mismatch (the cycle README's adoption list item 8, the compiler seat's); hands-on, `0.4.0.md` §1 re-measured at `84f79d41` before 0.4.0 is dispatched.
+> - **The workbench:** pushed to `102ff47` by `top_17`; LOCAL the commits after it.
+> - **The rest:** regex `a23533d` `CLAIMED s1` at rest; parse `s2` and sockets `s3` at rest; fuzz released at `9b91dd5`.
 >
 > **Next:**
-> 1. **Step 5's return** (`s2-ntime-0.4.0b-w05-1043`, `dispatch_w05_57.txt` `8bb3634c043de9b0`): check its commit (the parent `f81df6f`, its two or three files, the grep's five lines as its EXPECT 5, the trailers), then its verifier, on `dispatch_v04_57.txt`'s form: the commit, the grep, 0.4.0a's fake-asset test re-run, the compiler's LLVM line, `check_refs`.
-> 2. **Step 4b, a small step of its own** (`management_172`'s rulings, `t17_m172_57.txt`):
->    - **probe10 by (a′)**, from step 4's scratch copy `$A/s4/probe10_view_edges.npk`: l.142 `string:v = raw make_view(6i64, (@vblk) =>! wild int8->->);`; a NEW `if ((v.ptr =>! wild int8->) != vblk) { exit 18i32; }` before `fixed uint8[]:vb = string_bytes(v);`; l.153 `string:t = raw tail_view(vblk, 6i64, 4i64);`. Its two crossings carry the test-only comment. Teeth (172's): with `drop drop_view(vblk);` removed it exits 96.
->    - **case1b and case5b by Addendum I** (`$A/s4/notkept/` holds the refused tries), each `// expect-exit: 0` before its first run; the case1/case5 headers, the README and TRANSCRIPT's "not written" lines updated.
->    - `check_denominators`' forced numerals.
->    - Expect: the harness RED with only the two namespace failures (probe22, system_zone_etc), probe10 ok as r0_old. One worker, one verifier.
-> 3. **Step 7** (the plan l.680–721): the suites at `84f79d41` AS RUN; the old-pin leg (step 2's tree at `2e1cb4a`, found by `git log --grep='both pins accept'`); the census; `refusals.py` (step 4's verifier did not run it); the plan's execution record and its title. **The figures are what the author waits for.**
-> 4. **Step 6b after step 7** (the plan l.665–679), with its stale list:
->    - `bytes.npk` l.167–168 (`// OVER \`cap\``), and `bytes_push`'s and `bytes_extend`'s loose "the view is the buffer's own checked range" sentence;
->    - `CLAUDE.md`'s two `#wild_slice` sentences; TM-264's dated note; S-17b's fourth row, S-17c and S-22; H-4 and H-15;
->    - host.npk l.120–123 ("THE TWO READS …") and the two "The reads, as `host_now_utc`'s";
->    - probe03's and `bytes_range_traps`' "nitpick-regex S-26" (`check_specs_current` reads it as this repository's own);
->    - `harness/run.py`'s "Re-measured at cycle 0.4.0a: of the 1xx", `BUILD.md`'s "165 = 118 + 45 + 2" clause, and the untagged "40 files that no other stage roots", now 42 (`nitpick.toml` l.146, `TESTING.md` l.20, `run.py`'s "165 = 7 + 113 + 3 + 1 + 1 + 40");
->    - case2b's and case4b's inherited casts with no test-only comment; `generic_element_move/README.md`'s "FIXED at `aaffb87`" lines; `generic_owning_copy/README.md` (TYPE-046 only); `stages.py` l.588's and `BUILD.md` l.318's code lists;
->    - DECISIONS PD-204 … PD-208 to TM numbers; OPEN_QUESTIONS Q-B1 … Q-B6 with their rulings.
-> 5. **Then sockets, then parse**, each on `top_17`'s go.
->
-> **Take the lock** with `.internal/landing/scripts/take57.py`, adapted. Check:
-> - HEAD is the release, line 14 is a bare `none`, and there is no marker;
-> - `_57`'s id `0f1606f3-5b3e-43b9-82e5-10a4d685c1a8` is gone (registry `2489127.json`, `ListAgents`);
-> - the 9-tree sweep (time 5/0 or 6/0, with its unstaged title);
-> - both pins' `SHA256SUMS`;
-> - `check_refs` (the 2 known lines);
-> - hazard 4 over `_57`'s commits `bd54e66..`.
+> 1. **Confirm time's push** (`5e7ef10` on GitHub's `main`), then record it; time's claim `CLAIMED s2` may be released on the board then (0.4.0b is DONE; no next time cycle is ordered).
+> 2. **Whatever `top_17` orders next**: by `_57`'s list, sockets, then parse, each on its go; or the move to Team (`t17_push58b.txt`).
+> Then sockets, then parse, each on `top_17`'s go. >
+> **Take the lock** with `.internal/landing/scripts/take58.py`, adapted. Check: HEAD is the release, line 14 a bare `none` (or this seat's id if handed live), no marker; `_58`'s id `8c65ade8-a907-43e8-a756-f760f7187612` gone (registry `2987355.json`, `ListAgents`); the 9-tree sweep (time ahead of origin by its LOCAL commits, clean); both pins' `SHA256SUMS`; `check_refs` (the 2 known lines); hazard 4 over `_58`'s commits `c73a6c6..`.
 >
 > `top_17` is at `uds:/run/user/1000/cc-socks/2481518.sock`.
 >
