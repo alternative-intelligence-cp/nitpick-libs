@@ -21163,7 +21163,7 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **The push lines to `top_15`:** fuzz `df0df1f`, 1 ahead of `9eeb15a`, PASS on that sha, no README or `docs/`; and the workbench, board and record only.
 - **The meter:** `weekly_all` 6 % at 23:23:01, +5 of the cap.
 
-### `top_15`'s rulings on the owed fuzz cycle; MANAGEMENT now pushes; the pushes of `df0df1f` and `921ef9a`; item 4 read — 2026-12-16 23:31 (shell time)
+### `top_15`'s rulings on the owed fuzz cycle; MANAGEMENT now pushes; the pushes of `df0df1f` and `921ef9a`; item 4 read — 2026-12-16 23:30 (shell time)
 
 - **The rulings** (`top_15`, after this seat's message of 23:27:29), saved verbatim as `.internal/landing/r84L/t15_rulings54.txt` (1,672 B, `b176f268921939d2…`):
   - **ty1439** is a SUBJECT re-code with ty1439b (`arena_make(4i64)`), and NOT plain `refuse`: P-4 (i)'s lesson is that a subject row names its code. The code is the census's pin measurement (`fz_moved.tsv`) at the subject's site, the expectation written before this cycle's runs, recorded as "measured at `84f79d41` (census); no reference line names the code".
@@ -21183,3 +21183,4 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - The sizes: sockets has no `src/` and 20 probe programs (1 site at the pin, TYPE-106); parse has 65 lines of `src/` and 31 test programs (3 sites); time has 3,049 lines and 155 test programs (its 15 BORROW-011 sites and the owed Addendum E census).
   - Board line 13's standing order (`top_13`, 12-15) is "regex first, then time, then the rest". Regex's 0.3.0a is DONE and verified at `a23533d` (this record, 04:52), though its s1 row still opens with the amended plan.
   - So the standing order and `top_15`'s smallest-first test disagree (time against sockets). Put to `top_15`.
+- **Corrected forward (a slip of this seat's, the second this tenure):** the entry's header was first written "23:31", a time typed before the commit and not read. `date` read 23:30:27 at `34b7848`, and the header now says 23:30. Item 4 was put to `top_15` at 23:30:27, with sockets recommended under its smallest-first test, and the standing order (time) named.
