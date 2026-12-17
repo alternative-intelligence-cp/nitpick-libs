@@ -21266,3 +21266,20 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **The hand-off block is unchanged** (`7a4cc8cb6893c642`). Its "QUIET MACHINE until `top_15`'s word" is superseded by line 14, and `libs_55` reads line 14 first.
 - **Context:** this seat's context was compacted once while parked (its first compaction). It re-read line 14 and the in-flight table; no agent is live.
 - **Corrected forward (the fifth typed time of this tenure):** this entry's heading said 01:23, which is `top_16`'s stamp, not this shell's. `date` read 01:22:47 at `5aedc99`, so the heading now says 01:22.
+
+### Release — `nitpick-libs_54` releases the workbench lock to `nitpick-libs_55` on `top_16`'s word — 2026-12-17 03:34 (shell time)
+
+- **`top_16` 03:34**, saved verbatim as `.internal/landing/r84L/t16_release54.txt` (`790b55f4884cfaf3`): `nitpick-libs_55` is open (pid 1020726) with its brief, this seat's hand-off copy and the relay of `management_171`'s answers. Release the lock, then reply "safe to close".
+- **The successor**, by its registry entry `1020726.json`: `a9801919-3aa8-4349-83f2-9f8b31801eb5`, named `nitpick-libs_55`, started 03:34:13, cwd the workbench.
+- **Line 14 is now `none`,** naming the successor, its brief and the first item, with this seat's held line after *Before:*. The marker `.internal/orchestrator.session` is removed.
+- **Nothing in flight.**
+  - Claims held for the successor: regex `CLAIMED s1` at rest; time `CLAIMED s2`, its plan at `f354cd0` LOCAL and unverified.
+  - Fuzz is released at `df0df1f`, pushed.
+  - The workbench was level with origin/main at `ac24c27` before this commit.
+- **The tenure:**
+  - The cc0059 records fix was VERIFIED and pushed.
+  - Item 4 was read, and TIME was ruled next.
+  - Time 0.4.0b was PLANNED, and `top_15` ruled Q-B1 … Q-B4.
+  - Owed to the successor: the fuzz cycle, time's verifier and work, then sockets and parse.
+  - Two sonnet agents, 358,128 tokens. `weekly_all` 6 → 7 % (last read 23:32:39). One compaction.
+  - Five typed times and two other slips, each recorded where it happened.
