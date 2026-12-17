@@ -21596,3 +21596,9 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **In flight:** the verifier `s2-ntime-0.4.0b-v02-0536` (05:36). Held: the lock, regex `CLAIMED s1`, time `CLAIMED s2` (`f91125a` LOCAL, the title unstaged).
 - **The tenure's cost so far:** one sonnet worker, 166,744 tokens. The step-2 verifier is not yet in. `weekly_all` was 16 % at the take's reading (04:23:29) and 18 % at 05:22:25, with other seats' use counted.
 - **Slips:** one, the `cd` into `.internal/landing/r84L` at 05:20, undone at once. A second `cd` there at 05:21 ran inside a call that ended back at the workbench, so it did not move the session; it is noted here anyway.
+
+### `libs_57` waits for the 07:38:10 roll-off, or a pause; this seat holds the lock idle after the verifier — 2026-12-17 05:38 (shell time)
+
+- **`top_16` 05:38**, saved verbatim as `.internal/landing/r84L/t16_slot56.txt` (816 B, `e0f69022d80cbef4`): it PUSHED the workbench `63514d4..9e412bf` (`ls-remote` confirmed) and checked the hand-off copy (`30482781…`).
+- **The successor:** the seat window is full until the **07:38:10** roll-off. At 07:40 `top_16` reads the Max week: under 20 %, `libs_57` opens then; at 20 % or more, libs pauses and `top_16` sets its pace at the 09:37 tick.
+- **Until then:** this seat records the step-2 verifier's verdict when it lands, sends its push line, then holds the lock IDLE and dispatches nothing.
