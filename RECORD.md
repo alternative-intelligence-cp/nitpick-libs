@@ -21387,3 +21387,18 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - Steps 0, 1, 2 and step 3's other nine `src/` sites do not wait on it.
 - **Carried into the dispatches (this seat's, not plan edits):** step 0a's version line; step 3: Q-B4's per-unit comparison (each unit's exit and printed result by name against `r0_old`) and `emissions.py`'s invocation; step 4: Q-B3 (a), Q-B2's three spellings from `management_171`, and `refusals.py`'s invocation; step 5: the quoting of `NITPICK_COMMIT`.
 - **The meter:** `weekly_all` 15 % at 03:37:47 (the log's newest row, 18 minutes old), under the 20 % line.
+
+### Time 0.4.0b — `top_16` rules Q-B1 (a) and keeps the plan unpushed; steps 0+1 dispatched — 2026-12-17 03:57 (shell time)
+
+- **`top_16` 03:57**, saved verbatim as `.internal/landing/r84L/t16_qb1_55.txt` (900 B, `459ecfb1d930e1f8`):
+  - It PUSHED the workbench `88e1e33..2aa32c6`, confirmed by `ls-remote`.
+  - **Time `c87e8c6` is NOT pushed:** a README change and an 801-line plan are new prose, which by the author's rule waits for the author's read. It is on the author's list, with no exemption.
+  - **Q-B1 (a):** `top_16` puts the one-line question to `management_171` (is `sys(228i64, clk, @a)` with a local `int64[2]:a` a right spelling?) and will relay the answer. (b) is NOT taken (a public surface change); (c) stays declined (PD-206).
+  - **GO** for steps 0+1, step 2 and step 3's nine other `src/` sites; `host.npk` rows 7–12 wait for Q-B1.
+- **A correction of this seat's, sent at 03:56:** push line 2 first called time's README change "+1 line", typed without checking. The numstat against `74b6ee1` reads `meta/roadmap/0.4/README.md` 12 0, and `top_16` was told.
+- **Step 0+1's worker** `s2-ntime-0.4.0b-w01-0357` (`npk:worker`, `model: sonnet`), on the §6 template, `.internal/landing/r84L/time_040b/dispatch_w01_55.txt` (`a5f1f55f0205dc8a`, 20 lines), modelled on regex's `dispatch_s1_0.3.0a_w1_51.txt`:
+  - its run: steps 0 and 1 ONLY, with no edits and no commit (the plan's rule); the title goes to `RUNNING (…)`, unstaged; `$A/step0.txt` and `$A/m1/matrix.tsv`;
+  - it carries the plan verifier's figures (the 15 at both pins, M3's three candidates, the trap identity) and findings (a) block 0a's version line is line 1, (b) `meta/specs/BUILD.md` and `TESTING.md`, (c) the compiler tree read-only;
+  - the plan's stop rules; the two baseline suites run in the background, one at a time.
+  - Reason: `top_16`'s GO; the plan's §9 ("dispatch step 0+1 first … ~130 k").
+- **The meter:** `weekly_all` 15 % at 03:37:47 (the log's newest row), under the 20 % line.
