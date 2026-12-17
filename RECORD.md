@@ -21722,3 +21722,18 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - (6) `check_refs`.
   - Its evidence is in this seat's scratchpad `v03/`.
 - **The meter:** `weekly_all` **23 %** at 2026-12-17T10:14:20 (the log's newest row, 5 minutes old), under the 27 % stop line. The verifier is the unit's second half.
+
+### Time 0.4.0b — the step-3 verifier PASSES on `ff46a35` — 2026-12-17 10:24 (shell time)
+
+- **The verifier** `s2-ntime-0.4.0b-v03-1019` (`npk:verifier`, sonnet, 107,227 tokens, 27 tool uses, 5 min): **`VERIFY nitpick-time 0.4.0b-step3 PASS`** on (1)–(6). Its evidence is in this seat's scratchpad `v03/` (`SHA256SUMS` 10 lines, all OK here, its digest `99183e7062813b69`).
+  - (1) The commit: `ff46a35` on `f91125a`, six files. The four forced files change only numerals, `[[sweep]]` tags and one dated clause each; `harness/run.py`'s hunk (l.645–657) is inside `run_parse`'s docstring and no code line changes; no README or `docs/`. The subject and trailers are as dispatched.
+  - (2) The sites: the three functions on `int64[2]:a` and `@a[0i64]`, each with its own constants and the 16-byte comment, the headers unedited. The `=>! wild|#unreachable()` grep gives the same 6 lines (host's shifted by 3); `=>! wild` in `src/` is 4, all `vec.npk`; the Addenda grep gives 0. The unit as briefed.
+  - (3) Its own census `c3v_new.tsv` is byte-equal to the worker's `c3b_new.tsv`: 166 files, 110 compile, 56 refused, 0 BORROW-011; the 16 are exactly the expectation's.
+  - (4) Its own harness at `84f79d41` (10:19:55 start): "RED -- 135 unit(s) of 149 passed; 14 failure(s) in 228.7 s … 4 pending", the names identical to the worker's and to the expectation's. Its per-file table equals `r3_new_final.txt`; against r0_old, 136 equal and the same 14 unequal as `q3_units.tsv`. `check_denominators` ok; the arm bills `arms_host=11`, `arms_lib=13` unmoved; `bytes_view_lifetime` peak 160.
+  - (5) The unit's teeth, built through the harness's own `Build`: the unit 94/94 (-O0/-O2), its own mutant 0/0, and its control at `len` = the capacity exactly 0/0, so the guard traps one past and not at the edge.
+  - (6) `check_refs` clean. `check_specs_current`: S-26 cited at 7 sites (6 at step 2), "3 unresolved, 0 stale".
+- **Findings, none a FAIL, carried to step 6b:** the S-26 rise is the unit's "nitpick-regex S-26" comment (not checked by it); `run.py`'s "Re-measured at cycle 0.4.0a: of the 166"; `BUILD.md`'s new clause reads awkwardly beside "165 files = 118 + 45 + 2"; host.npk l.120–123 and the two "The reads, as `host_now_utc`'s" headers stale.
+  - **What it did not do:** it read `step3.txt`, not the plan sections or `management_171`'s cell the brief named, and it ran no old-pin leg. Its generic `check_record` step exits 1 on `[no-report]`, expected mid-subcycle.
+- **The step-3 unit's cost:** 237,362 tokens (the worker 130,135 and the verifier 107,227).
+- **The meter:** `weekly_all` **24 %** at 2026-12-17T10:23:19 (the log's newest row), under the 27 % stop line.
+- **Time** is at step 3 VERIFIED: `ff46a35` LOCAL, 4 ahead of `74b6ee1`, stacked on `c87e8c6`, which waits for the author's read. Step 4 is next.
