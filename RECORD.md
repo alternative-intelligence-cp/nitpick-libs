@@ -21737,3 +21737,20 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **The step-3 unit's cost:** 237,362 tokens (the worker 130,135 and the verifier 107,227).
 - **The meter:** `weekly_all` **24 %** at 2026-12-17T10:23:19 (the log's newest row), under the 27 % stop line.
 - **Time** is at step 3 VERIFIED: `ff46a35` LOCAL, 4 ahead of `74b6ee1`, stacked on `c87e8c6`, which waits for the author's read. Step 4 is next.
+
+### Time 0.4.0b — step 4 dispatched: the probes at the pin, with Q-B2 (a) and Q-B3 (a) ruled — 2026-12-17 10:25 (shell time)
+
+- **The worker** `s2-ntime-0.4.0b-w04-1025` (`npk:worker`, `model: sonnet`), the §6 header lines with NOTES naming `.internal/landing/r84L/time_040b/dispatch_w04_57.txt` (`00730bf46e4489e5`, 65 lines), read whole first.
+- **Its run:** step 4 only, ONE commit. The plan's two STOPs are lifted by rulings already given:
+  - **Q-B2 (a)**, `management_171`'s three spellings (`MANAGEMENT/keep/2026-12-17/top_16/libs55-relay-171.md` `99b54fea59f07ba0`): `move(v.items[i]) =>! string` (probe06c l.85, probe06 l.188, probe12b l.107); `b.items[0i64] =>! string` read (probe06 l.240–242); the helper `vec_take` called `raw vec_take(@b, 0i64)` (probe12b l.133, probe12 l.165). The fallback (c) is not taken. INCIDENTAL: each probe keeps its claim, outcome and `heap:` figures.
+  - **Q-B3 (a)** (`top_15`, `t15_qb54.txt`): probe10's block back through a `wild int8->->` out-parameter the pairing frees. A refusal or a second layer holds the file (left as at `ff46a35`, the reports recorded NEW) and the step commits without it.
+  - The rule-177 re-baselines by the plan's table: `generic_element_move` cases 1, 2, 4, 5 (SUBJECT, the pin's lines quoted, a NEW row each only if its spelling compiles); `generic_owning_copy` cases 1, 2, 4 (headers only, TYPE-046 first); probe03b NEW (one BORROW-011). "Construct kept" greps in the commit message.
+- **The expectations, written here BEFORE the run, by script:** `r84L/time_040b/expect4_57.py` (`af8093c34b1ef930`) writes `expect4_57.txt` (`0e7b6069f69b5c28`, 53 lines):
+  - (a) the census: each re-baselined file the same codes, its sites' lines moved by its header's added lines; the five re-spelt probes and the new rows with no report; probe03b one BORROW-011; the other 44 refused files unchanged;
+  - (b) the harness RED with EXACTLY r0_old's two failures (probe22, system_zone_etc, the namespace), the re-spelt probes as r0_old with their printed results, the seven defect files ok refused by their headers;
+  - (c) the heap instruments unmoved (probe06c 59/4000000; probe12 70000059 and exit 92 under 64 MiB; probe12b 94/2000002);
+  - (d) a per-file table against r3_new_final;
+  - (e) step 3's lesson: `check_denominators` will name sentences again, `harness/stages.py`'s `probe_exit`/`expect-error` counts among them, numerals only, named in the report;
+  - (f) the plan's step-4 list holds three README/TRANSCRIPT files, so the commit is a README change, held with the rest of time's commits for the author's read.
+- **The meter:** `weekly_all` **24 %** at 2026-12-17T10:23:19 (the log's newest row), under the 27 % stop line.
+- **Reason:** `top_17`'s order (step 3 onward); step 3 VERIFIED at 10:24. W-16: this seat writes no library file; one agent at a time, nothing else live.
