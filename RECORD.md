@@ -21184,3 +21184,26 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - Board line 13's standing order (`top_13`, 12-15) is "regex first, then time, then the rest". Regex's 0.3.0a is DONE and verified at `a23533d` (this record, 04:52), though its s1 row still opens with the amended plan.
   - So the standing order and `top_15`'s smallest-first test disagree (time against sockets). Put to `top_15`.
 - **Corrected forward (a slip of this seat's, the second this tenure):** the entry's header was first written "23:31", a time typed before the commit and not read. `date` read 23:30:27 at `34b7848`, and the header now says 23:30. Item 4 was put to `top_15` at 23:30:27, with sockets recommended under its smallest-first test, and the standing order (time) named.
+
+### Time 0.4.0b — `top_15` rules time next; the owed fuzz cycle's brief drafted; time's planner dispatched — 2026-12-16 23:34 (shell time)
+
+- **`top_15`'s ruling** (after this seat's message of 23:30:27), saved verbatim as `.internal/landing/r84L/t15_time54.txt` (`7da711c80d2b9968…`). **TIME is next**, as board line 13's standing order says, then sockets and parse, smallest first.
+  - The reason is in `top_13`'s re-pin brief (`MANAGEMENT/briefs/libs-46-repin-2026-12-15.md` l.22–28): the adoption order is the libraries whose SOURCE the pin refuses (regex's 2 TYPE-106 sites, then time's 15 BORROW-011 sites). Sockets has no `src/`, and its one site is a probe.
+  - The author is waiting for each library's suite pass and fail counts on the new pin.
+  - Plan time as a whole, with a planner, including Addendum E's census. A fix must be RIGHT by the live rules; STOP and ask where it isn't clear. Stop at a subcycle boundary if the cap comes near.
+  - After the timing, on its go: the fuzz cycle first, then time. The planner may start now, since it reads only.
+- **The owed fuzz cycle's brief drafted** (not dispatched): `.internal/landing/r84L/fuzz_owed/BRIEF_w.md` (`0f7517cd5b1adf9f`). It carries `top_15`'s rulings on the three rows, and the census's codes with STOP tests at their subjects' sites:
+  - ty1439 `refuse:NITPICK-TYPE-009` with ty1439b `compile`;
+  - ty1754 `refuse:NITPICK-TYPE-106` with ty1754b `run:0` (no index through the plain `p`, MEMORY l.92);
+  - as0437 re-spelled `=>!`, keeping `compile`.
+  - The trailer names Claude Sonnet 5.5, the working model. It waits for the go after ~01:05.
+- **Time's state, read before the dispatch:** `CLAIMED s2` (the stream table), at rest since 0.4.0a DONE at `74b6ee1` = its tracking ref, clean. The 0.4.0b subcycle is the next lettered row after 0.4.0a (W-31; `meta/roadmap/0.4/README.md` l.55). `management_165`'s measure (`sites_nitpick-time.txt`) has 44 sites: the 15 BORROW-011 in `src/` and 29 in `tests/probe/` (BORROW-011, TYPE-085, TYPE-097, TYPE-104). Time has no `SAFETY.md`, which Addendum E's fourth condition names; the planner is asked to place it or raise it.
+- **The planner** `s2-ntime-0.4.0b-plan-2334` (`npk:planner`, `model: sonnet`), on the §6 template. Its NOTES `.internal/landing/r84L/time_040b/NOTES_plan.md` (`576deb42a5bf3a9e`, 70 lines) carry:
+  - the subcycle, and the shapes of 0.4.0a and regex's 0.3.0a;
+  - the live rules (§1, §4, Addenda A–F, Addendum E's four conditions and the census of the 15, DEF-581's owed reading, Addendum F's interim rules);
+  - the measure, with all 44 sites in the plan;
+  - QUIET MACHINE: no `npkc`, harness, check script or build, the compiler read only by `git show`, the reference checks deferred to the plan verifier;
+  - steps sized for fresh sonnet workers with cost estimates and stop boundaries, CI, the old-pin leg, the suites' PASS/FAIL counts, and the record;
+  - its writes: the plan file, an optional tools folder and the README's row, ONE local commit.
+  - Reason: `top_15`'s ruling; one agent at a time, and nothing else is running.
+- **The meter:** `weekly_all` 6 % at 23:23:01, +5 of the cap.
