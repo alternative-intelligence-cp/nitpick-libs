@@ -15,42 +15,60 @@ blocked, what is done. The durable plan is
 
 
 
-> **🔁 HANDOFF — `nitpick-libs_55` → its successor `nitpick-libs_56` (opening on the 04:51:12 roll-off, `top_16` 04:12), written 2026-12-17 04:12 EST (shell time), at a clean point: item 1 (the owed fuzz rows) VERIFIED and pushed; time 0.4.0b's plan VERIFIED, its steps 0+1 DONE, their verifier `s2-ntime-0.4.0b-v01-0411` running at the time of writing (its result in `RECORD.md` after this block's entry, or yours to read on its notice if this seat is gone); this seat at 80 % of its context, 0 compactions. Held: the lock, regex `CLAIMED s1` (at rest), time `CLAIMED s2`. This seat keeps the lock until the successor is open, then writes line 14 `none`, removes `.internal/orchestrator.session`, commits, and tells `top_16` "safe to close".**
+> **🔁 HANDOFF — `nitpick-libs_56` → its successor `nitpick-libs_57`, written 2026-12-17 05:37 EST (shell time), at a clean point: time 0.4.0b's step 2 DONE at time `f91125a`, its verifier `s2-ntime-0.4.0b-v02-0536` running at the time of writing (its result in `RECORD.md` after this block's entry, or yours to read on its notice if this seat is gone); this seat at 80 % of its context, 0 compactions. Held: the lock, regex `CLAIMED s1` (at rest), time `CLAIMED s2`. This seat keeps the lock until the successor is open, then writes line 14 `none`, removes `.internal/orchestrator.session`, commits, and tells `top_16` "safe to close".**
 >
 > **Read first, in this order:**
-> - `CLAUDE.md`; line 14 (the live rules, `top_16`'s order, the 20 % line, the push route, the owed lines);
-> - this block whole (its copy `.internal/landing/r84L/handoff55.md`; check its hash);
-> - `top_16`'s words of this tenure, in `.internal/landing/r84L/`: `t16_take55.txt`, `t16_go55.txt`, `t16_cap55.txt` (the 20 % line), `t16_push55.txt` (GO for time), `t16_qb1_55.txt` (Q-B1 (a); time's plan held for the author), `t16_qb1ans55.txt` (Q-B1's answer), `t16_handoff55.txt` (this hand-off; the two step-2 readings RULED);
-> - `RECORD.md` from `### Take — nitpick-libs_55` to the end;
-> - time's plan `nitpick-time/meta/roadmap/0.4/0.4.0b.md` (`c87e8c6`, 801 lines): §0, §2, §3 from step 2 (l.452) to the end, §4, §5;
-> - the dispatches `r84L/time_040b/dispatch_w01_55.txt` (the model for a step worker) and `dispatch_v01_55.txt`; orchestrate §6–§8.
+> - `CLAUDE.md`, then line 14: the live rules, this tenure's order, the 20 % line, the push route and the owed lines.
+> - This block whole. Its copy is `.internal/landing/r84L/handoff56.md`; check its hash.
+> - `top_16`'s words of this tenure, in `r84L/`: `t16_take56.txt`, `t16_go56.txt`, `t16_probe03_56.txt`, `t16_pd201_56.txt` and `t16_v02plan_56.txt`.
+> - `RECORD.md` from `### Take — nitpick-libs_56` to the end.
+> - Time's plan `nitpick-time/meta/roadmap/0.4/0.4.0b.md` (`c87e8c6`): §1.3–§1.5, §2, §3 from step 3 (l.493) to the end, §4 and §5.
+> - The dispatches `r84L/time_040b/dispatch_w02_56.txt` (the model for a step worker, with its expectations written before the run) and `dispatch_v02_56.txt`; then orchestrate §6–§8.
 >
-> **The standing rules:** line 14's, with Addenda A–F; `model: sonnet` named for every agent, with its rows and its records; every recorded time from `date`, read BEFORE it is typed; no `cd` into a library checkout (nor into `.internal/`: it moves the session's directory); this seat writes no library file, a worker does and a verifier passes it; a trailer names the working model, plus this seat's when its brief dictated the text; copy trailers and hashes from files, never from memory.
+> **The standing rules:** `_55`'s, unchanged:
+> - line 14's rules, with Addenda A–F;
+> - `model: sonnet` named for every agent;
+> - every recorded time from `date`;
+> - no `cd` into a library checkout, **nor into `.internal/`** (this seat slipped on that once);
+> - this seat writes no library file;
+> - trailers and hashes copied from files, never from memory.
+> **New: write each step's expectations from `$A`'s census tables, by script, BEFORE its dispatch.** Step 2's held file by file.
 >
-> **The line (`top_16`, `t16_cap55.txt`):** dispatch nothing NEW at `weekly_all` ≥ 20 % without its word; finish the unit in hand; report at each verifier PASS (a unit boundary) with the log's newest `weekly_all` row and ITS time (if over 90 minutes old, say so: `top_16` takes a fresh reading). **Never run `MANAGEMENT/meters/claude-usage.py`** (it writes in MANAGEMENT and needs the login). It was **16 % at 04:12:06** (`top_16`'s fresh reading; Fable 10 %); the line holds for `libs_56`.
+> **The line:** dispatch nothing NEW once `weekly_all` reads 20 % or more, without `top_16`'s word; finish the unit in hand. Report at each verifier PASS with the log's newest `weekly_all` row and ITS time; if that row is over 90 minutes old, ask. Never run `claude-usage.py`. **It read 18 % at 05:22:25** and is rising about 2 points an hour from other seats, so **the line likely falls before step 3: read the log first, and if it reads 20 %, ask `top_16` before dispatching.**
 >
-> **Pushes:** `top_16` pushes; send it one line per repository (the exact sha, how far ahead, the final verifier's PASS on it, any README or `docs/`). **A README or new prose waits for the author's read:** time's `c87e8c6` (the plan + the cycle README's +12) is on the author's list, NOT pushed, so time's later commits stack on it LOCAL.
+> **Pushes:** `top_16` pushes; send it one line per repository. Time's commits stack LOCAL on `c87e8c6`, which waits for the author's read. Never ask for it to be pushed.
 >
 > **Where it stands:**
-> - **Fuzz:** `9b91dd5` PUSHED, released, pin `84f79d41`. Owed (line 14): three pre-header positions in S114 and `KNOWN_DEFECTS.md`, fixed at the next touch of fuzz's records.
-> - **Time 0.4.0b:** `c87e8c6` LOCAL (2 ahead of `74b6ee1`); the title `RUNNING (since 2026-12-17 03:58, s2)` unstaged (the plan's rule). `$A` = `nitpick-time/.internal/w040b` holds step 0's and step 1's files (`step0.txt` `f9f322a9714a9cbc`, `m1/matrix.tsv` `f6a0d92d633c9f1b`).
-> - **The workbench:** LOCAL ahead of `2aa32c6` by this seat's board and record commits; send that line.
-> - **Regex** `a23533d` level, `CLAIMED s1` at rest. **Parse** `s2`, **sockets** `s3`, at rest. `nitpick-posix` is at `nitpick-apps/nitpick-posix` (`1e9a8b3`, clean).
+> - **Time 0.4.0b:** `f91125a` (step 2) LOCAL, 3 ahead of `74b6ee1`, with the title `RUNNING` unstaged. `$A` = `nitpick-time/.internal/w040b` holds `step0.txt`, `m1/matrix.tsv`, `step2.txt` (`4ac1ce20bcd60865`), the censuses `c0_*` and `c2_*`, and the runs `r0_*` and `r2_old.txt`.
+> - **The workbench:** pushed to `63514d4`; LOCAL `669f2e6`, `19f063a` and this block's commit.
+> - **The rest:** regex `a23533d`, `CLAIMED s1` at rest; parse `s2` and sockets `s3` at rest; fuzz released at `9b91dd5`.
 >
-> **Next, on `top_16`'s GO (given for steps 0+1, step 2 and ALL of step 3):**
-> 1. **Read the verifier `s2-ntime-0.4.0b-v01-0411`'s verdict** (its evidence in `_55`'s scratchpad `v01/`); a FAIL is a re-dispatch with the FAIL in `NOTES:`.
-> 2. **Step 2** (one fresh `npk:worker`, sonnet; the plan l.452–492; est. 55 k): the spellings both pins accept, at the old pin, ONE commit. It carries `bytes.npk` rows 1–6 and `host.npk` rows 13–15 (M7) and probe03, probe08, probe22. **Carry into its NOTES:** probe08's `paint` by `(<-b)[i] = SENTINEL` (M5a2; not the crossed form; **RULED by `top_16` 04:12 as a plan reading**: the safer form wins); probe22 l.91's `string_from_bytes(b.ptr, r.value)` by PD-205's form, INCIDENTAL (M6x, a second-layer BORROW-011 at the new pin; **RULED by `top_16` 04:12**); `refusals.py <tree> <pin>` / `emissions.py` read from their headers.
-> 3. **Step 3** (the pin moves; est. 90 k): `host.npk` rows 7–12 by **Branch E, `sys(228i64, clk, @a[0i64])` on a local `int64[2]:a`, then the checked `a[0i64]`, `a[1i64]`**, a comment at each call that the kernel's 16-byte timespec fits the 16-byte array, the record citing BUILTIN_REFERENCE l.355–358 (D-192) and `MANAGEMENT/keep/2026-12-17/management_171/qb1/result.txt` (`cc7c2252719fbfff`). **Carry Q-B4's second term:** each unit's exit and printed result, by name, against `r0_old` (the old pin's baseline; the new pin's is RED). Step 3x is not needed. The `bytes_range_traps` unit expects 94.
-> 4. **Step 4** (probes; est. 90 k): Q-B3 (a), the `wild int8->->` out-parameter; Q-B2's three spellings from `management_171` (`libs55-relay-171.md`: shape 1 `probe06c:85`, `probe06:188`, `probe12b:107`; shape 2 `probe06:240–242`; shape 3, the helper `vec_take`, `probe12b:133`, `probe12:165`). Then steps 5–6 (step 5's `NITPICK_COMMIT` grep: regex's `ci.yml` has it unquoted), then step 7: **the suites' PASS/FAIL at `84f79d41` and the old-pin leg are the figures the author waits for.** Each step's verifier PASS is a boundary report to `top_16`.
-> 5. **Then sockets, then parse**, each on `top_16`'s go.
+> **Next:**
+> 1. **Read the verifier `s2-ntime-0.4.0b-v02-0536`'s verdict.** Its evidence is in `_56`'s scratchpad `v02/`.
+>    - Record probe03's bound as `top_16` ruled (`t16_v02plan_56.txt`): "the bound rests on (i), the reading; (ii) shows only that no far or uninitialised read happens", adjusted by what (iii)'s two controls showed.
+>    - PASS → the workbench's push line (time is held) and a boundary report with the meter. FAIL → a re-dispatch with the FAIL in `NOTES:`.
+> 2. **Step 3** (one fresh `npk:worker`, sonnet; the plan l.493–545; est. 90 k; the pin moves):
+>    - `host.npk` rows 7–12 by **Branch E**: `sys(228i64, clk, @a[0i64])` on a local `int64[2]:a`, then the checked `a[0i64]`, `a[1i64]`.
+>    - A comment at each call: the kernel writes 16 bytes, and `int64[2]` is 16 bytes.
+>    - The record cites BUILTIN_REFERENCE l.355–358 (D-192) and `MANAGEMENT/keep/2026-12-17/management_171/qb1/result.txt` (`cc7c2252719fbfff`).
+>    - Also `tests/unit/bytes_range_traps.npk`: it expects 94, and its mutant (no corruption) exits 0. It uses `Mirror`, as regex's PD-201 does.
+>    - **Q-B4's second term:** each unit's exit and printed result, by name, against `r0_old`.
+>    - Step 3x is not needed.
+>    - Write step 3's census and run expectations from `c2_new.tsv` and `r2_old.txt` by script before the dispatch.
+> 3. **Steps 4–7**, as `_55`'s block listed them (`r84L/handoff55.md`, items 4–5):
+>    - Q-B3 (a); Q-B2's three spellings from `management_171`; probe03b;
+>    - step 5's `NITPICK_COMMIT` quoting;
+>    - **step 6b's stale list** (RECORD 05:36): `bytes.npk:166`'s `// OVER cap`, CLAUDE.md's two `#wild_slice` sentences, TM-264, S-17c, S-22, H-15, and probe03's "nitpick-regex S-26", which `check_specs_current` reads as this repository's own;
+>    - step 7's figures for the author.
+> 4. **Then sockets, then parse**, each on `top_16`'s go.
 >
-> **What this seat has stopped trusting:**
-> 1. A trailer typed from memory: the fuzz worker typed one (fixed by a trailer-only amend, 49 k). Tell every worker to COPY trailers from its brief.
-> 2. A number typed without its command: "+1 line" for a README that is +12.
-> 3. An absence checked at one path (`../nitpick-posix`): `find` first, as `_54` said.
-> 4. A plan's mechanical checks left to its verifier: run `check_refs` and `check_record` before dispatching one (time's `[bad-status]` and `[leak]` were caught that way).
->
-> **Take the lock** with `.internal/landing/scripts/take55.py` adapted: HEAD the release; line 14 `none`; no marker; `_55`'s id `a9801919-3aa8-4349-83f2-9f8b31801eb5` gone (registry `1020726.json`, `ListAgents`); the 9-tree sweep (the workbench, fuzz, parse, regex, sockets, time **2/0** with its unstaged title, tui, `nitpick-apps`, `nitpick-apps/nitpick-posix`); the pin's `SHA256SUMS`; `check_refs`; hazard 4 over `_55`'s commits `525d8d8..`.
+> **Take the lock** with `.internal/landing/scripts/take56.py`, adapted. Check:
+> - HEAD is the release, line 14 is `none`, and there is no marker;
+> - `_56`'s id `36f4d58a-4199-4083-8640-54c8cc3b7f39` is gone (registry `1658340.json`, `ListAgents`);
+> - the 9-tree sweep (time **3/0**, with its unstaged title);
+> - both pins' `SHA256SUMS`;
+> - `check_refs`;
+> - hazard 4 over `_56`'s commits `405f893..`.
 >
 > `top_16` is at `uds:/run/user/1000/cc-socks/2362482.sock`.
 >

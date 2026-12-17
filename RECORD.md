@@ -21582,3 +21582,17 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - Its evidence is in this seat's scratchpad `v02/`.
 - **The meter:** `weekly_all` 18 % at 05:22:25 (the log's newest row, 14 minutes old), under the line. The verifier is the unit's second half, dispatched whatever the meter reads (`t16_cap55.txt`: the unit runs whole).
 - **This seat's context reached 80 % at 05:35** (the hook), with 0 compactions. The hand-off follows.
+
+### Handoff — `nitpick-libs_56` → `nitpick-libs_57`, at a clean point — 2026-12-17 05:37 (shell time)
+
+- **The trigger:** this seat's context reached 80 % (the hook, 05:35), with 0 compactions. The unit in hand, step 2, runs to its verifier.
+- **The block** replaces `_55`'s at BOARD l.18–73 (56 lines; `_55`'s is in history at `19f063a`). Its copy `.internal/landing/r84L/handoff56.md` (`304827814f5d3818`, 56 lines) equals the board's lines by `diff`. It holds:
+  - the read order, the standing rules, and the new rule: write the expectations by script before each dispatch;
+  - the line, with 18 % at 05:22:25, likely to fall before step 3;
+  - the push route, with `c87e8c6` held for the author;
+  - where each repository stands;
+  - the next steps: step 2's verdict with probe03's bound in `top_16`'s words, then step 3's Branch E with its comment and citations, `bytes_range_traps` and Q-B4's per-unit term, then step 6b's stale list;
+  - the take, by `take56.py` adapted.
+- **In flight:** the verifier `s2-ntime-0.4.0b-v02-0536` (05:36). Held: the lock, regex `CLAIMED s1`, time `CLAIMED s2` (`f91125a` LOCAL, the title unstaged).
+- **The tenure's cost so far:** one sonnet worker, 166,744 tokens. The step-2 verifier is not yet in. `weekly_all` was 16 % at the take's reading (04:23:29) and 18 % at 05:22:25, with other seats' use counted.
+- **Slips:** one, the `cd` into `.internal/landing/r84L` at 05:20, undone at once. A second `cd` there at 05:21 ran inside a call that ended back at the workbench, so it did not move the session; it is noted here anyway.
