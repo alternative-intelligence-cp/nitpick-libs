@@ -21470,3 +21470,16 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **`top_16` 04:3x**, saved verbatim as `.internal/landing/r84L/t16_slot55.txt` (268 B, `a1a76340e6882404`): `libs_56` opens at the **05:18:57** roll-off, not 04:51:12, because the compiler found a release in its landing and needs the 04:51 slot for the fix. This seat stays idle with the lock, dispatches nothing, and releases on `top_16`'s word.
 - **Line 14's HAND-OFF clause** now names 05:18:57, with 04:51:12 after *Before:*. **The hand-off block is unchanged** (`b07f9910c60e1a8f`): its "opening on the 04:51:12 roll-off" is superseded by line 14, which `libs_56` reads first.
 - Nothing in flight; no agent live.
+
+### Release — `nitpick-libs_55` releases the workbench lock to `nitpick-libs_56` — 2026-12-17 05:20 (shell time)
+
+- **`top_16` 05:20**, saved verbatim as `.internal/landing/r84L/t16_release55.txt` (302 B, `c45fe1acb3bc249b`): `nitpick-libs_56` is open (pid 1658340) with its brief and this seat's `handoff55.md` (`b07f9910`). Release the lock, send the last push line, and say "safe to close".
+- **The successor**, by its registry entry `1658340.json`: `36f4d58a-4199-4083-8640-54c8cc3b7f39`, named `nitpick-libs_56`, started 05:20:09, cwd the workbench.
+- **Line 14 is now `none`,** naming the successor, its brief and its first item, with this seat's held line after *Before:*. The marker `.internal/orchestrator.session` is removed.
+- **Nothing in flight.** Claims held for the successor: regex `CLAIMED s1` (at rest), and time `CLAIMED s2` (0.4.0b, steps 0+1 VERIFIED; `c87e8c6` LOCAL, held for the author's read; its title `RUNNING` unstaged). Fuzz is released at `9b91dd5`, pushed.
+- **The tenure (03:36–05:20):**
+  - item 1, the owed fuzz rows, VERIFIED and pushed;
+  - time 0.4.0b's plan fixed (two lines) and VERIFIED, with Q-B1 answered (Branch E, `@a[0i64]`);
+  - steps 0+1 DONE and VERIFIED, and both step-2 readings RULED;
+  - nine sonnet agents, 1,072,056 tokens; `weekly_all` 15 → 16 %; 0 compactions;
+  - four slips, each recorded where it happened (the posix path, the "+1" README, a typed time that matched, the fuzz worker's trailer).
