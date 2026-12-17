@@ -21321,3 +21321,24 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 
 - **The amend** `t1-nfuzz-owed-w2-0343` (general-purpose, sonnet, 48,708 tokens, 4 tool uses, 13 s): `ea937b0` → **`9b91dd55d5210f81700097aa17b745c503f1eae2`**, parent `df0df1f`, the tree `07a624fec23aeddcb6c57a03c810cd7ca3b9f479` before and after. Checked here by command: the two trees equal, the parent, the message diff one line (l.4, the `Claude-Session` trailer, now this session's), the clone clean.
 - **The verifier** `t1-nfuzz-owed-v-0344` (`npk:verifier`, `model: sonnet`, read-only), its brief `.internal/landing/r84L/fuzz_owed/BRIEF_v.md` (`4b0e0698f9ab8911`, 62 lines), on `fuzz_cc0059/BRIEF_v.md`'s model plus runs: V1 the history (one commit on `df0df1f`, the 12 paths, the trailers verbatim); V2 the five expectations as ruled, no other `EXPECT.tsv` row changed; V3 the programs (ty1439 and ty1754 code unchanged, as0437's `=>!`, ty1439b's `arena_make`, ty1754b's bound `.ptr` and its checked `b.ptr[5i64]` against TYPE l.2130); V4 the pin quotes verbatim in the pin's reference; V5 `npkc` direct at `84f79d41` on the three subject sites, against EVIDENCE's table; V6 a scratch regeneration (3396 claims, 0 errors) byte-equal, `m10/` equal to `df0df1f`'s; V7 the runner, 5 of 5 agree at `84f79d41`, `2e1cb4a` for the record; V8 the records (0 deletions, five rows, one bullet after l.512's, S114); V9 clean.
+
+### Fuzz owed rows — the verifier PASSES on `9b91dd5`; fuzz released; the push lines to `top_16` — 2026-12-17 03:45 (shell time)
+
+- **The verifier** `t1-nfuzz-owed-v-0344` (`npk:verifier`, sonnet, 56,732 tokens, 12 tool uses, 53 s): **`VERIFY nitpick-fuzz owed-rows 9b91dd5 PASS`**, 9/9:
+  - V1: one commit on `df0df1f` (= `origin/main`), the 12 paths exactly, the two trailers verbatim, clean.
+  - V2: the five expectations as ruled; `EXPECT.tsv`'s diff touches only those rows (two added).
+  - V3: ty1439 and ty1754 differ only in header comments; as0437 only at l.13 (`=>` → `=>!`); ty1439b's `arena_make(4i64)`; ty1754b's `b.ptr =>! uint8->`, no `p[`, its byte check `b.ptr[5i64]` after `b.len == 16`, TYPE l.2130 quoted and cited in EVIDENCE §2 before the §7 runs.
+  - V4: every `pin` quote verbatim in the pin's reference (TYPE l.1780–1782, l.2144–2145, l.2130; MEMORY l.168); AST l.470 named stale with `management_171`; the old quotes kept.
+  - V5: `npkc` direct at `84f79d41` gives the same codes, columns and verdicts as EVIDENCE's step-1 table: ty1439 TYPE-097 and TYPE-009 at the cast's line; ty1754 TYPE-106 twice; as0437 rc 0. **Named:** HEAD's lines sit 3 below the table's (9→12, 14→17, 15→18), the 3 header-comment lines the change adds.
+  - V6: a scratch regeneration (3396 claims, 0 errors; testable 2883; m10 230 items) byte-equal to HEAD's; `m10/` equal to `df0df1f`'s; `m11/`'s diff the 7 paths.
+  - V7: at `84f79d41` 5 programs, 5 agree; at `2e1cb4a` (record only) 4 agree, ty1754 `other_code` (TYPE-097).
+  - V8: `KNOWN_DEFECTS.md` +11 −0 and `PROGRESS.md` +24 −0; five rows, one per id, with the census note, `t15_rulings54.txt` and `management_171`; one bullet after l.512's, which is unchanged; S114 in S111–S113's form with its Log line.
+  - V9: clean, HEAD unchanged.
+- **A nit, carried, not fixed now:** `KNOWN_DEFECTS.md` and S114 cite the printed sites as `ty1439.npk:9:37` (with TYPE-097 at 9:29), `ty1754.npk:14:18` and `15:10`. Those are the positions in `df0df1f`'s programs, as measured at step 1 before the change. In HEAD's programs, which carry 3 more header lines, they are 12:37, 12:29, 17:18 and 18:10. The codes, columns, sites and verdicts are right. Put to `top_16`, with this seat's recommendation to correct it at the next fuzz records touch rather than spend another worker and verifier now. It is on T1's DONE line.
+- **Fuzz released:** T1's State cell opens with the DONE line; the in-flight row is removed; the guard's `claimed()` reads fuzz False, and regex, time, parse and sockets True. Fuzz's pin stays `84f79d41`. Line 14's item (1) is marked DONE.
+- **The unit's cost:** three sonnet agents, 232,483 tokens (the worker 127,043, the amend 48,708, the verifier 56,732). The amend's 48,708 was the price of a trailer typed from memory.
+- **The push lines to `top_16`:**
+  - fuzz `9b91dd5`, 1 ahead of `df0df1f`, PASS on that sha, no README or `docs/`;
+  - the workbench, board and record only.
+- **The meter:** `weekly_all` 15 % at 03:37:47 (the log's newest row, 8 minutes old), under `top_16`'s 20 % line.
+- **`nitpick-posix`:** not on disk at `../nitpick-posix` (the take's sweep), for `top_16` to look at.
