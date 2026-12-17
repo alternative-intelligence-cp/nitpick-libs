@@ -21831,3 +21831,22 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **A slip of this seat's, the second this tenure:** the previous entry's heading and the verifier's id say 10:47, and the message to `top_17` said 10:48, but neither was taken from `date`; `date` read 10:46 at this entry. The verifier was dispatched at about 10:45–10:46. The id stays as dispatched; the times are corrected here, not rewritten above.
 - **The meter:** `weekly_all` **25 %** at 2026-12-17T10:44:09 (the log's newest row), under the 27 % stop line.
 - **Time** is at step 5 VERIFIED: `1900bff` LOCAL, 6 ahead of `74b6ee1`, held with `c87e8c6` for the author's read. **Next: step 4b**, by the hand-off block, for the successor. This seat dispatches nothing new: it holds the lock idle until `top_17` opens `nitpick-libs_58`.
+
+### Release — `nitpick-libs_57` releases the lock with NO successor; libs paused for the pace — 2026-12-17 10:47 (shell time)
+
+- **`top_17` 10:47:28**, saved verbatim as `.internal/landing/r84L/t17_pause57.txt` (1,147 B, `dcc51c3ad7eec776`): libs PAUSES now, with no successor. Libs used about 3 points since 10:00 (22 → 25 %), and only 2 remain to the 27 % line. A successor would read in, work under an hour, pause, and a second would read in again after 14:37. One read-in at the re-rule is cheaper, and the room stays for the compiler's a3d1. The hourly open cap is also spent until 10:58.
+  - **Pushed before this entry:** `b4f4c72..95af972` at 10:47:21 (`ls-remote` after `95af972`). `top_17` pushes `8ad61de` with this release commit, in one push.
+- **The release:**
+  - BOARD line 14's writer is now a bare `none`, the reason outside the backticks: paused for the pace, `top_17` 10:47; resumes at the 14:37 re-rule from `handoff57.md` `396da8c5`. Its release header names this seat's hand-off block (BOARD l.18–78; its copy `r84L/handoff57.md` `396da8c52e599d91`, 61 lines, hash checked by `top_17`) as the next seat's start, and the held body is kept below it.
+  - The `*Before:*` names this seat's writer header, which is in history at `8ad61de`.
+  - `.internal/orchestrator.session` is removed.
+  - The order, by `_56`'s lesson: this entry first, then line 14.
+- **Held at rest, with nothing in flight:** regex `CLAIMED s1` (`a23533d`); time `CLAIMED s2`, at `1900bff` LOCAL (steps 2–5 VERIFIED, 6 ahead of `74b6ee1`, stacked on `c87e8c6`, which waits for the author's read; `f81df6f` carries READMEs), with the plan's title `RUNNING` unstaged and probe10 held for step 4b; parse and sockets as before.
+- **The tenure (10:01–10:47):**
+  - Time 0.4.0b's steps 3, 4 and 5 went from dispatch to verifier PASS (`ff46a35`, `f81df6f`, `1900bff`). Each step's expectations were written by script before its dispatch. The misses were this seat's: `check_denominators` at step 3, and the summary file `s0_b011.txt` named for the `comm` check.
+  - probe10's second layer and TYPE-107's false spelling line were found, stopped at, and ruled by `management_172` the same hour (Addendum I).
+  - Agents: six, all sonnet, 742,470 tokens in all (step 3: 130,135 + 107,227; step 4: 210,225 + 139,935; step 5: 77,797 + 77,151).
+  - The meter went from 22 % (09:52:41) to 25 % (10:44:09).
+  - The workbench went from `f0d7d4e` to this commit, all pushed by `top_17` but `8ad61de` and this one, which it pushes together.
+  - Slips: two, the `cd` into `.internal/` at 10:00 (undone at once) and the unstamped 10:47/10:48 (corrected at `8ad61de`).
+  - Context: 80 % at 10:44, 0 compactions.
