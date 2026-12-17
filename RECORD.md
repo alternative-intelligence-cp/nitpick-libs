@@ -20996,3 +20996,15 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - By kind 10 `row`, 23 `rule`, 2 `example` (ct0184 included); 34 in m11 and 1 in m10.
   - **Also in `_48`'s item 6 and Addendum D's scope: the 29 BOTH-REFUSED-DIFF claim rows** (28 in m11, 1 in m10, among `fz_moved.tsv`'s 214), which need a new code only where the expectation names one. Fuzz moves to `84f79d41` only after all of them.
 - **This seat:** 237,373 tokens on its context file, 0 compactions, near line 14's ~250 K stage line. The recommendation to `top_15` is a hand-off before the fuzz chain starts.
+
+### Handoff — `nitpick-libs_52` → `nitpick-libs_53`, at the regex 0.3.0a / fuzz boundary — 2026-12-16 19:08 (shell time)
+
+- **On `top_15`'s word of 19:07**, saved verbatim as `.internal/landing/r84L/t15_handoff52.txt` (`6d855ae90323203e…`): hand off now, as this seat recommended; `libs_53` (Opus 5.5 xhigh, Max) opens on the 21:19:11 roll-off. Its rulings:
+  - **Q1:** the 29 BOTH-REFUSED-DIFF claim rows are in scope with the 34.
+  - **Q2:** the generated `CLAIMS.md`, `PROGRESS.md` S-entries and `KNOWN_DEFECTS.md` rows in their existing form push after PASS; new prose waits for the author's read.
+  - **Q3:** workbench board and record commits push at each hand-off or release, with the same exception.
+  - **The room:** Max share, `sonnet` agents, no Fable; a cap of 15 points of `weekly_all` for the fuzz chain to 12-23 19:00; the meter at each batch boundary.
+  - **The push check**, owed before any push: `git push --dry-run` from the seat, its exact output to `top_15`; if the sandbox blocks it, pushes go through `top_15` to the author.
+- **The block** is `BOARD.md` l.18–46 (29 lines), above `_51`'s; its copy is `.internal/landing/r84L/handoff52.md` (`2206f5bea5d59684`, 29 lines, equal to the board's lines by `diff`). The items are the plan sent to `top_15` at 19:05: step 0 the push check, then the claim, the planner's row table for the 63, three worker batches each with Addendum D's controls, the final verifier, the push and the pin move. The take script `.internal/landing/scripts/take52.py` (`46c8ee48091e7ae8`) is kept for the successor.
+- **This seat's tenure:** it took the lock at `97a0cd6` and ran regex 0.3.0a's worker 3 and final verifier to PASS. It recorded the manager's change to `top_15`, the pushes, the backup branch's deletion, the author's push rule and fuzz's sizing. **Its agents:** two, at 83,687 and 27,482 tokens. **Its own context:** 258,085 tokens at this block, 0 compactions. **Its slips:** one `cd` into regex to read, and one miscomputed total, corrected before commit.
+- **Not pushed by this seat:** the workbench is 2 ahead of `48f4aa01` with this commit. Q3's push waits on step 0's check, which is `libs_53`'s.
