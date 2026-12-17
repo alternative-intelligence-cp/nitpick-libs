@@ -21558,3 +21558,27 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - (iii) plants two controls in scratch, `k = 2` (just past the block) and a far read `k = 1<<20`, to show what the belt catches.
   - The record will say plainly: **the bound rests on (i); (ii) shows only that no far or uninitialised read happens.**
 - Nothing else in flight: the step-2 worker `s2-ntime-0.4.0b-w02-0527` is running.
+
+### Time 0.4.0b — step 2 DONE at `f91125a`; its verifier dispatched; this seat at 80 % — 2026-12-17 05:36 (shell time)
+
+- **The worker** `s2-ntime-0.4.0b-w02-0527` (`npk:worker`, sonnet, 166,744 tokens, 30 tool uses, 6 min 53 s; 05:28:25–05:34:44 by its `date`): **DONE**. Time's `f91125a27f645b2745b5e8b4bde8512b56b0fad8` is LOCAL on `c87e8c6`, 3 ahead of `74b6ee1`, subject "cycle 0.4.0b: the spellings both pins accept — bytes.npk rows 1–6, host.npk rows 13–15, probe03, probe08, probe22, at the old pin". `$A/step2.txt` is `4ac1ce20bcd60865`.
+  - **Checked here by command:** the parent is `c87e8c6`; the numstat is the five files (bytes 17/8, host 10/3, probe03 27/10, probe08 4/1, probe22 13/5); the trailers are Sonnet and this session; the porcelain is ` M` of the plan alone, its line 1.
+  - **(a) The old pin's census:** 165 same, 0 differ.
+  - **(b) The new pin's:** 93 compile, 72 refused. The 8 named files go to OK; the 16 are left on host's six row 7–12 sites; the 9 are unchanged; probe10d is back to its own BORROW-015 at 42:63. The BORROW-011 sites left are host.npk 128:39, 129:40, 150:39, 151:40, 170:39, 171:40. **No second-layer finding.** All as written before the run.
+  - **(c) `r2_old`:** "RED -- 146 unit(s) of 148 passed; 2 failure(s) in 240.8 s: probe22_private_etc, system_zone_etc; 4 pending", exit 1. The headers and the arm bills are unmoved. `check_call_edges` is ok (108 functions); `check_wide_types` ok; `bytes_view_lifetime`'s `peak_live=160` on both legs. The IR moved 344,102 → 346,156 B.
+  - **probe03's three crossings** (`tsp` l.75, `tsp2` l.119, `btp` l.137) each carry `top_16`'s comment line (condition 2, met in the commit). probe03b was not written (step 4's).
+  - **probe22** checks only `r.is_error` before l.91, so an out-of-range `r.value` traps in the range, which fails closed. It exits 20 here at either pin (gate 5), so its re-spelt code is not run on this machine.
+  - **A first harness and census run were killed at 05:30** when the comment arrived; all figures are the rerun's on the committed tree.
+- **The worker's stale list, for step 6b's dispatch:** `src/core/bytes.npk:166`, `// OVER \`cap\`…`, which still describes the removed `room`; `CLAUDE.md`'s "nine `#wild_slice` sites stand" and "Each accessor lays a `#wild_slice`"; `DECISIONS.md` TM-264; possibly `SAFETY.md` S-17c and S-22 and `HOST.md` H-15 (not read by it).
+- **A finding to carry:** `check_specs_current` (ok) reports "S-26 cited at 6 site(s) … no `meta/specs/SAFETY.md` declares it". Three of those are the plan's own lines; the three new ones are probe03's comments naming *nitpick-regex's* S-26, which the check reads as this repository's. Step 6b may re-word them ("regex's rule S-26") if the check cannot tell them apart.
+- **The verifier** `s2-ntime-0.4.0b-v02-0536` (`npk:verifier`, `model: sonnet`), dispatch `.internal/landing/r84L/time_040b/dispatch_v02_56.txt` (`15b14b70a5e6bb22`, 45 lines). It was sent as the §6 header lines with NOTES naming the file and its hash, to be read whole first, to spare this seat's context at 80 %. PASS needs (1)–(6):
+  - (1) the commit;
+  - (2) the sites against §1.4;
+  - (3) its own censuses at both pins against (a) and (b);
+  - (4) its own old-pin harness;
+  - (5) probe03's bound as `top_16` ruled: (i) by reading, (ii) valgrind at both pins at -O0 and -O2, (iii) the planted `k = 2` and `k = 1048576`;
+  - (6) `check_refs`, with `check_specs_current`'s S-26 reading as a finding;
+  - (7) findings.
+  - Its evidence is in this seat's scratchpad `v02/`.
+- **The meter:** `weekly_all` 18 % at 05:22:25 (the log's newest row, 14 minutes old), under the line. The verifier is the unit's second half, dispatched whatever the meter reads (`t16_cap55.txt`: the unit runs whole).
+- **This seat's context reached 80 % at 05:35** (the hook), with 0 compactions. The hand-off follows.
