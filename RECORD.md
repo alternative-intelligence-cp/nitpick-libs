@@ -21147,3 +21147,18 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **Checked here, by command:** HEAD `df0df1f`, parent `9eeb15a`, the clone clean; `git diff --numstat 9eeb15a HEAD` = `4 3 KNOWN_DEFECTS.md` and nothing else; HEAD's file `cmp`-equal to this seat's scratch expectation; the message's two trailer lines present.
 - **The trailer, noted:** the commit names `Claude Opus 5.5` as co-author, from this seat's brief (as `_53`'s briefs did), while the agent that committed is sonnet. The worker said so and followed the brief. The text it committed is this seat's, written before dispatch. To settle with `top_15` if it matters for later briefs.
 - **The verifier** `t1-nfuzz-cc0059-v-2326` (`npk:verifier`, `model: sonnet`, read-only), its brief `.internal/landing/r84L/fuzz_cc0059/BRIEF_v.md` (`7d0e0f1121d4ba7a`, 52 lines): V1 the history (one commit, one path, no README or `docs/`); V2 the exact change (both hashes, +4 −3 in three hunks, re-applied independently); V3 the same seven claim ids in each passage, only re-grouped; V4 the facts against S109, PLAN F-4, live rules l.2160 and `EXPECT.tsv`; V5 a scratch regeneration of `m10/` and `m11/` byte-equal to HEAD, and HEAD's equal to `9eeb15a`'s; V6 clean. No `npkc`, runner or build (QUIET MACHINE).
+
+### Fuzz cc0059 fix — the verifier PASSES on `df0df1f`; fuzz released; the push line to `top_15` — 2026-12-16 23:27 (shell time)
+
+- **The verifier** `t1-nfuzz-cc0059-v-2326` (`npk:verifier`, sonnet, 29,916 tokens, 4 tool uses, 26 s): **`VERIFY nitpick-fuzz cc0059-fix df0df1f PASS`**, 6/6:
+  - V1: one commit `df0df1f` on `9eeb15a` (= `origin/main`), one path `KNOWN_DEFECTS.md`, the trailers present, the clone clean.
+  - V2: the hashes `72e373fb…` → `85285de1…`, +4 −3 in three hunks; the four texts re-applied independently, `cmp`-equal to HEAD's file.
+  - V3: the same seven ids in the row's tail and the same ids in the bullet, before and after; cc0059 now with S109's.
+  - V4: PROGRESS l.3977/l.3982 (S109), PLAN l.862 (F-4), the live rules l.2160, `EXPECT.tsv` (`run:0` ×5, `compile` ×2) all quoted.
+  - V5: a scratch regeneration (3394 claims, 0 errors; 230 m10 items) byte-equal to HEAD's `m10/` and `m11/`, and HEAD's equal to `9eeb15a`'s.
+  - V6: clean, HEAD unchanged.
+  - No `npkc`, runner or build.
+- **Fuzz released:** T1's State cell opens with the DONE line, the in-flight row removed; the guard's `claimed()` reads fuzz False, regex True. Fuzz's pin stays `84f79d41`. Line 14's item (1) and its owed fix marked DONE. The fix cost 84,007 tokens over two sonnet agents.
+- **Corrected forward (a slip of this seat's):** the DONE line was first written "23:28", a time typed, not read. `date` read 23:27:10, and the line now says 23:27.
+- **The push lines to `top_15`:** fuzz `df0df1f`, 1 ahead of `9eeb15a`, PASS on that sha, no README or `docs/`; and the workbench, board and record only.
+- **The meter:** `weekly_all` 6 % at 23:23:01, +5 of the cap.
