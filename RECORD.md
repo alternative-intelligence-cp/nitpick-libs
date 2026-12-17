@@ -21807,3 +21807,13 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **`top_17` 10:44:01**, saved verbatim as `t17_meter57b.txt` (389 B, `c95e8f9a5b7739a3`): it pushed `0520a4e..b4f4c72`. **The meter's log had gone stale** (the refreshing seat closed); `top_17` now refreshes it every 15 minutes until 14:37. The order 5, 7, 6b is fine; the 27 % line stands.
 - **The meter:** `weekly_all` **25 %** at 2026-12-17T10:44:09 (the log's newest row).
 - **This seat's context reached 80 % at 10:44** (the hook), with 0 compactions. The hand-off follows at BOARD l.18, replacing `_56`'s block (in history at `b4f4c72`). Step 5's worker `s2-ntime-0.4.0b-w05-1043` is in flight.
+
+### Time 0.4.0b — step 5's worker DONE at `1900bff`; its verifier dispatched — 2026-12-17 10:47 (shell time)
+
+- **The worker** `s2-ntime-0.4.0b-w05-1043` (`npk:worker`, sonnet, 77,797 tokens, 15 tool uses, 1.6 min; 10:43–10:45): **DONE**. Time's `1900bff` is LOCAL on `f81df6f`, 6 ahead of `74b6ee1`. `$A/step5.txt` is `497e1e02d6d6dda7`.
+  - **Checked here by command:** the parent `f81df6f`; numstat `ci.yml` 24/14 and `meta/research/llvm-release-asset.md` 7/0; the porcelain the plan's title alone; the trailers Sonnet and this session; `check_refs` on time All clean. **The grep prints EXACTLY EXPECT 5's five lines**, time's quoting kept.
+  - Regex `a23533d`'s compiler commit equals `84f79d41956c…` (re-read by the worker); the compiler's LLVM line at the pin is `llvm = "20.1.8"` (its `nitpick.toml` l.46); time's unchanged. 0.4.0a's fake-asset test, unchanged but for its own `apply.py`: exit 1 / 0 / 1 / 0 as at 0.4.0a, the cache key still on the tarball digest. CURRENCY by citation only (no fetch).
+  - **Four ci.yml edits beyond the plan's words, inside the one file:** `NITPICK_COMMIT_SHORT` "84f79d41", `NPKC_SHA256_WORKBENCH`/`NPKRT_SHA256_WORKBENCH` from the new pin's `SHA256SUMS`, the sums path, and the header's l.14 and l.292. Without them the file would name `2e1cb4a` while pinning `84f79d41`. The "derived, not from `PIN.md`" comment was rewritten, since the new `PIN.md` has no `npkc.ll` row. The history entry is dated 2026-12-17 (the plan said 12-16).
+  - Stale, for step 7/6b: ci.yml l.57 ("WHAT A GREEN RUN PROVES", step 7's count) and l.217 (history).
+- **The verifier** `s2-ntime-0.4.0b-v05-1047` (`npk:verifier`, `model: sonnet`), NOTES `r84L/time_040b/dispatch_v05_57.txt` (`6ff2ef594a973ac6`, 9 lines): the commit; the values against their sources, the four extra edits included; the install step's commands untouched; its own block-5 run; `check_refs`. Evidence in this seat's scratchpad `v05/`.
+- **The meter:** `weekly_all` **25 %** at 2026-12-17T10:44:09 (the log's newest row).
