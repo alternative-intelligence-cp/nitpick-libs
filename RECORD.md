@@ -21349,7 +21349,7 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **`nitpick-posix` is not missing** (`top_16`, saved as `r84L/t16_posix55.txt`, 310 B, `0af9dee0aa677e08`). It lives inside `nitpick-apps`, at `nitpick-apps/nitpick-posix`, and BOARD l.518 counts it that way. Swept now: `1e9a8b3`, 0/0, clean, its own top level. **A slip of this seat's, the first this tenure:** the take's sweep checked one path (`../nitpick-posix`), and its absence was reported, the very thing `_54`'s third lesson warns against ("a file's absence checked at one path … use `find`"). The take's 8-tree sweep plus this one is `_54`'s nine.
 - **Time's plan, checked here before its verifier, by the two mechanical checks the verifier would run:**
   - `check_record nitpick-time 0.4.0b`: `[bad-status]` (line 1 ends `— PLAN (2026-12-16, not run)`, not `— PLANNED`; the pattern is `check_record.py` l.20) and `[no-report]` (right for a plan).
-  - `check_refs nitpick-time`: one `[leak]`, `meta/roadmap/0.4/0.4.0b.md` l.104, `git -C /home/randy/Workspace/REPOS/nitpick show …`, an absolute home path.
+  - `check_refs nitpick-time`: one `[leak]`, `meta/roadmap/0.4/0.4.0b.md` l.104, `git -C ~/Workspace/REPOS/nitpick show …`, an absolute home path.
   - Regex's 0.3.0a met the same `[bad-status]` at its first plan verifier (FAIL, then a fix of line 1, `4cf9243`). Fixing both first costs one small worker; a verifier FAIL would cost a verifier as well.
 - **The fix** `s2-ntime-0.4.0b-fix-0347` (general-purpose, `model: sonnet`), brief `.internal/landing/r84L/time_040b/BRIEF_fix.md` (`6210d4da1535b8a6`): ONE commit on `f354cd0` changing two lines of `0.4.0b.md` by exact text (line 1 → `— PLANNED`; l.104 → `git -C ../../nitpick show 84f79d41:<path>` "(the compiler tree, two levels above this repository's root)"), `check_refs` 0 findings and `check_record` `[no-report]` only before the commit, else restore and BLOCKED. Its trailers name Claude Sonnet 5.5 and, since this brief dictates the exact text, Claude Opus 5.5 (the credit rule). Time stays `CLAIMED s2`; the in-flight row heads `## In flight`. Reason: `top_16`'s GO; W-16.
 - **The meter:** `weekly_all` 15 % at 03:37:47 (the log's newest row), under the 20 % line.
@@ -21483,3 +21483,33 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - steps 0+1 DONE and VERIFIED, and both step-2 readings RULED;
   - nine sonnet agents, 1,072,056 tokens; `weekly_all` 15 → 16 %; 0 compactions;
   - four slips, each recorded where it happened (the posix path, the "+1" README, a typed time that matched, the fuzz worker's trailer).
+
+### Take — `nitpick-libs_56` takes the workbench lock from `nitpick-libs_55`'s release — 2026-12-17 05:23 (shell time)
+
+- **writer: `none` → `36f4d58a-4199-4083-8640-54c8cc3b7f39`** (`nitpick-libs_56`), by HANDOFF. `nitpick-libs_55` released the lock at `9108432` (line 14 `none`, the marker removed) on `top_16`'s word (`r84L/t16_release55.txt` `c45fe1acb3bc249b`), and is gone: its registry `~/.claude/sessions/1020726.json` is absent, and `ListAgents` (05:21) lists no `nitpick-libs_55`.
+- **`top_16`'s two words, saved verbatim:**
+  - the opening word (05:20) as `.internal/landing/r84L/t16_take56.txt` (2,018 B, `758b33740e29d70a`);
+  - the release word (05:21) as `t16_go56.txt` (552 B, `61e25862a76a4a74`). It says `origin/main` = `9108432` by `ls-remote`: fetch nothing; take the lock and start step 2.
+- **`top_16`'s correction, carried forward:** `_55`'s release header called the workbench "6 ahead of `origin/main` `2aa32c6`". In fact `0730baa` was 1 ahead of `bf25fd9`, which was already pushed. The corrected wording is in line 14's *Before:*.
+- **The brief:** `_55`'s hand-off block (BOARD l.18–55). Its copy `r84L/handoff55.md` was checked by `sha256sum` before reading (`b07f9910c60e…`, 38 lines). Read:
+  - CLAUDE.md, line 14, and the block;
+  - `top_16`'s words of `_55`'s tenure (`t16_take55`, `_go55`, `_cap55`, `_push55`, `_qb1_55`, `_qb1ans55`, `_handoff55`, `_slot55`, `_release55`);
+  - this record from `### Take — nitpick-libs_55` to the end;
+  - time's plan `0.4.0b.md` (`c87e8c6`): §0 to the gate, §1.3–§1.5, §2, §3 steps 0–3x, §4, §5–§9;
+  - the dispatch models `time_040b/dispatch_w01_55.txt` (`a5f1f55f0205dc8a`) and `dispatch_v01_55.txt` (`772f5f62a3695e70`);
+  - orchestrate §6–§8.
+- **The id, three values agreeing:** `CLAUDE_CODE_SESSION_ID`; the registry `~/.claude/sessions/1658340.json` (pid 1658340, `nitpick-libs_56`, cwd the workbench); and `_55`'s release line, which names it. **Hazard 4:** `_55`'s id is the first token of line 14 at each of its 14 commits `525d8d8` … `0730baa`, and `none` at `9108432` (checked by the take script).
+- **State at the take, checked by `.internal/landing/scripts/take56.py`** (`take55.py` adapted; it refuses otherwise): `HEAD` `9108432`; the tree clean; no marker; line 14 is the release naming this seat; `_55`'s registry absent; the held line equal to `_55`'s line 14 at `0730baa`.
+- **The sweep: 9 trees**, each 0 behind:
+  - clean: the workbench 0/0 (`9108432`, before this commit), fuzz 0/0 at `9b91dd5`, parse `a0765ca`, regex `a23533d`, sockets `fe58dc6`, tui `e5439ee`, `nitpick-apps` `03c24a7`, and `nitpick-apps/nitpick-posix` `1e9a8b3`, all 0/0;
+  - time **2/0** at `c87e8c6`, with ` M meta/roadmap/0.4/0.4.0b.md` alone (the `RUNNING` title, unstaged, the plan's rule).
+- **Both pins' `SHA256SUMS` OK:** `84f79d41` and `2e1cb4a` (npkc, npkrt.o).
+- **`check_refs`:** 3 findings at the take, the 2 known `tools/guard_domains.py` lines plus **a new `[leak] RECORD.md`**. It was `_55`'s 03:47 entry (written at `cdd5b25`), which quoted time's l.104 leak with its absolute path. Fixed forward here to `git -C ~/Workspace/REPOS/nitpick show …` (the memory `home-path-leak-not-sensitive`; history is not rewritten). After the fix: the 2 known lines only.
+- **Line 14:**
+  - this seat's header;
+  - `_55`'s held body, carried: the live rules with Addenda A–F, the DEF-955/956 interim rule, the widened re-aim rule, RX-061, the manager `top_16`, `top_15`'s Q-B rulings, `management_171`'s answers, the owed lines, the limits and the push route;
+  - `_55`'s HAND-OFF clause and its order replaced by **this tenure's order** from `top_16`. Item (1) is time 0.4.0b from step 2, the two RULED readings, step 3's Branch E with its comment and its two citations, and Q-B4's per-unit term; `c87e8c6` waits for the author. Item (2) is sockets, then parse;
+  - the meter at this take, and THE LINE restated for this seat.
+- **The meter:** `weekly_all` **16 %** at 2026-12-17T04:23:29, the newest `weekly_all` row of `MANAGEMENT/meters/claude-usage-log.csv`, 58 minutes old at the take (under 90). Fable 11 % (6 of 50 by share). The line is 20 %.
+- **A slip of this seat's, the first this tenure:** at 05:20:2x a `cd` into `.internal/landing/r84L` moved the session's primary directory, the thing `_55`'s standing rules warn against. It was undone at once (05:20:30), and `top_16` was told.
+- **The model:** Opus 5.5 (`claude-opus-5-5`).
