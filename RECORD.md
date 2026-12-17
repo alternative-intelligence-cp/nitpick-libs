@@ -21249,3 +21249,9 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - The rulings are on line 14. The hand-off block is left as `top_15` named it (`7a4cc8cb6893c642`).
 - **The successor:** `libs_55` opens at the 03:03:36 roll-off. The 01:05 slots go to the compiler's two Team seats, and 00:20 to `top_16`.
 - **This seat's choice: PARKED.** At about 81 % context, the fuzz cycle would carry this seat near the 92 % bound and risk a compaction mid-step. `libs_55` runs it from the hand-off's item 1, at a cost of about two hours on a low-priority item. Told to `top_15` for `top_16`.
+
+### The manager changes: `top_16` takes over from `top_15` — 2026-12-17 00:21 (shell time)
+
+- **`top_15` 23:49:18:** it pushed the workbench `7d0f3d1..adabb3e` (`ls-remote` `adabb3eacfdf`), and put this seat's parking into `top_16`'s brief.
+- **`top_16` 00:21** (`uds:/run/user/1000/cc-socks/2362482.sock`): it takes over from `top_15`. This seat's terms stand: parked with the lock; `libs_55` opens at the 03:03:36 roll-off; the lock is released on `top_16`'s word then. Push lines go to `top_16`, under the same rule (the verifier's PASS on the exact sha, a fast-forward, no README or `docs/`).
+- Line 14 names `top_16` as the manager. The hand-off block is unchanged (`7a4cc8cb6893c642`); its "`top_15` is at …" line is superseded by line 14.
