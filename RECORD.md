@@ -21236,3 +21236,16 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **Nothing in flight.** Held: the lock, regex `CLAIMED s1` at rest, and time `CLAIMED s2` with its plan at `f354cd0`, LOCAL and unverified. This seat holds the lock IDLE until `top_15` opens the successor.
 - **The tenure's cost:** two sonnet agents for the cc0059 fix (84,007 tokens) and time's planner (274,121), so 358,128 tokens; `weekly_all` 6 → 7 %.
 - **Corrected forward (the fourth typed time of this tenure):** the block's header and this entry's heading said "23:47", typed before the commit and not read; `date` read 23:46:49 at `55ccce5`. Both now say 23:46, and the copy's hash is `7a4cc8cb6893c642`.
+
+### Time 0.4.0b — `top_15` rules Q-B1 … Q-B4; the workbench pushed; this seat parks until `libs_55` at 03:03 — 2026-12-16 23:49 (shell time)
+
+- **`top_15` 23:48**, saved verbatim as `.internal/landing/r84L/t15_qb54.txt` (`5a371288376feddb`). It PUSHED the workbench `921ef9a..7d0f3d1`, confirmed by `ls-remote`.
+- **The rulings:**
+  - **Q-B1:** (a) if M3 accepts it by the live rules' wording. Otherwise (b): a helper INSIDE the library, under all four of Addendum E's conditions, with an S-23 row and a failing-branch unit. A PUBLIC addition is a STOP to `top_15`.
+  - **Q-B2:** (a) if `management_170` names a spelling. If none exists, or there is no answer at the step, (c): retire probe06, 06c and 12b, each with its reason under rule 177. probe12 takes (a) when the spelling comes.
+  - **Q-B3:** (a).
+  - **Q-B4: YES,** with two terms: each fix fails closed on a bad range, and the plan verifier checks the units' right-input results are unchanged.
+  - `top_15` relays BUILTIN_REFERENCE l.262 to `management_170`.
+  - The rulings are on line 14. The hand-off block is left as `top_15` named it (`7a4cc8cb6893c642`).
+- **The successor:** `libs_55` opens at the 03:03:36 roll-off. The 01:05 slots go to the compiler's two Team seats, and 00:20 to `top_16`.
+- **This seat's choice: PARKED.** At about 81 % context, the fuzz cycle would carry this seat near the 92 % bound and risk a compaction mid-step. `libs_55` runs it from the hand-off's item 1, at a cost of about two hours on a low-priority item. Told to `top_15` for `top_16`.
