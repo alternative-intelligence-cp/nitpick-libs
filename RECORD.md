@@ -21513,3 +21513,23 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **The meter:** `weekly_all` **16 %** at 2026-12-17T04:23:29, the newest `weekly_all` row of `MANAGEMENT/meters/claude-usage-log.csv`, 58 minutes old at the take (under 90). Fable 11 % (6 of 50 by share). The line is 20 %.
 - **A slip of this seat's, the first this tenure:** at 05:20:2x a `cd` into `.internal/landing/r84L` moved the session's primary directory, the thing `_55`'s standing rules warn against. It was undone at once (05:20:30), and `top_16` was told.
 - **The model:** Opus 5.5 (`claude-opus-5-5`).
+
+### Time 0.4.0b — step 2 dispatched: the spellings both pins accept, at the old pin — 2026-12-17 05:27 (shell time)
+
+- **The worker** `s2-ntime-0.4.0b-w02-0527` (`npk:worker`, `model: sonnet`), on the §6 template, `.internal/landing/r84L/time_040b/dispatch_w02_56.txt` (`3e4e2423cb77ac31`, 71 lines), modelled on `dispatch_w01_55.txt` and regex's `dispatch_s1_0.3.0a_w2_51.txt`.
+- **Its run:** step 2 only, ONE commit, the plan's title left unstaged. What it carries:
+  - **by M7** (step 1, verified: M1a–M1e and M2 run 0 at both pins), the src spellings with the probes: `bytes.npk` rows 1–6 by PD-204, and `host.npk` rows 13–15 by PD-205;
+  - `bytes.npk` under step 3's paragraph (l.496–505): `bytes_reserve`'s block kept, `room` dropped from `bytes_push`/`bytes_extend`, one dated sentence per function header;
+  - host.npk rows 7–12 untouched, and no line added above them;
+  - probe03 by M4's crossing (probe03b is step 4's);
+  - **the two RULED readings:** probe08 by `(<-b)[i] = SENTINEL`, and probe22 l.91 by PD-205's view, with l.89 by M6.
+- **The expectations, written here before the run** by a script over step 0's `c0_old.tsv` and `c0_new.tsv`, because the plan's expect 2 assumed probes only:
+  - (a) the old pin's census is unchanged;
+  - (b) at the new pin, of the 33 NEW-REFUSED: 8 go to OK (`bytes.npk`, probe03, 08, 16e, 22, `bytes_growth`, `bytes_put_int`, `bytes_view_lifetime`); 16 are left refused by exactly host.npk's six row 7–12 sites; the 9 owning-element files are unchanged; probe10d returns to its old-pin reports; 6 distinct BORROW-011 sites are left; any other report is a second layer, recorded and not mended;
+  - (c) `r2_old` = `r0_old` (146/148, the same two exit-20 units).
+- **Kept out of this step:** `DECISIONS.md`, the specs, `CLAUDE.md` and the READMEs. They are the plan's step 6b, after step 7. Any sentence the edit makes stale is listed, not edited.
+- **The commit subject is named** so that it holds "both pins accept", which step 7's old-pin leg greps for.
+- **The trailer is copied from the dispatch:** `Claude Sonnet 5.5` and this session.
+- **probe03's crossing is a stored `wild int64->` local in a test** (the plan's, M4, D-019). Addendum E's four conditions are written for the library's crossings ("this binds time's 15 sites"), and this step makes none in `src/`. This seat reads the probe's fixture as outside them, as regex 0.3.0a's `Mirror` units hold their crossings in the test (its PD-201). That reading is put to `top_16` with this entry.
+- **The meter:** `weekly_all` **18 %** at 2026-12-17T05:22:25 (the log's newest row, 5 minutes old at dispatch), +2 since 04:23:29 with no libs agent live. That is under the 20 % line. If it crosses 20 % during this unit, the unit (worker, then verifier) finishes, and `top_16` is told at its boundary.
+- **Reason:** `top_16`'s GO (05:21, `t16_go56.txt`); W-16, this seat writes no library file; one agent at a time, nothing else live.
