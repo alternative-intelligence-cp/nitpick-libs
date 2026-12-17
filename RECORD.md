@@ -21817,3 +21817,17 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - Stale, for step 7/6b: ci.yml l.57 ("WHAT A GREEN RUN PROVES", step 7's count) and l.217 (history).
 - **The verifier** `s2-ntime-0.4.0b-v05-1047` (`npk:verifier`, `model: sonnet`), NOTES `r84L/time_040b/dispatch_v05_57.txt` (`6ff2ef594a973ac6`, 9 lines): the commit; the values against their sources, the four extra edits included; the install step's commands untouched; its own block-5 run; `check_refs`. Evidence in this seat's scratchpad `v05/`.
 - **The meter:** `weekly_all` **25 %** at 2026-12-17T10:44:09 (the log's newest row).
+
+### Time 0.4.0b — the step-5 verifier PASSES on `1900bff`; a time slip corrected — 2026-12-17 10:46 (shell time)
+
+- **The verifier** `s2-ntime-0.4.0b-v05-1047` (`npk:verifier`, sonnet, 77,151 tokens, 8 tool uses, 48 s): **`VERIFY nitpick-time 0.4.0b-step5 PASS`** on (1)–(5). Its evidence is in this seat's scratchpad `v05/` (`SHA256SUMS` 6 lines, all OK here, its digest `f08b335c5293b47f`).
+  - (1) `1900bff` on `f81df6f`; numstat, subject and trailers as dispatched; no README, nothing under `docs/`.
+  - (2) The grep prints EXPECT 5's five lines exactly; regex `a23533d`'s emission values equal time's, its `NITPICK_COMMIT` equals `rev-parse 84f79d41`; the compiler's LLVM line at the pin (`nitpick.toml` l.46) and time's (l.42) are `20.1.8`; the four extra edits each equal their source (`NITPICK_COMMIT_SHORT`, the two `*_WORKBENCH` digests against the pin's `SHA256SUMS`, the header comments).
+  - (3) No non-comment line changes but env values; the cache key still `llvm-${{ env.LLVM_VERSION }}-linux-x64-${{ env.LLVM_TARBALL_SHA256 }}`.
+  - (4) Its own block 5 (0.4.0a's l.1076–1160): 1 / 0 / 1 / 0, as 0.4.0a's; the 11 steps parse, every `run:` passes `bash -n`.
+  - (5) `check_refs` clean.
+  - **Not checked by it:** `step5.txt`, and ci.yml l.57 and l.217 (stale, for step 7 and 6b).
+- **The step-5 unit's cost:** 154,948 tokens (the worker 77,797 and the verifier 77,151).
+- **A slip of this seat's, the second this tenure:** the previous entry's heading and the verifier's id say 10:47, and the message to `top_17` said 10:48, but neither was taken from `date`; `date` read 10:46 at this entry. The verifier was dispatched at about 10:45–10:46. The id stays as dispatched; the times are corrected here, not rewritten above.
+- **The meter:** `weekly_all` **25 %** at 2026-12-17T10:44:09 (the log's newest row), under the 27 % stop line.
+- **Time** is at step 5 VERIFIED: `1900bff` LOCAL, 6 ahead of `74b6ee1`, held with `c87e8c6` for the author's read. **Next: step 4b**, by the hand-off block, for the successor. This seat dispatches nothing new: it holds the lock idle until `top_17` opens `nitpick-libs_58`.
