@@ -22176,3 +22176,21 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **`expect_c3.py check cbd63ca 2cc11d4 1797565302`: 0 FAIL of 33** (`date` 22:45:00). It covers every per-file check top_18 pinned. 0.0.0a.md is byte-identical above the record except its title. DECISIONS gains exactly its 2 dated lines and README its 1. The F1/F2 note is there once, word for word, dated 2026-12-17. Steps 3–4 are re-derived from their scratch: 33 files (8 / 1 / 24, probe15b moved); 20 files (8 / 12) with the 8 refusals by code and site; 0.0.0's 12 probes at both legs. The end state is `0 5`, 3 commits since `88cd388`, `check_refs` clean.
 - **An audit of worker 2's 15 tool calls** (by script, from its transcript) found no sed or awk on a Workspace path, no forbidden git verb, no top-level `cd`, and no Write outside REPO. Its one Write was `w000a/record.tpl`.
 - **The step-5 verifier** `s3-nsockets-0.0.0a-v3` (`npk:verifier`, `model: sonnet`) runs on `2cc11d4`. Its brief, `r84L/sockets_000a/BRIEF_v3.md`, is filled from `BRIEF_v3.tmpl.md` by script. It checks hygiene; the edits, by its own script; the record against its own re-runs of blocks 3 and 4 in `$REPO/.internal/v3/`; and the note. Its two plants are a changed plan line above the record and a changed figure in the record.
+
+### Sockets 0.0.0a: steps 3–5 VERIFIED at `2cc11d4` (`s3-nsockets-0.0.0a-v3` PASS); `Ailp-team_528`'s hand-off and the lock released — 2026-12-17 22:48 (shell time)
+
+- **A correction:** the heading of the entry above, and the board, say 22:46 for v3's dispatch. The `date` at that commit was 22:45:27.
+- **The verdict:** `VERIFY nitpick-sockets 0.0.0a step 5 PASS`. Its `date` ran 22:45:50 to 22:47:49, using 63,510 tokens in 19 tool calls. It wrote only under `$REPO/.internal/v3/`.
+  - (1) Hygiene: `0 5`, 3 commits since `88cd388`, the three files, and the trailers.
+  - (2) `check2.py` ran block 5's own Python on the parent: DECISIONS and README are byte-identical to it, and 0.0.0a.md is the parent above the record except the title.
+  - (3) Its own re-runs of blocks 3 and 4 in `v3/` match Expects 3 and 4. `check3.py` finds 0 mismatches between the record's figures and its outputs, and the step 0–2 lines match git.
+  - (4) The note appears once, 1,010 chars.
+  - (5) Plants: (a) a changed line 11 is caught; (b) `OK-BOTH 11` inside the record is caught. Its first (b) landed outside the record and was redone, which it said.
+  - (6) `check_refs` is clean.
+  - This seat's audit of its transcript found every output it quotes in its tool results.
+- **Notes from v3, for the final verifier:**
+  - Block 4's `probes.sh` sources `$S/env_try.sh`, a scratch copy of `env.sh` that differs only on `A=`. A re-run outside `w000a/` must copy it too: v3's first run gave 0 of 12, and the probes matched 12 of 12 once v3 built its own copy.
+  - `da9ab13` carries `_527`'s session trailer, by design: `_527` dispatched step 1.
+- **A finding outside v3's brief, for `top_18`'s ruling:** `check_record.py nitpick-sockets 0.0.0a` exits 1 with `[no-report] no REPORT block under '## Execution record'`. This seat confirmed it at 22:48:24. Neither the plan's step 5, nor the dispatch, nor `expect_c3.py` asked for a REPORT block. Whether one is owed, and if so as one more commit with its own verifier before the final verifier, is `top_18`'s call. Nothing is fixed forward.
+- **The stop:** the brief's Room, context at 69 % (277,576 tokens at 03:48:20Z), 0 compactions. The step in flight (steps 3–5 and their verifier) is finished, and the final verifier goes to the successor with a brief written new. Team `weekly_all` was 26 % at 2026-12-17T22:36:17-05:00 at the last read.
+- **Done:** the hand-off block is inserted at BOARD l.18 (its copy is `r84L/handoff528.md`), line 14 is released to a bare `none` by `rel61t.py`, and `.internal/orchestrator.session` is removed. **writer: `f7e6f73a-533b-4358-bf29-0f4003324384` → `none`**, released by `Ailp-team_528` under the brief's Room; the successor is the Team seat `top_18` opens. W-16.
