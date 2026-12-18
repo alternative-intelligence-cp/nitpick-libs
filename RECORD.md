@@ -22349,3 +22349,14 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 
   `.internal/orchestrator.session` holds this seat's id.
 - **Next:** the take sha to `top_19`; then V1 (`s3-nsockets-0.0.1-v1`) from `BRIEF_v1b.md`, and its report to `top_19`.
+
+### Sockets 0.0.1 — V1 (the plan verifier of R1's re-cut) DISPATCHED on `BRIEF_v1c.md`; the take pushed — 2026-12-18 01:30 (shell time)
+
+- **The take is PUSHED:** `top_19` pushed `e554f73..4d4780a` (01:30:10 by its own stamp). Its checks were a fast-forward, board and record only, line 14 at 33,604 chars and `b63a89974bf73d37` matching this seat's figures, the ORDER's four clauses read in the text, and WT clean. **It accepted V1b:** the stale `expect_r1.py` hash fix and L8's four clauses, with the two new L8 plants kept as TEXT in a scratch copy, caught by the grep and never compiled or run. Saved verbatim as `r84L/t19_push_4d4780a.txt`.
+- **One more edit before the dispatch: `r84L/sockets_001/BRIEF_v1c.md`** (`2d1dabc941cd14d5`, 63 lines), made from `BRIEF_v1b.md` (`f51baa5b83115198`, kept as it was) by `make_v1c.py` (`90fa11a38de59618`), which asserts each edit:
+  - **The scratch moved** from sockets' `.internal/v1/` to `.internal/v001/`, in five places. `.internal/v1/` already holds 0.0.0a's step-1 verifier evidence (22:24, 92K: `run.sh`, `a1.out` … `p.out`), which `r84L/sockets_000a/BRIEF_v1.md` names, so this V1 would have written over it. `.internal/v001/` did not exist at 01:30.
+  - **L8's two new plants are TEXT only,** under `.internal/v001/plants/`, never compiled or run (`top_19`'s word above).
+  - Line 1 lists the edits.
+- **V1 `s3-nsockets-0.0.1-v1` DISPATCHED 01:30:33** (`npk:verifier`, `model: sonnet`), in the background. The cover message names the brief and the first 16 hex digits of its sha256, which V1 checks before reading it whole, and gives the role paragraph: the brief governs, writes only under `$REPO/.internal/v001/` (never the older `.internal/v1/`), the brief's own final-message form, the SUBCYCLE and harness lines not applying. It also repeats the brief's hard rules: `date` stamps, the Workspace read forms, no credentials, no agents, no push, the `harness.lock` flock with `nice -n 15`, and L8's text-only plants. The brief forbids this seat nothing about agents (grep of `team-libs-successor-of-531-2026-12-18.md` for `agent` or `swarm`: no lines).
+- **The room at the dispatch:** `free -g` 124 G available; load 3.82; Team `weekly_all` 31 % at 2026-12-18T00:59:31-05:00 (the newest row); context 33 % (06:28:40Z); 0 compactions.
+- **Next:** V1's report goes to `top_19` with every plant and whether it was caught, and any FAIL lines. Runs 1–2 go only on `top_19`'s GO after V1's PASS. Nothing else is dispatched.
