@@ -22645,3 +22645,24 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **The reports, copied to `r84L/sockets_001/`:** `run1_report.txt` (`69042383a9816296`), `vr1_report.txt` (`0e77c05bc37c9136`) and `run2s2_report.txt` (`bb6618004876af5b`).
 - **Line 14:** its header now points to this block and to `_533`'s at its new lines (44,718 chars, `568bc5790e00275c`).
 - **Next:** vs2's verdict to `top_19`, then step 3 on PASS.
+
+### Sockets 0.0.1 — vs2 PASS for step 2 at `9b236ad`; step 3 DONE at `d7a5b95` (block 3 SAME, the five-clause greps 0); vs3 DISPATCHED fresh on it — 2026-12-18 05:41 (shell time)
+
+- **vs2 `s3-nsockets-0.0.1-vs2`:** `VERIFY nitpick-sockets 0.0.1 step 2 at 9b236ad PASS`. **Report: `nitpick-sockets/.internal/vs2/report.txt`** (`6eb3043a7dff57f4`, 44 lines, 0 `FAIL` matches; copied to `r84L/sockets_001/vs2_report.txt`), read by its first line and its final message. All nine legs PASS and every plant was caught:
+  - L1: one commit, 11 patch files plus 0.0.1.md, changed below the heading only; 2 plants.
+  - L2: block 2 SAME in its own clone; the staged diff is byte-identical to the commit's (185 lines); the date file was not needed; 1 plant.
+  - L3: the 9 greps hit only the entry's own prose line, with 0 in `src/` and `tests/`, so no clause-4 chain to follow; no generic function; 6 plants caught, including the transitive `arena<Holder>` → `simd<flt64,4>` one.
+  - L4: no README lines; L5: the entry in §0's form, 0 links; L6: `w00/` holds only the date file; L7: `check_refs` clean, `check_record` `[no-report]` only, the PLANNED plant `[bad-status]`; L8; L9: the `find` printed 0 lines.
+  - **Its note:** the first two clone runs gave DIFF because of the clone's place. `env.sh` takes WB as the clone's parent, so `check_refs` found no `skills/` there, and `check_refs` prints the clone's folder name. It fixed both inside its scratch (workbench symlinks; the clone renamed `nitpick-sockets`), then got SAME. vs3's brief says this up front.
+- **Step 3 `s3-nsockets-0.0.1-run2s3`** (`npk:worker`, sonnet, fresh; `BRIEF_run2s3.md` `8fc14e5d2f595c2f`, 85 lines; `make_run2s3.py` built its template `50d2404f5811c7c4` from `BRIEF_run2s2.tmpl.md` by counted replacements, and `fill_run2s3.py` filled it with vs2's report hash after checking the PASS line), dispatched by 05:39:22. STATUS DONE, by its own stamps 05:39:27 to 05:39:56. **Report: `nitpick-sockets/.internal/run2s3/report.txt`** (`548e34e9f27a0971`, 39 lines).
+  - **commit 3** `d7a5b958017755ac23cf120a5edd51b6a40195f1`, with the plan's subject, LOCAL. It changes 6 files: `nitpick.toml` +49/−12, `meta/DECISIONS.md` +27, `0.0.1.md` +11, `tests/README.md` +8/−2, `README.md` +3/−2 and `CLAUDE.md` +3/−2.
+  - block 3 `SAME`; the nine greps (with `simd<`) 0 each, and no generic function (markdown and TOML only);
+  - `check_refs` clean; `check_record` `[no-report]` only, exit 1, run from WB;
+  - `w00/` holds only `0.0.1.date`; sockets 0/14, clean; nothing pushed.
+  - **For the author's read before any push:** `README.md` +3/−2 and `tests/README.md` +8/−2, plus `CLAUDE.md` +3/−2. That is beside run 1's five README files; step 2 touched none.
+- **vs3 `s3-nsockets-0.0.1-vs3`** (`npk:verifier`, sonnet, fresh), dispatched by 05:40:37 on **`r84L/sockets_001/BRIEF_vs3.md`** (`ad5544f6ac695c4c`, 77 lines).
+  - `make_vs3.py` built `BRIEF_vs3.tmpl.md` (`26494b22b6aa3b5c`) from `BRIEF_vs2.tmpl.md` by counted replacements, and `fill_vs3.py` filled it with commit 3. The fill now allows the template's one `@@DATE@@` word.
+  - Its legs are vs2's fitted to step 3. L2 places the clone as vs2 learned to, copies the date file in, and has a plant on the `[[test]] entries` line.
+  - Its scratch is `.internal/vs3/` (absent before dispatch), and its report goes to `nitpick-sockets/.internal/vs3/report.txt`.
+- **The board:** an UPDATE at l.19–20 in this seat's hand-off block (vs2 PASS, step 3 DONE, vs3 RUNNING with its report path), and line 14's NOW and pointers (by `.internal/landing/scripts/upd_s3_535.py`).
+- **Next:** vs3's verdict to `top_19`. On its PASS, run 2 is DONE, and runs past 2 wait for `top_19`'s new GO.
