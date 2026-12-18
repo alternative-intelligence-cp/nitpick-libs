@@ -22069,3 +22069,24 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **The fix** `s3-nsockets-0.0.0a-fix` (general-purpose, `model: sonnet`, 49,380 tokens, 5 tool uses, 14 s): DONE. Sockets `88cd3888f907f5165b2c1af8179b06ddc72c069e`, parent `5ca77a4`, LOCAL on `main` (2 ahead of `origin/main`), clean. `0.0.0a.md` `0fbed86090c1af58` (767 lines) → `d96cf13ee5191aa4` (775 lines), numstat `15 7`, the plan alone. Its `check_refs` all clean; `check_record` `[no-report]` only.
 - **Checked here:** `expect_fix.py` (`561620e8f2ecad88`) on `88cd388`: **18 of 18 PASS**, rc 0 (22:14:54). The committed plan equals the eight edits applied to `5ca77a4`'s; the trailers are Sonnet, Opus and this seat's session line.
 - **Dispatched:** the FRESH plan verifier `s3-nsockets-0.0.0a-pv2` (`npk:verifier`, `model: sonnet`), brief `r84L/sockets_000a/BRIEF_pv2.md` (`c1f65224d9ce9353`), written new: nothing from B's prompt is reused. Its checks: (1) hygiene; (2) `check_refs` and `check_record`, with a plant (the dated title in a scratch clone must give `[bad-status]`); (3) the diff `5ca77a4..88cd388` read whole, each hunk named as one of the five faults; (4) the citations against the live rules l.108–115, l.142–146 and l.195–200, and the coverage question (6b) answered yes or no; (5) B's (7)(i)–(iii) re-run: block 0a against its Expect (plant: the old `HEAD 663bbd7` line), §1.3's `.ll` (plant: a longer path moves only `@npk.sitep.*` lines), §1.5's counts; (6) block 5's anchor applied in scratch (plant: the old dated anchor finds 0); (7) stale strings; (8) evidence. Scratch is `nitpick-sockets/.internal/v000a2/`. This seat's plugin `agents/verifier.md` (l.25) carries the evidence paragraph, so the prompt adds no paste. Team `weekly_all` 24 % at 2026-12-17T22:06:06-05:00; context 49 % (197,910 tokens at 03:15:48Z). Reason: `top_18`'s GO; W-16.
+
+### Sockets 0.0.0a: the fresh plan verifier PASSES `88cd388` — 2026-12-17 22:18 (shell time)
+
+- **`s3-nsockets-0.0.0a-pv2`** (`npk:verifier`, `model: sonnet`, 52,238 tokens, 17 tool uses, 82 s): **VERIFY nitpick-sockets 0.0.0a PASS** on `88cd3888f907f5165b2c1af8179b06ddc72c069e`.
+  - (1) Hygiene: HEAD~1 `5ca77a4`, HEAD~2 `fe58dc6`; clean; `0 2` with `origin/main`; the plan alone, `15 7`; `d96cf13ee5191aa4`, 775 lines; both pins OK.
+  - (2) `check_refs` all clean; `check_record` `[no-report]` only. Plant: the dated title in a clone gives `[bad-status]`.
+  - (3) 8 hunks, each one of the five faults, and none outside them.
+  - (4) Each quote in the new §1.3 paragraph is exact (`grep -F -c` 1 each). Coverage (6b): YES; no uncited §1 entry applies in the ranges read.
+  - (5)(i) Block 0a matches its Expect except the HEAD line, which prints `88cd388` for the variable. Plant: `HEAD 663bbd7` matches 0 lines. (ii) At `2e1cb4a`, `cmp`-identical, 180,692 B. At `84f79d41`, TYPE-106 34:69 unedited and 181,821 B edited. (iii) 22 + 2 and 53 + 27.
+  - (6) Block 5's anchor matches once, and the DONE line matches the TITLE pattern. Plant: the old anchor matches 0.
+  - (7) The stale strings: 0 each.
+- **Its two findings,** neither a fault in the eight fixes:
+  - **F1:** `NITPICK-TYPE-085` is a loose fit. Its entry speaks of a `buffer` or `string` lent by plain parameter, and `wsrc` is a `fixed uint8[]`. The conclusion holds.
+  - **F2:** §1.3's "the size moves only with the path given to `npkc`" is imprecise. **Checked here** at `2e1cb4a`. The site strings carry the file's path from the nearest directory that holds a `nitpick.toml`, and the bare name when there is none:
+    - outside any project, a bare name and an absolute argument both give 180,692 B;
+    - inside the workbench (a git repository with no `nitpick.toml`), 180,692 B;
+    - under a copied `nitpick.toml` with no git, `sub/deeper/probe06_reader_writer.npk`, 181,110 B.
+
+    So pv2's own "relative to the git root" is imprecise too. The plan's figures hold for copies outside any project, and no block's Expect quotes them: by grep, they are in §1.3's prose only.
+- **Departure:** pv2 also wrote under this seat's scratchpad (`v2/`), because `$TMPDIR` was unset. That is outside the brief's SCRATCH; nothing tracked was touched.
+- **To `top_18`:** the PASS, F1 and F2, and this seat's recommendation: carry F1 and F2 as one dated note in the plan's execution record at C's step 5 (text given exactly, worker 2), not a third plan round. C waits for its word. Team `weekly_all` 24 % at 2026-12-17T22:06:06-05:00; context 53 % (213,642 tokens at 03:18:25Z).
