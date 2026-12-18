@@ -22485,3 +22485,29 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   5. Before sealing any plant, read its line and confirm its starting class.
   6. Runs 1–2 only on `top_19`'s GO, after V3 PASSES.
 - **Next:** the take sha to `top_19`; then F2's brief and dispatch, then V3, each verdict to `top_19`.
+
+### Sockets 0.0.1 — F2 DONE at `67f1e6a` (three files, in-line, `expect_f2.py` 0 FAIL of 25; its controls filed); V3 DISPATCHED on `BRIEF_v3.md` — 2026-12-18 04:35 (shell time)
+
+- **F2 `s3-nsockets-0.0.1-f2`** (general-purpose, `model: sonnet`), dispatched 04:32:12 on `r84L/sockets_001/BRIEF_f2.md` (`2068316ad0513341`, 74 lines), on `top_19`'s go at 04:25:49 (no STOP). Report: DONE, worker stamps 04:32:14 to 04:32:24. **D = `67f1e6a18d8593cae9c8982041c6ed0fc6f40df7`** on C `d958c60`, LOCAL; sockets is now 0/10 against `fe58dc6`. Re-checked by this seat at 04:32:39: HEAD, its parent and a clean tree, `expect_f2.py` 0 FAIL of 25 at D, and D's three trailers.
+- **What D changes**, all by `f2_edits.py` (`d4aa3419b5d7f3ce`, 97 lines), which asserts C's bytes, each old text once, no line added or removed, each edited line's census subjects kept, and each census row's other fields kept:
+  - `0.0.1.md` (`faea2c3dff8fb43c` → `46e11ba4ee4bcb5b`, 2029 lines), numstat `4 4`:
+    - l.1575–1576, §6's box: of probes 15b and 16, 16 exits 0 and 15b, the tree's one `$$m`, is refused `NITPICK-ASSIGN-001` at 24:20 in `tests/probe/refused/`;
+    - l.1598, §8: the `probe` entry holds one file more (13 against `0.0.2.md`:382's 12) and `probe-refused` one more (9 against :383's 8);
+    - l.1417, block 8's census Expect: its four class totals, computed by the script from the corrected census.
+  - `step7.patch` (`91543c1890e27d45` → `8c8f2d290d9d196e`, 845 lines), numstat `1 1`: l.278, A-22's clause "the pin carries DEF-526 and DEF-527 (landing 177d2b)" becomes `top_19`'s "the pin carries DEF-526/527 (177d2b); rules 81 and 82 still apply until DEF-581's read (rulings l.58311)".
+  - `census.txt` (`1d7b6235131a9d52` → `6f95ab68da452396`, 1895 lines), numstat `10 10`: ten class fields, each set to the class of its row in V2r's `evidence.tsv` (lines 180 181 189 191 198 203 204 206 312 397). The reasons are unchanged, by the ruling.
+- **`top_19` ruled both of this seat's additions IN** (04:3x): l.1417 moves with the census, set by the script; A-22's sentence is in `step7.patch`, so F2 touches three files. Its doubled naming of rules 81 and 82 is redundant but true, and stays.
+- **The expect script and its controls** (`expect_f2.py` `937349ece49ffcc2`, 87 lines; each output in `r84L/sockets_001/`):
+  - on C: `expect_f2_control_C.txt` (`e94e09d2d7c91a73`), 18 FAIL of 23, every one a line, field or diff F2 must change;
+  - `top_19`'s gap (a), the two checks that run only at a revision other than C, `commit.files` and `commit.numstat`, plus `plan.1417`'s real control. All three are built by `run_f2_controls.sh` (`4f3086db947672ae`) in scratch clones by amending D there:
+    - `expect_f2_ctl_1417.txt` (`a212c5975037f1aa`): D with l.1417 put back, 3 FAIL of 25 (`plan.1417`, `plan.only`, `commit.numstat`);
+    - `expect_f2_ctl_files.txt` (`59b3648de5bb1519`): plus a README.md line, 2 FAIL (`commit.files`, `commit.numstat`);
+    - `expect_f2_ctl_numstat.txt` (`737c1445eefb7c6d`): plus an execution-record line, 2 FAIL (`plan.only`, `commit.numstat`).
+- **V3 `s3-nsockets-0.0.1-v3`** (a FRESH `npk:verifier`, `model: sonnet`), dispatched 04:35:50 on `r84L/sockets_001/BRIEF_v3.md` (`60ab39fcb1fefc70`, 128 lines), on D's exact sha. It has ten legs, each with plants:
+  - V2's nine legs, with L8 now the five clauses (rule 178 added) and DEF-459's index-overwrite question;
+  - in L2, `top_19`'s gap (b): block 8's census totals line as printed by V3's own `census.py run`, against l.1417 and against V3's own count of D's census;
+  - L10, the census diff: exactly ten lines, the class field only, each equal to its evidence line's class, with the reasons as notes.
+
+  Scratch `nitpick-sockets/.internal/v003/` (`.internal/v3` holds 0.0.0a's evidence). Before dispatch, the brief was grepped for class letters, direction words and the totals (0 hits), and for agent words ("Spawn no agents" only). The full report goes to `v003/report.txt`, and the final message is at most 15 lines.
+- **The room:** Team `weekly_all` 33 % at 2026-12-18T04:30:52-05:00; context 55 % (09:35:45Z), 0 compactions.
+- **Next:** V3's verdict to `top_19`, with every plant and the FAIL lines. Runs 1–2 only on `top_19`'s GO after V3's PASS.
