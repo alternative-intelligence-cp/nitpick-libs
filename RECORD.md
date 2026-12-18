@@ -22255,3 +22255,34 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **The room:** Team `weekly_all` 30 % at 2026-12-17T23:36:41-05:00 (the log's newest `weekly_all` row); context 29 % (this seat's `CONFIG/context/` file, 04:44:05Z); 0 compactions.
 - **Done:** line 14 is this seat's writer header, then the held body with three edits, then a *Before* tail for `_530`'s release at `128dfb7` (29,361 chars, sha256 without its newline `1291b2855a7c6dce`). The edits: the manager line names `top_18` for this take too; the ORDER is this brief's steps 2 and 3 (sockets 0.0.1 PLAN ONLY, then one line per other stream, nothing dispatched without `top_18`'s answer) with DEF-957/958's standing rule restated in it (`_530`'s ORDER under *Before*); THE STOP LINE quotes Team `weekly_all` 30 % at 2026-12-17T23:36:41-05:00 (`_530`'s under *Before*). `.internal/orchestrator.session` holds this seat's id.
 - **Next:** the take sha to `top_18`; then step 2, sockets 0.0.1 PLAN ONLY, to `top_18`; then step 3's stream lines while waiting.
+
+### Sockets 0.0.1 — the plan to `top_18`, its GO and rulings, the stream lines, and R1 (the re-cut at `84f79d41`) dispatched — 2026-12-17 23:54 (shell time)
+
+- **The take pushed:** `top_18` pushed `128dfb7..67114c1` at 23:44:59 and noted the `sed` slip; saved verbatim as `r84L/t18_push_67114c1.txt`.
+- **The plan (brief step 2)**, sent to `top_18` and kept as `r84L/plan001_t531.md` (`271bdd7f9afbd28c`, 5,080 B). Its figures, each from this seat's reads and runs on sockets `3685fe5`:
+  - 0.0.1 is PLANNED at `2e1cb4a`, and its gate item 1 makes any other pin a stop until a re-cut (T7a's method, §12 l.1804–1809).
+  - What moves: Expects 0a, 0b (§1.5, §1.11 ×2), 7 and 8; `step4.patch`'s three CI pin rows and §3's green-run lines; `step7.patch`'s probe15b to `refused/` (`NITPICK-ASSIGN-001` 24:20); §10's landings 141 … 177d2v by number; and `tools/decisions.txt` +5 (PD-209 … PD-213 after PD-177, ranks 20–24, no existing rank moved).
+  - Already in place: `llvm = "20.1.8"` is in `step3.patch` l.98–99.
+  - The seven patches: 0 lines of `arena` or `align`. README lines: +47 −19 over steps 1, 3, 4, 5, 6 and 7. No `docs/`.
+- **The stream lines (brief step 3)**, one each for time, regex, parse, tui and fuzz, went to `top_18`, who recorded them. The order after sockets 0.0.1 goes to `top_18`'s successor `top_19` (`r84L/t18_top19_next.txt`).
+- **`top_18`'s GO and rulings** (`r84L/t18_go_r1.txt`):
+  - GO for R1 and V1 as planned.
+  - §3's push question RULED (a): two reads and two pushes. Steps 0–4 are committed LOCAL, then a read of steps 1, 3 and 4's README lines and one push through commit 4, with CI's first run there. Steps 5–7 follow, then a second read, a push, and CI on commit 7.
+  - Term 1: 0.0.0a's read comes first, and `fe58dc6..3685fe5` is pushed alone. If the author asks for any change to 0.0.0a's lines, STOP 0.0.1's work at once and report.
+  - Term 2: README text that changes between a verified sha and its push goes back through a verifier.
+  - Runs 1–2 go only on `top_18`'s GO after V1's PASS. No push and no CI read without the manager.
+- **A gap found while scripting:** `.internal/toolchain/84f79d41/PIN.md` (20 lines) has no `npkc.ll` row, while `2e1cb4a`'s has one (l.29, notice 140's). `step4.patch`'s `NPKC_LL_SHA256`/`NPKC_LL_BYTES` need it. 0.0.1's gate item 4 forbids building the compiler here.
+  - RULED by `top_18` (`r84L/t18_rule_npkcll.txt`): (b) now and (a) in parallel. R1 goes with every other item and stops before commit B if the row is absent. `top_18` asked `management_174` for the row: the sha256 and bytes of main's self-compile emission, quoted from the command's output, with its source and fixpoint stage. When it arrives, this seat appends it to PIN.md under `top_18`'s word, naming its source.
+- **The expectations, scripted before the dispatch:** `r84L/sockets_001/expect_r1.py` (`ebb7604b49e2e795`), mode `check <BASE> <A> <B>`. It checks:
+  - commit A: `decisions.txt` alone, numstat `5 0`, the parent's text plus `PD-209` … `PD-213`;
+  - commit B: scope 0.0.1.md and `0.0.1_tools/` only; the title's bare `— PLANNED`; gate item 1; 84f79d41's full sha; the §1.5 and §1.11 Expect lines; §10 naming `177d2v`;
+  - `step4.patch`'s `NITPICK_COMMIT`, and its `NPKC_LL_*` rows against PIN.md's `npkc.ll` row;
+  - probe15b under `refused/` with an added line naming `NITPICK-ASSIGN-001` at 24:20; `step3.patch`'s `llvm`; no arena code in added lines; no `/home/`;
+  - the seven patches APPLY in a throwaway clone; the three trailers on each commit; HEAD = B, clean, `0 8`; `check_refs` `All clean.`; `check_record` `[no-report]` only; the workbench clean.
+  - **Control on the parent** (`check 3685fe5 3685fe5 3685fe5`): **17 FAIL of 29**, rc 1.
+- **R1 dispatched:** `s3-nsockets-0.0.1-r1` (`npk:planner`, `model: sonnet`, fresh) at 23:53:48. The prompt was a short cover naming `r84L/sockets_001/dispatch_R1.txt` (`f2e0b34950ce397c`, 61 lines, 9,184 B) and its sha256, read whole by the planner after `sha256sum`.
+  - Two LOCAL commits on `3685fe5`: A is `decisions.txt` alone; B is the re-cut (every block of 0.0.1 run in plan order at `84f79d41` in a throwaway clone, each moved Expect retaken from the run; the items above; §3 re-cut to ruling (a); a §12 entry).
+  - STOPs: `STOPPED-NO-ROW` before commit B with its edits left uncommitted; any Expect difference the pin does not explain; any patch not APPLY; any arena need (DEF-957/958).
+  - Its builds run under `flock -w 300 -E 75 ~/Team/TMP/harness.lock` with `nice -n 15`, and `TMPDIR` in `$REPO/.internal/r1/tmp`.
+- **The room:** Team `weekly_all` 30 % at 2026-12-17T23:36:41-05:00 (the log's newest row); context 59 % (04:53:55Z, 235,307 tokens); 0 compactions.
+- **Next:** R1's report, then `expect_r1.py check 3685fe5 <A> <B>`, then V1 (a fresh plan verifier on the exact sha, with four plants: `NITPICK_COMMIT` back to `2e1cb4a`, `:119` back to `:96`, probe15b outside `refused/`, PD-210 before PD-209).
