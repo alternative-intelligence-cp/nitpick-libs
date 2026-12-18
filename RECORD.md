@@ -22666,3 +22666,28 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - Its scratch is `.internal/vs3/` (absent before dispatch), and its report goes to `nitpick-sockets/.internal/vs3/report.txt`.
 - **The board:** an UPDATE at l.19–20 in this seat's hand-off block (vs2 PASS, step 3 DONE, vs3 RUNNING with its report path), and line 14's NOW and pointers (by `.internal/landing/scripts/upd_s3_535.py`).
 - **Next:** vs3's verdict to `top_19`. On its PASS, run 2 is DONE, and runs past 2 wait for `top_19`'s new GO.
+
+### Sockets 0.0.1 — vs3 PASS for step 3 at `d7a5b95`: run 2 DONE and VERIFIED per step. Release — `Ailp-team_535` releases the workbench lock to a bare `none` at its context line — 2026-12-18 05:43 (shell time)
+
+- **vs3 `s3-nsockets-0.0.1-vs3`:** `VERIFY nitpick-sockets 0.0.1 step 3 at d7a5b95 PASS`. **Report: `nitpick-sockets/.internal/vs3/report.txt`** (`c3fccf6330da529d`, 66 lines, 0 `FAIL` matches; copied to `r84L/sockets_001/vs3_report.txt`), read by its first line, its final message and a grep for L8 and L3's plants. All nine legs PASS:
+  - L1: one commit, the five patch files plus 0.0.1.md (+11, below the heading only); subject and trailers match; 2 plants caught.
+  - L2: block 3 SAME in its own clone, under the lock; the staged diff is byte-identical to commit 3's; the `entries: 4` plant caught.
+  - L3: markdown and TOML only; the nine greps hit only the entry's own rule quote, 0 without it; no generic function and no arena hit. **Six plants caught** (`p1`–`p5` and `p4b`). `p4b` is an arena of `Outer` holding a struct with a `simd<flt64,4>` field: the plain greps on the arena line gave 0, and the field-following read caught it by the chain `Outer` → `V4` → `simd<flt64,4>`.
+  - L4: 15 README lines, equal to the patch's with its placeholders filled; plant caught. L5: the entry is complete with no links, and steps 0–2 are unchanged; plant caught. L6: `w00/` holds only the date file; plant caught. L7: `check_refs` clean, `check_record` `[no-report]` only, the PLANNED plant `[bad-status]`. L8 (report l.57). L9: the `find` printed 0 lines; plant caught.
+  - **Its note:** `check_refs` counts 61 md and 169 text files where the Expect has 60 and 166. The comparator masks those counts, so the result is SAME.
+- **Run 2 is DONE and VERIFIED per step,** by the plan's l.344: step 2 `9b236ad` (vs2) and step 3 `d7a5b95` (vs3). Sockets is at `d7a5b95`, 0/14 on `fe58dc6`, clean, every commit LOCAL, and nothing pushed.
+- **THE NEXT BLOCKER (`top_19`, 05:41:41): runs 3+ wait for (1) the author's README/CLAUDE.md read and (2) `top_19`'s GO.** Run 3 holds sockets' first push, and push pattern (a) puts the author's read first. The lines to read are 0.0.0a's README lines, run 1's five READMEs (`meta/roadmap/0.2`, `0.7`, `1.0`, `src`, `src/option`), and step 3's `README.md` +3/−2, `tests/README.md` +8/−2 and `CLAUDE.md` +3/−2. Libs pauses on the author after run 2, whoever holds the seat.
+- **Released:** `top_19` agreed the stop plan at 05:41:41 ("don't hold the lock idle"). `.internal/landing/scripts/rel535.py` (dry run, then `--write`) did three things:
+  - added a final UPDATE at l.19–20 of this seat's hand-off block (now l.18–56): vs3 PASS, run 2 DONE, the release, and the next blocker;
+  - replaced line 14's writer header with a release header, keeping the held body and its *Before* tail as `_533`'s release did. The ORDER's NOW reads run 2 DONE and the blocker, and the result is 43,731 chars, `bc9d2938c51949cf`;
+  - removed `.internal/orchestrator.session`.
+
+  `_533`'s block is now l.58–94.
+- **The room:** context 65 % at 05:43 (this seat's `CONFIG/context/` file), 0 compactions. Team `weekly_all` 34 % at 2026-12-18T05:31:14-05:00.
+- **This seat's tenure (05:27–05:43):**
+  - the take `6d7a2ee`;
+  - vr1 PASS per step on run 1;
+  - steps 2 and 3, each with its own fresh verifier (vs2 and vs3 PASS);
+  - `top_19`'s rulings filed: the verdict per step, the scope leg L9, `simd<` and clause 4's field-following read, and the `guard_domains.py` later item.
+
+  Every brief and script is in `r84L/sockets_001/` and `.internal/landing/scripts/`, with its hash in this record.
