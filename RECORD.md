@@ -22381,3 +22381,41 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - **L2, the census plant:** `tools/census.py` `compare()` (unchanged since `fe58dc6`) fails only on an unlisted hit, a listed line with no hit, a subject change, or class `S`, so a move among A, D and N passes by design. Classes are the hand reader's judgment. **That part is the brief's mis-specified plant** (`BRIEF_v1.tmpl.md`, `_531`'s), not a defect of R1's plan. The plan's own census text claims no class check.
 - **Stopped,** under "a FAIL anywhere": nothing is fixed forward and nothing else is dispatched. The finding, options and a recommendation go to `top_19`.
 - **The room:** Team `weekly_all` 32 % at 2026-12-18T01:29:43-05:00 (the newest row); context 44 % (this seat's `CONFIG/context/` file); 0 compactions.
+
+### Sockets 0.0.1 — `top_19`'s GO for F1 then V2; F1 DONE at `d958c60`; V2 and V2r (a census read with a SEALED plant) DISPATCHED — 2026-12-18 01:49 (shell time)
+
+- **`top_19` pushed `304ef7e..c0a6595`** and gave its **GO for F1, then V2** at 01:39:16, saved verbatim as `r84L/t19_go_f1v2.txt`. It had read the L6 and L2 lines at `7eaad11` itself. Its three additions:
+  1. The census class gap needs evidence. V2's L2 gets an evidence file (every A or D hit, every hit new since `fe58dc6`, and every hit whose class differs from `fe58dc6`'s, one row each) and a **sealed A→N plant** that the read must find.
+  2. F1 states the tool's limit in `0.0.1.md`, and a board line holds the tool change for a later cycle.
+  3. F1 edits `0.0.1.md` ONLY, and V2 checks that by `git diff --name-only`.
+- **A constraint found before the brief:** the census keys every hit of `0.0.1.md` by `path:line`, over the whole plan up to `## Execution record` (l.2027). Lines 1642, 1643 and 1657 are hits themselves. So any added or removed line would break block 8's census `run`, and fixing that would mean editing `census.txt`, which addition 3 forbids. **F1 is therefore line-stable:** eight in-line edits, no line added or removed, each edited line matching the census patterns with exactly its old subjects.
+- **The edits**, made by `r84L/sockets_001/f1_edits.py` (`fb9928c9ccb90619`). The script asserts the plan's bytes at B (`f937cd09229260bb`) and the census's (`1d7b6235131a9d52`), each old text once, the line count, and each edited line's subjects.
+  - l.55, l.1986 and l.2000 now say the manager pushes (§3).
+  - l.1914, §12's T17 history, keeps its words and is marked as replaced by §3.
+  - l.1643: probe 15b is now in `refused/`.
+  - l.1657–1658: 16 adds one file to `probe`, and 15b adds one to `probe-refused`, with the figures `0.0.2.md` `:382` 12 → 13 and `:383` 8 → 9.
+  - l.782: `census.py`'s limit at `fe58dc6` (it does not compare classes among A, D and N).
+
+  A dry run on a scratch copy kept every subject. **`grep -i -P` with both patterns gives the same matching line numbers before and after** (the md5 of the list is equal for each). 16 diff lines, meaning 8 lines changed.
+- **The expectations, scripted first:** `r84L/sockets_001/expect_f1.py` (`47d86857d33bf79a`), 17 checks. **Its control on B gives 11 FAIL of 17**, rc 1 (`expect_f1_control_B.txt`).
+- **F1 `s3-nsockets-0.0.1-f1`** (general-purpose, `model: sonnet`), brief `r84L/sockets_001/BRIEF_f1.md` (`63c8fe1fa257b592`, 42 lines), DISPATCHED 01:44:49. Its `date` ran 01:44:56 to 01:45:09, with 50,012 tokens and 5 tool calls. **DONE: C = `d958c60957712380d4c807aac47609307d97a87c`**, parent `7eaad11`.
+  - The plan's sha256 went from `f937cd09229260bb` to `faea2c3dff8fb43c`, still 2029 lines. Numstat `8 8`.
+  - `check_refs`: All clean. `check_record`: only `[no-report]`. Sockets is `0 9` against `fe58dc6`.
+  - **This seat's check: `expect_f1.py d958c60…` gives 0 FAIL of 17**, rc 0 (`expect_f1_C.txt`).
+- **V2 is split in two** so that each verifier stays inside its context. At B the census holds A 314, D 160 and N 1308, so the evidence file is about 560 rows, each needing a one-clause reason; V1 alone used 217K on the nine legs.
+  - **V2 `s3-nsockets-0.0.1-v2`** (`npk:verifier`, sonnet) runs the nine legs at C. Its brief is `r84L/sockets_001/BRIEF_v2.md` (`fa565562db5da275`, 66 lines), made from `BRIEF_v1c.md` by `make_v2.py` (`5060ba22355da09f`).
+    - L1 adds C's checks (name-only, numstat, census blob unchanged, trailers) and a plant (v): C's diff also touching `census.txt`.
+    - L2's census plants become class `S` and a subjects change, both of which the tool judges, and V2 says whether l.782 states the limit.
+    - L2 checks §8 against `0.0.2.md` `:382` and `:383`.
+    - L6 allows only l.1914's marked history.
+    - L7 adds `expect_f1.py`. The scratch is `.internal/v002/`.
+  - **V2r `s3-nsockets-0.0.1-v2r`** (`npk:verifier`, sonnet) does the census read. Its brief is `r84L/sockets_001/BRIEF_v2r.md` (`881513df72095f9d`, 31 lines), with scratch `.internal/v002r/`.
+    - It rebuilds the step-7 trees at C (with the given census copied in) and at `fe58dc6`, runs `census.py list` on each, and matches the hits by (file, line text).
+    - It judges every A or D hit, every NEW hit and every CHANGED hit itself, into `evidence.tsv`, with AGREE or DISAGREE per row, its sha256, and its counts against the census's.
+    - **THE SEAL:** until that file is hashed, V2r opens no census.txt of B, C or the working tree, and nothing under `.internal/v001/`, `.internal/v002/` or `$WB/.internal/landing/` other than its brief.
+  - **The sealed plant:** made by `r84L/sealed_532/make_plant_v2r.py`, which prints only hashes. It picks one hit by `SystemRandom` among the 49 census A hits that are new since `fe58dc6` (by V1's new-hit list), so no class diff against `fe58dc6` can show it. That hit is set to N with an N-form reason, so the reason's form can't show it either.
+    - The given copy is `nitpick-sockets/.internal/v002r/given/census.txt` (`1fa4376881d6f9b1`), with one line changed.
+    - The sealed record is `r84L/sealed_532/plant_v2r.txt` (`f117031eaab13103`), named here and to `top_19` by hash only, and opened after V2r's evidence file is hashed.
+  - Both were DISPATCHED at 01:48:00, at `free -g` 125 G available and load 1.59, each with a cover naming its brief and the first 16 hex digits of its sha256, the role paragraph and the hard rules.
+- **The board:** line 14's ORDER now carries this status. **The later-cycle line** from `top_19`'s addition 2 is held in line 14, beside the standing rule: "`census.py`: compare classes against the previous run; a move among A/D/N needs a row in the plan".
+- **The room:** Team `weekly_all` 32 % at 2026-12-18T01:29:43-05:00 (the newest row at 01:38); context **71 %** (this seat's `CONFIG/context/` file, 06:49:17Z), past the 70 % line: under the Room this seat finishes the step in flight (V2's and V2r's reports, due before 75 %), then hands off; 0 compactions.
