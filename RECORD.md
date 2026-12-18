@@ -22166,3 +22166,13 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - It also re-derives steps 3–4 from their scratch outputs written after t0: `classify.py` over the 33 and over the 20, the 8 refusals by code and site, 0.0.0's 12 probes at both legs, and the measure copies' hashes. The end state is `0 5`, 3 commits since `88cd388`, `check_refs` clean, and the workbench clean.
   - **Selftest** (`selftest`, on synthetic step-5 edits of `cbd63ca`): the true edit passes all 14 per-file checks, and all 4 plants are caught: a plan line changed above the record (l.100), one more DECISIONS line, README's note dated another day, and the F1/F2 note left out. **Control** (`check cbd63ca cbd63ca <now>`): **10 FAIL**.
 - t0 for the check is `1797565302` (`date` 22:41:42).
+
+### Sockets 0.0.0a: steps 3–5 DONE at `2cc11d4`; the step-5 verifier dispatched — 2026-12-17 22:46 (shell time)
+
+- **Worker 2** `s3-nsockets-0.0.0a-c3` reported DONE. Its `date` ran 22:42:28 to 22:44:39; it used 79,380 tokens in 15 tool calls.
+  - The measure copies' sha256 equal the originals'.
+  - Blocks 3 and 4 match their Expects, the facts sha being `742483f65c30d19a`. Block 5 matches except the declared variable stat line: `3 files changed, 31 insertions(+), 2 deletions(-)`.
+  - **The commit is `2cc11d42537c2baa1d8dac4ea83ff51bf861fd6d`**, parent `cbd63ca`. Its numstat is DECISIONS +4, 0.0.0a.md +25/−2, and README +2. The record is 24 lines (l.775–798); sockets is clean and `0 5`.
+- **`expect_c3.py check cbd63ca 2cc11d4 1797565302`: 0 FAIL of 33** (`date` 22:45:00). It covers every per-file check top_18 pinned. 0.0.0a.md is byte-identical above the record except its title. DECISIONS gains exactly its 2 dated lines and README its 1. The F1/F2 note is there once, word for word, dated 2026-12-17. Steps 3–4 are re-derived from their scratch: 33 files (8 / 1 / 24, probe15b moved); 20 files (8 / 12) with the 8 refusals by code and site; 0.0.0's 12 probes at both legs. The end state is `0 5`, 3 commits since `88cd388`, `check_refs` clean.
+- **An audit of worker 2's 15 tool calls** (by script, from its transcript) found no sed or awk on a Workspace path, no forbidden git verb, no top-level `cd`, and no Write outside REPO. Its one Write was `w000a/record.tpl`.
+- **The step-5 verifier** `s3-nsockets-0.0.0a-v3` (`npk:verifier`, `model: sonnet`) runs on `2cc11d4`. Its brief, `r84L/sockets_000a/BRIEF_v3.md`, is filled from `BRIEF_v3.tmpl.md` by script. It checks hygiene; the edits, by its own script; the record against its own re-runs of blocks 3 and 4 in `$REPO/.internal/v3/`; and the note. Its two plants are a changed plan line above the record and a changed figure in the record.
