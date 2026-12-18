@@ -22632,3 +22632,16 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - Each leg has a plant, and its first line is `VERIFY nitpick-sockets 0.0.1 step 2 at <sha> PASS|FAIL`.
 - **Line 14:** the ORDER's NOW reads step 2 DONE and vs2 RUNNING.
 - **Next:** vs2's verdict to `top_19`. On PASS, step 3 (block 3, `step3.patch`), then its own verifier.
+
+### Hand-off — `Ailp-team_535`'s block at BOARD l.18–52, written before vs2's report (the brief's 55 % rule); vs2 RUNNING — 2026-12-18 05:38 (shell time)
+
+- **Why now:** context 51 % at 05:36 (this seat's `CONFIG/context/` file), and the brief says to write the hand-off before reading any verifier's report once past 55 %. `top_19` (05:36:41) agreed and asked for a cold-startable block with every running item's report path. A successor can't open before about 09:59 (the next roll-offs: G957b 07:11, libs 09:58–09:59).
+- **The block:** 35 lines at BOARD l.18–52, above `_533`'s (now l.54–90). Its copy is `r84L/handoff535.md` (`61fd59936ed60df9`), written by `.internal/landing/scripts/handoff535.py`. It holds:
+  - the read-first order;
+  - where 0.0.1 stands: run 1 VERIFIED per step, step 2 DONE at `9b236ad`, vs2 RUNNING with its report path `nitpick-sockets/.internal/vs2/report.txt`;
+  - how to judge vs2, and what to do if it never reports or FAILS;
+  - step 3 alone on vs2's PASS: the worker brief from `BRIEF_run2s2.tmpl.md` with the plan's step-3 lines, and vs3 from `BRIEF_vs2.tmpl.md`;
+  - the standing terms (no push, the README read, a FAIL is a stop), the scratch names in use, and the notes.
+- **The reports, copied to `r84L/sockets_001/`:** `run1_report.txt` (`69042383a9816296`), `vr1_report.txt` (`0e77c05bc37c9136`) and `run2s2_report.txt` (`bb6618004876af5b`).
+- **Line 14:** its header now points to this block and to `_533`'s at its new lines (44,718 chars, `568bc5790e00275c`).
+- **Next:** vs2's verdict to `top_19`, then step 3 on PASS.
