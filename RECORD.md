@@ -22028,3 +22028,9 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 ### Time's claim released — 2026-12-17 21:31 (shell time)
 
 - **`nitpick-time` `CLAIMED s2` → at rest**, on the board's Repository/State row (BOARD l.18227), `Ailp-team_526`. Time 0.4.0b (the adoption of `84f79d41`) is DONE, and `top_18` PUSHED it at 19:22:13, `1900bff..5e7ef10`, on the author's read (`r84L/t18_take59t.txt`); GitHub's `main` was `5e7ef10` at this seat's fetch (21:21), and time is 0/0 with `origin/main` and clean. The brief's step 2: "time's claim is released only after its push". No next time cycle is ordered.
+
+### Sockets 0.0.0a dispatched: the planner — 2026-12-17 21:35 (shell time)
+
+- **`top_18`'s GO** (≈21:33, after pushing `bb0d237..c0194bb` at 21:33:04): A (the planner), then B (the plan verifier) on A's exact sha. C waits for its go, re-sized from A's measured cost. Commits stay LOCAL on sockets' `main` in the Team clone, and `top_18` pushes them after the final verifier's PASS. Its addition to the tools commit's control: beside the equality leg (`NPK_TREE` unset and set, identical at `2e1cb4a`), a PLANT, a facts block with `NPK_TREE` at a tree lacking the pin, which must fail loudly.
+- **The sockets row:** `CLAIMED s3` now names 0.0.0a (W-31: 0.0.0 is DONE at `049afd0`, and 0.0.1 has not started). The measure's 20 sockets rows (`rows.tsv`): 11 OK-BOTH, 8 BOTH-REFUSED-SAME, 1 NEW-REFUSED (`probe06_reader_writer` 34:69, TYPE-106).
+- **Dispatched:** `s3-nsockets-0.0.0a-plan` (`npk:planner`, `model: sonnet`), NOTES `.internal/landing/r84L/sockets_000a/dispatch_A_plan.txt` (`887e5d6e2651c5fc`), with `expect_A.py` (`44ef7ce5baa0371c`) written first and run at `fe58dc6` as its control (8 FAIL, none of them run before a plan exists). Its scope is plan only: one LOCAL commit adding `0.0.0a.md` and the README's row and dated note. Sockets' `check_refs` is All clean at `fe58dc6`.
