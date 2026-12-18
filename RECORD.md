@@ -22585,3 +22585,50 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **Dispatched 05:30:10:** `s3-nsockets-0.0.1-vr1` (`npk:verifier`, `model: sonnet`, fresh). The prompt carries the brief's hash and the role paragraph: the brief governs, the writes go only under `vr1/`, and there are two VERIFY lines. Its report goes to `nitpick-sockets/.internal/vr1/report.txt`. Its name and hash went to `top_19` at 05:30.
 - **The board's "Later" list** (the hand-off block, now l.49) gains `top_19`'s item of 05:28:45: `tools/guard_domains.py` l.4-5, replace the absolute home paths with account-relative wording (a hygiene fix; verify and push in a later tools commit; no action this cycle). These are `check_refs`' two leak findings at the take, present since `8bfc1d7` and not credentials. Line 14's pointer to the hand-off block reads l.18–54 (43,826 chars, `32368769e1fe89f0`), by `.internal/landing/scripts/later535.py`.
 - **Next:** vr1's two verdicts to `top_19`. On PASS for both steps, run 2 by l.344: step 2, its fresh verifier on its exact sha, then step 3 and its verifier.
+
+### Sockets 0.0.1 — vr1 PASS for step 0 at `4785c48` and step 1 at `bf01819`; run 2's step 2 DISPATCHED alone, by l.344 — 2026-12-18 05:35 (shell time)
+
+- **vr1 `s3-nsockets-0.0.1-vr1`** (`npk:verifier`, sonnet, fresh; `BRIEF_vr1.md` `9803a504b7888417`), dispatched 05:30:10. **Report: `nitpick-sockets/.internal/vr1/report.txt`** (`0e77c05bc37c9136`, 74 lines), read by its first two lines and a `FAIL` grep: 1 match, inside a plant line.
+  - `VERIFY nitpick-sockets 0.0.1 step 0 at 4785c48 PASS`
+  - `VERIFY nitpick-sockets 0.0.1 step 1 at bf01819 PASS`
+- **Its legs** (its final message):
+  - L1, the commits: PASS on both, 2 plants caught.
+  - L2: PASS on both. Blocks 0a and 0b are SAME at D, block 1 SAME at commit 0. The staged diff and `git diff 4785c48 bf01819` are byte-identical (15096 bytes). 2 plants caught.
+  - L3, the five clauses: PASS on both. 8 greps each count 0 per step (all markdown), with no generic functions and no DEF-459 case. 10 of 10 plants caught.
+  - L4: PASS. 19 README lines in 5 files match the patch. Plant caught.
+  - L5: PASS on both, with no links. Plant caught.
+  - L6: PASS. `w00/` holds only `0.0.1.date`. Plant caught.
+  - L7: PASS. `check_refs` is `All clean.` at both commits; `check_record` gives only `[no-report]`; the PLANNED plant gave `[bad-status]`.
+  - L8: PASS.
+  - L9, scope: PASS on both. The end `find` printed 0 lines, and the fixture plant was caught.
+- **Three notes from vr1, none a FAIL:**
+  1. At `84f79d41` there is no source-level spelling for alignment. Clause 4's plant was an arena of `simd<flt64, 4>`, caught by the `arena<` grep, not by `align`. vs2's template adds `simd<` to the grep list.
+  2. Step 1's entry gives only a done time. Step 2's brief asks for both the start and end times.
+  3. In its own clone, blocks 0a and 0b first differed only by git's detached-HEAD advice, then were SAME on a branch. vs2's template checks out on a branch.
+- **Run 1 is VERIFIED** per step, and sockets is at `bf01819`, 0/12, clean. Its five README files join the author's read before any push. Sockets pushes nothing.
+- **Step 2 DISPATCHED alone,** by the plan's l.344 and `top_19`'s ruling, as `s3-nsockets-0.0.1-run2s2` (`npk:worker`, sonnet, fresh), by 05:34:33 by `date` taken just after the call. (05:34:35 in the message to `top_19` was a slip.)
+  - **Brief:** `r84L/sockets_001/BRIEF_run2s2.md` (`a0ee4fed2b211d93`, 85 lines). `fill_run2s2.py` (`fa266ce1bccde26f`) filled it from `BRIEF_run2s2.tmpl.md` (`9242a5dad0a77224`) with vr1's report hash, after checking vr1's two PASS lines. Step 2's patch was pre-checked: its added lines hold none of the eight rule terms and no generic function (its one `<T` is in a comment).
+  - **Its work:** block 2 under the harness lock; a five-clause grep check on what the block staged, where any hit is a STOP; step 2's entry; commit 2 (11 files plus 0.0.1.md, the plan's subject); the close; and 0/13. Not step 3.
+  - Its scratch is `.internal/run2s2/` (absent before dispatch), with `TMPDIR` inside it. The trailers are Sonnet 5.5, Opus 5.5 and this seat's session.
+- **vs2's template** is `BRIEF_vs2.tmpl.md` (`ec3d7182c77065bf` at 05:35, before `top_19`'s clause-4 rule, then `bb0f44b39940d99a` at dispatch; filled by `fill_vs2.py` `3c8c55e90439f545`). It is vr1's legs fitted to one step, with L9's scope leg and the two notes above.
+- **Line 14:** the ORDER leads with step 2 RUNNING; run 1 is VERIFIED; vr1 is DONE (by `.internal/landing/scripts/l14_vr1pass.py`).
+- **Next:** step 2's report, then vs2 on commit 2's exact sha, each verdict to `top_19`.
+
+### Sockets 0.0.1 — step 2 DONE at `9b236ad` (block 2 SAME, the five-clause greps 0); vs2 DISPATCHED fresh on it, with `top_19`'s clause-4 rule — 2026-12-18 05:36 (shell time)
+
+- **`top_19` accepted** vr1's PASS on both steps and step 2's dispatch. Its rulings on vr1's notes:
+  - (a) `simd<` joins the grep list. **Clause 4 for every verifier from vs2 on:** every `arena<`/`shared_arena<` hit in new code triggers a read of its element type, following struct fields down to the leaves. It FAILS if a simd vector of 32 bytes or more appears anywhere in it. Its plant is an arena of a struct holding a `simd<flt64, 4>` field, which the plain greps miss.
+  - (b) and (c) are agreed as written.
+- **Step 2 `s3-nsockets-0.0.1-run2s2`:** STATUS DONE, by its own stamps 05:34:38 to 05:35:09. **Report: `nitpick-sockets/.internal/run2s2/report.txt`** (`bb6618004876af5b`, 14 lines), read by its final message and a `STOP|BLOCKED|DIFF|FAIL` grep: 1 match, the standing-rule line.
+  - **commit 2** `9b236ad846b6fc62a73314f669e29e92fb4d9d93`, with the plan's subject, LOCAL. It changes 12 files (`git diff --name-only bf01819 9b236ad`).
+  - block 2 `SAME` (its run under the lock);
+  - the standing-rule greps on the staged added lines: 0 for each of the eight terms, and 0 generic functions added;
+  - `check_refs` is `All clean.` (61 md files, leak scan 169 of 169); `check_record` gives only `[no-report]`, exit 1;
+  - no README file touched;
+  - the close: `w00/` holds only `0.0.1.date` (2026-12-18, kept); sockets 0/13, clean; nothing pushed.
+- **vs2 `s3-nsockets-0.0.1-vs2`** (`npk:verifier`, sonnet, fresh), dispatched by 05:35:47 on **`r84L/sockets_001/BRIEF_vs2.md`** (`a129edb2fe5f2733`, 76 lines). `fill_vs2.py` filled it from `BRIEF_vs2.tmpl.md` (`bb0f44b39940d99a`) with `9b236ad846b6fc62a73314f669e29e92fb4d9d93`.
+  - Its scratch is `.internal/vs2/` (absent before dispatch), with `TMPDIR` inside it.
+  - It has nine legs, vr1's fitted to one step: L1 the commit (one above `bf01819`, 11 files plus 0.0.1.md, the title unchanged, subject and trailers); L2 block 2 again in its own clone, checked out on a branch, plus the staged comparison; L3 the five clauses with `simd<` in the greps, the transitive clause-4 read and its plant (six plants); L4 READMEs; L5 the entry, with both its times; L6 what was left; L7 the checks; L8 evidence; L9 scope.
+  - Each leg has a plant, and its first line is `VERIFY nitpick-sockets 0.0.1 step 2 at <sha> PASS|FAIL`.
+- **Line 14:** the ORDER's NOW reads step 2 DONE and vs2 RUNNING.
+- **Next:** vs2's verdict to `top_19`. On PASS, step 3 (block 3, `step3.patch`), then its own verifier.
