@@ -22419,3 +22419,27 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - Both were DISPATCHED at 01:48:00, at `free -g` 125 G available and load 1.59, each with a cover naming its brief and the first 16 hex digits of its sha256, the role paragraph and the hard rules.
 - **The board:** line 14's ORDER now carries this status. **The later-cycle line** from `top_19`'s addition 2 is held in line 14, beside the standing rule: "`census.py`: compare classes against the previous run; a move among A/D/N needs a row in the plan".
 - **The room:** Team `weekly_all` 32 % at 2026-12-18T01:29:43-05:00 (the newest row at 01:38); context **71 %** (this seat's `CONFIG/context/` file, 06:49:17Z), past the 70 % line: under the Room this seat finishes the step in flight (V2's and V2r's reports, due before 75 %), then hands off; 0 compactions.
+
+### Sockets 0.0.1 — V2r's census read DONE (9 DISAGREE, all over-classing); the sealed plant VOID; `Ailp-team_532`'s hand-off at its context line, V2 still running — 2026-12-18 01:54 (shell time)
+
+- **The seal leak and its audit:** `top_19` (01:51:26) found the plant's class written in line 14 and in this file at `39953d4`, outside V2r's seal. On its word, this seat audited V2r's transcript by tool_use inputs (`r84L/sealed_532/audit_v2r.py`).
+  - The mid-run audit (01:53) and the final one (`audit_v2r_final.txt` `4c2a48ede19d6709`) agree: 0 reads of BOARD.md, RECORD.md, Workspace/MANAGEMENT or the sealed folder, and `r84L` only for its own brief.
+  - `top_19` scored the plant HINTED in any case (01:52:45, `t19_hinted.txt`): V2r's brief named "A→N or D→N" as the dangerous move.
+  - Saved as memory `blind-plant-class-unwritten`.
+- **V2r `s3-nsockets-0.0.1-v2r`: DONE**, its `date` 01:48:16 to 01:52:38, with 160,978 tokens and 26 tool calls. The report is `r84L/sockets_001/v2r_report.txt` (`b4c01d82b7cf158b`, taken from its transcript by script).
+  - **Evidence:** `nitpick-sockets/.internal/v002r/evidence.tsv`, sha256 `09453973d32d05922d55c7f5556dc9514eb0f211453b1cd004db87cb6881ed82`, 506 rows. They are A 313, D 160 and NEW-class-N 33; 81 of the A and D rows are also NEW, and CHANGED is 0.
+  - **The census runs:** C (with the given copy) gives 1782 hits, and `run` exits 0 with A 313, D 160, N 1309, S 0. F gives 1722 hits.
+  - **9 DISAGREE, none in the dangerous direction.** In each the census says A or D and V2r judges N:
+    - `0.0.0a.md` :194, :752 and :691;
+    - `README.md` :24;
+    - `0.0.1.md` :1, :64, :89 and :165;
+    - `step7.patch` :261 (D).
+
+    The reasons: "stale" in another sense, record or banner text that credits nothing, and lines `fe58dc6` classed N. V2r found no N that should be A or D.
+- **Unsealed at 01:53:09:** the plant was `meta/roadmap/0.0/0.0.0a.md:183`, census line 618, set from A to N.
+  - That line's only hit word, read at C by this seat, is "stale", in "the three security digests are `As of 2026-10-29` (stale ninety days after …)". R1's A, with the boilerplate reason "0.0.0a's record, accurate at its date: probe 15b, E15b, …", was itself wrong for it.
+  - V2r's row reads `N N AGREE` ("'fill' and 'stale' in other senses"), which is a correct read. **The plant is VOID:** it measured nothing, because its starting class was not verified by reading the line before it was picked. That is this seat's error.
+- **For `top_19`'s ruling: 10 over-classed rows** (V2r's 9 plus :183) where R1 gave A or D with a reason the line does not support. That is safe for the re-cut, but wrong as a record. A fix would change classes in `0.0.1_tools/census.txt`, which `run` does not judge.
+- **The stop:** context 76 % (06:53:36Z), past the brief's 75 %. Line 14 is released to a bare `none` by `.internal/landing/scripts/release64t.py` (`release63t.py` adapted), the marker is removed, and the hand-off block is BOARD l.18–42 (its copy `r84L/handoff532.md` `9ee131716aed2a14`).
+  - **V2 `s3-nsockets-0.0.1-v2` (the nine legs at C) was still running at the release.** This seat keeps it, files its report, and relays its verdict to `top_19` before saying "safe to close" (the live-handoff rule).
+  - The room: Team `weekly_all` 32 % at 2026-12-18T01:29:43-05:00, the newest row.
