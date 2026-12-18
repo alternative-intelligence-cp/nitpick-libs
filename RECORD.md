@@ -22528,3 +22528,11 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **V3 did not read** rulings l.58311: a guard hook refused a wide `find`, and V3 did not work round it. Its L4 judgment stands on the live rules and the compiler's `NOTICES.md`.
 - **The room:** Team `weekly_all` 33 % at 2026-12-18T04:30:52-05:00; context 59 % (09:42:08Z), 0 compactions.
 - **Next:** runs 1–2 (steps 0+1, 2+3) ONLY on `top_19`'s GO. Nothing runs before it.
+
+### Release — `Ailp-team_533` releases the workbench lock to a bare `none` at its hard stop; run 1 DISPATCHED — 2026-12-18 04:49 (shell time)
+
+- **`top_19`'s GO at 04:44** for sockets 0.0.1's runs 1–2 at D `67f1e6a`, on five terms: this seat carries run 1 now, with a hard stop at 68 %; the successor (about 05:21) carries run 2 and whatever of run 1 is left; every run's verifier checks the five clauses on the run's new code, with a plant for each, plus the DEF-459 note; sockets pushes nothing; reports by verdict lines, and a FAIL is a stop.
+- **Run 1's briefs** were written by a fork of this seat and spot-checked by grep: `r84L/sockets_001/BRIEF_run1.md` (`c9e59f86983d8ec3`, 85 lines), `BRIEF_vr1.tmpl.md` (`31bd0f55e5936566`, 72 lines) and `fill_vr1.py` (`02a4049e3f500b23`).
+- **The worker `s3-nsockets-0.0.1-run1`** (`npk:worker`, `model: sonnet`) was DISPATCHED at 04:4x and was RUNNING at this release. Its report goes to `nitpick-sockets/.internal/run1/report.txt`. Its verifier `vr1` comes from the template once run 1 reports.
+- **Released:** line 14 is a bare `none` with the release header, then the held body (40,134 chars, `8403bd24cd7b05a8`). The hand-off block (BOARD l.18–53, copy `r84L/handoff533.md` `74cea8934a358571`) carries the next steps and the brief writer's three open points. `.internal/orchestrator.session` is removed.
+- **The room:** context 64 % at the dispatch, 0 compactions. Team `weekly_all` 33 % at 2026-12-18T04:30:52-05:00.
