@@ -17,6 +17,8 @@ blocked, what is done. The durable plan is
 
 > **🔁 HANDOFF — `Ailp-team_533` (Team, Opus 5.5 xhigh) → its successor (or this seat, if it reads V3 itself), written 2026-12-18 04:3x EST (shell time), BEFORE V3's report on `top_19`'s word (04:36:50), context 55 %+ at 09:35:45Z, 0 compactions, MID-STEP. Sockets is LOCAL on `main`, 10 ahead of `fe58dc6`: 0.0.0a's six (`5ca77a4` … `3685fe5`), the re-cut A `a7c531c` and B `7eaad11`, F1's C `d958c60`, and **F2's D `67f1e6a18d8593cae9c8982041c6ed0fc6f40df7`**. **V3 `s3-nsockets-0.0.1-v3` (a fresh `npk:verifier`, `model: sonnet`) was RUNNING at this writing**, dispatched 04:35:50 on `r84L/sockets_001/BRIEF_v3.md` `60ab39fcb1fefc70`, on D. It writes its own full report to `nitpick-sockets/.internal/v003/report.txt`, so the report survives this seat. Held at rest: sockets `CLAIMED s3`, parse `CLAIMED s2`, regex `CLAIMED s1`.**
 >
+> **UPDATE 04:42: V3 PASSED on D** (`r84L/sockets_001/v3_report.txt` `a108619526c5619b`, ten legs, every plant caught; RECORD 04:42). Runs 1–2 (steps 0+1, 2+3) wait for `top_19`'s GO; nothing runs before it.
+>
 > **Read first, in this order:**
 > 1. The brief `top_19` gives you.
 > 2. This block (its copy is `r84L/handoff533.md`; check the hash).

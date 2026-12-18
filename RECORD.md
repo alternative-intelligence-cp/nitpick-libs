@@ -22511,3 +22511,20 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   Scratch `nitpick-sockets/.internal/v003/` (`.internal/v3` holds 0.0.0a's evidence). Before dispatch, the brief was grepped for class letters, direction words and the totals (0 hits), and for agent words ("Spawn no agents" only). The full report goes to `v003/report.txt`, and the final message is at most 15 lines.
 - **The room:** Team `weekly_all` 33 % at 2026-12-18T04:30:52-05:00; context 55 % (09:35:45Z), 0 compactions.
 - **Next:** V3's verdict to `top_19`, with every plant and the FAIL lines. Runs 1–2 only on `top_19`'s GO after V3's PASS.
+
+### Sockets 0.0.1 — V3 PASS on D `67f1e6a` (ten legs, every plant caught); runs 1–2 wait for `top_19`'s GO — 2026-12-18 04:42 (shell time)
+
+- **V3 `s3-nsockets-0.0.1-v3`** (a fresh `npk:verifier`, `model: sonnet`, on `BRIEF_v3.md` `60ab39fcb1fefc70`), dispatched 04:35:50; it finished by 04:42, after 62 tool uses. **Report: `nitpick-sockets/.internal/v003/report.txt` (`a108619526c5619b`, 50 lines), filed as `r84L/sockets_001/v3_report.txt` (same hash). First line: `VERIFY nitpick-sockets 0.0.1 re-cut at 67f1e6a PASS`.** It was read by its verdict lines only (`head -1`, the leg lines, `grep -n -w FAIL`):
+  - L1–L8 and L10 each PASS, with their plants caught. L9 states its evidence.
+  - The word FAIL occurs 6 times, every one a plant failing as required or `expect_f2`'s "0 FAIL of 25".
+  - The sockets tree is unchanged: HEAD `67f1e6a`, clean.
+- **The legs, from V3's final message:**
+  - **L2:** blocks 0a, 0b and 1 … 8 are all SAME in V3's own clone. **Block 8's hits line, printed by V3's own `census.py run`, equals `0.0.1.md` l.1417 and V3's own count of D's census (`top_19`'s gap (b)).** §6 and §8's figures are right (13 and 9 against 12 and 8), and no line says 15b exits 0. l.782 states the class limit.
+  - **L4:** probe 15b is in `refused/` and gives `NITPICK-ASSIGN-001` at 24:20. **A-22's DEF-526/527 sentence is true and unambiguous**: the compiler's `NOTICES.md:352` records 177d2b carrying DEF-526/527, and the live rules keep rules 81 and 82 under DEF-581, whose reading is still owed.
+  - **L3:** the pin rows match. The emission step matches INSTALL.md §3 and §6 command by command, UNRUN until CI's first push.
+  - **L5–L7:** every §4 landing is named; no worker-push text; `check_refs` clean; `check_record` only `[no-report]`; `expect_r1`/`expect_f1` fail only by design.
+  - **L8:** no arena, `Channel`, `enum`, `async` or `await`, and no generic function, in the plan or the patches' added lines. All four TEXT plants caught.
+  - **L10:** exactly ten census class fields changed, each equal to its evidence line. Note, not a FAIL: the ten reason fields still read as their old class, by the ruling (class field only).
+- **V3 did not read** rulings l.58311: a guard hook refused a wide `find`, and V3 did not work round it. Its L4 judgment stands on the live rules and the compiler's `NOTICES.md`.
+- **The room:** Team `weekly_all` 33 % at 2026-12-18T04:30:52-05:00; context 59 % (09:42:08Z), 0 compactions.
+- **Next:** runs 1–2 (steps 0+1, 2+3) ONLY on `top_19`'s GO. Nothing runs before it.
