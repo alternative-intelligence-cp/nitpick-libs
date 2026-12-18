@@ -22024,3 +22024,7 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **`check_refs`:** 3 findings at the take: the 2 known `tools/guard_domains.py` lines, and a new `[leak] RECORD.md` in `_58`'s entry of 16:14 (l.21998, from `1306a86`), which wrote the Workspace tree's home path out in full. Fixed forward here to `~/Workspace`, as `_55` did at its take; after the fix, the 2 known lines only.
 - **Done:** line 14 is this seat's writer header, then the held body with three edits, then a *Before* tail for `_58`'s release at `bb0d237`. The edits: the manager is `top_18` (`top_17` under *Before*); the order is sockets `s3`, then parse `s2` (`_58`'s under *Before*); THE STOP LINE is Team `weekly_all` 80 % and context 70 % (`_58`'s pause line under *Before*). `.internal/orchestrator.session` holds this seat's id. Time's `CLAIMED s2` is released in the next board commit, not this one.
 - **Next:** the sockets plan goes to `top_18`, with the `NPK_TREE` change in it, before any dispatch.
+
+### Time's claim released — 2026-12-17 21:31 (shell time)
+
+- **`nitpick-time` `CLAIMED s2` → at rest**, on the board's Repository/State row (BOARD l.18227), `Ailp-team_526`. Time 0.4.0b (the adoption of `84f79d41`) is DONE, and `top_18` PUSHED it at 19:22:13, `1900bff..5e7ef10`, on the author's read (`r84L/t18_take59t.txt`); GitHub's `main` was `5e7ef10` at this seat's fetch (21:21), and time is 0/0 with `origin/main` and clean. The brief's step 2: "time's claim is released only after its push". No next time cycle is ordered.
