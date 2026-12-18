@@ -22360,3 +22360,24 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **V1 `s3-nsockets-0.0.1-v1` DISPATCHED 01:30:33** (`npk:verifier`, `model: sonnet`), in the background. The cover message names the brief and the first 16 hex digits of its sha256, which V1 checks before reading it whole, and gives the role paragraph: the brief governs, writes only under `$REPO/.internal/v001/` (never the older `.internal/v1/`), the brief's own final-message form, the SUBCYCLE and harness lines not applying. It also repeats the brief's hard rules: `date` stamps, the Workspace read forms, no credentials, no agents, no push, the `harness.lock` flock with `nice -n 15`, and L8's text-only plants. The brief forbids this seat nothing about agents (grep of `team-libs-successor-of-531-2026-12-18.md` for `agent` or `swarm`: no lines).
 - **The room at the dispatch:** `free -g` 124 G available; load 3.82; Team `weekly_all` 31 % at 2026-12-18T00:59:31-05:00 (the newest row); context 33 % (06:28:40Z); 0 compactions.
 - **Next:** V1's report goes to `top_19` with every plant and whether it was caught, and any FAIL lines. Runs 1–2 go only on `top_19`'s GO after V1's PASS. Nothing else is dispatched.
+
+### Sockets 0.0.1 — V1 FAIL on R1's re-cut at `7eaad11` (L2, L6); STOPPED, waiting for `top_19`'s word — 2026-12-18 01:38 (shell time)
+
+- **`top_19` pushed `4d4780a..304ef7e`** (01:31:22 by its own stamp, saved as `r84L/t19_push_304ef7e.txt`).
+- **V1 `s3-nsockets-0.0.1-v1`: `VERIFY nitpick-sockets 0.0.1 re-cut FAIL`.** Its `date` ran 01:30:44 to 01:36:57, with 217,477 tokens and 60 tool calls. It checked the brief's hash (`2d1dabc941cd14d5`) first. It wrote only under sockets' `.internal/v001/`, and the real tree stayed clean at `7eaad11`. Its final message is saved, taken from its transcript by script, as `r84L/sockets_001/v1_report.txt` (106 lines, `b9b5353b46ab6b64`; the brief asked for at most 60, a slip of form only).
+- **The legs:** L1, L3, L4, L5, L7, L8 and L9 PASS; **L2 and L6 FAIL**. Every briefed plant was caught except one form of L2's census plant:
+  - L1 plant (iv), PD-210 before PD-209: caught.
+  - L2 plant (ii), `:119` back to `:96`: caught (`DIFF 0b`, rc 1). Blocks 0a, 0b and 1 … 8 all `SAME` in its own clone. R1's drift claim was confirmed: at `3685fe5` the old census `run` exits 1, with 108 unlisted hits and 72 listed lines with no hit. It read all 112 hits new to B's census, and 0 carried hits changed class.
+  - **L2's census plant, "one hit's class changed":** N→S exits 1 and a subject change exits 1 (both caught), and an unknown class exits 2. **N→A passed quietly (exit 0).**
+  - L3 plant (i), `NITPICK_COMMIT` back to `2e1cb4a`: caught. The build road matches INSTALL.md §3/§6 command for command, and it is UNRUN until CI.
+  - L4 plant (iii), 15b at `tests/probe/`: caught. `NITPICK-ASSIGN-001` at 24:20 is the only diagnostic.
+  - L5 plant, a §10 row deleted: caught, in two forms.
+  - L6 plant, "then its push" restored: caught (1 hit).
+  - L7 plant, the title with a date: caught (`[bad-status]`).
+  - L8's three plants (arena, `Channel<T, 3i32, 2i64>`, the enum variant `GE.A(GS<T>{…})`), text only: all caught. The real greps found 0 arena, 0 `Channel`, no enum declaration, and no generic function in the added lines.
+- **This seat checked the FAIL evidence in the sockets tree at `7eaad11`:**
+  - **L6:** `0.0.1.md` l.55 "it runs on GitHub, on the worker's push", l.1986 "CI, which runs on GitHub on the worker's pushes", and l.2000 "0.0.1 runs as six runs, every commit pushed". All three contradict §0 and §3's regime (two manager pushes, at commits 4 and 7). "then its push" appears 0 times.
+  - **L2, §8:** l.1642–1644 still say probe 15b stays at `tests/probe/` "until a re-pin carries DEF-345's fix", and l.1657 still counts 15b and 16 as "two more files of the `probe` entry". Both are stale after step 7's move to `refused/`. §8 names the places that move but not the figures. V1's figures: 0.0.2's `probe` goes 12 to 13 (`:382`) and `probe-refused` 8 to 9 (`:383`).
+  - **L2, the census plant:** `tools/census.py` `compare()` (unchanged since `fe58dc6`) fails only on an unlisted hit, a listed line with no hit, a subject change, or class `S`, so a move among A, D and N passes by design. Classes are the hand reader's judgment. **That part is the brief's mis-specified plant** (`BRIEF_v1.tmpl.md`, `_531`'s), not a defect of R1's plan. The plan's own census text claims no class check.
+- **Stopped,** under "a FAIL anywhere": nothing is fixed forward and nothing else is dispatched. The finding, options and a recommendation go to `top_19`.
+- **The room:** Team `weekly_all` 32 % at 2026-12-18T01:29:43-05:00 (the newest row); context 44 % (this seat's `CONFIG/context/` file); 0 compactions.
