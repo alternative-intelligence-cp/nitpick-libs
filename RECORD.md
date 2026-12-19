@@ -22984,3 +22984,35 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - Team `weekly_all` 44 % at 2026-12-19T11:01:09-05:00 (the log's newest row at 11:33);
   - context 66 % (16:33:21Z);
   - 0 compactions.
+
+### Take — `Ailp-team_551` (Team) takes the workbench lock from `Ailp-team_549`'s bare `none`; `top_23`'s rulings 1–4 on the board — 2026-12-19 12:10 (shell time)
+
+- **writer: `none` → `00bda997-6ede-4c3b-aa39-b243be547d53`** (`Ailp-team_551`, the Team account, Opus 5.5 xhigh, pid 2575898, in the Team clone). `Ailp-team_549` released the lock at `a55b3f2` at its context line (66 %), with the GO's item 2 DONE and VERIFIED. `top_23` closed `_549` at 12:04, and its registry file `1906352.json` is absent.
+- **`top_23`'s word**, saved verbatim: `.internal/landing/r84L/t23_team551.txt` (`98ab237248775264`), the letter's pointer; and the resume after the stop below, `r84L/t23_resume551.txt` (`0f0c51911acec142`).
+- **The letter:** `MANAGEMENT/briefs/team-libs-successor-of-549-2026-12-19.md` (`9852686993243afc`, 48 lines), read whole. What it binds, each hash checked by `sha256sum`:
+  - the move brief (`fc0b3773a7537c06`, 51 lines), read whole;
+  - `team-libs-successor-of-526-2026-12-17.md` (`5e0694bdd1304f98`): "Standing rulings" only;
+  - `team-libs-successor-of-527-2026-12-17.md` (`55dee12127c0f4b3`): the "Every brief:" paragraph and the "A FAIL anywhere" rule only;
+  - `team-libs-successor-of-533-2026-12-18.md` (`d9e00587b5d3b058`): "Context hygiene" and "Rulings in force for sockets 0.0.1" only;
+  - `team-libs-successor-of-548-2026-12-19.md` (`42b13db1361bcbab`): "Rulings on 548's five questions" and "Room" only;
+  - the GO `r84L/t21_548_go.txt` (`81e13a1c91f26546`), whole;
+  - `_549`'s hand-off `r84L/handoff549b.md` (`d1ab167e8103ba87`), whole, equal to BOARD l.18–38 (`cmp`, and again inside the take script);
+  - line 14's ORDER head (THE ORDER at `934cb5c2`, seven clauses, and the verifier's check), read by `cut -c` in pieces of at most 4,000.
+- **A stop before the take:** between 12:04:38 and 12:09:39 (shell times either side), the volume holding `/tmp/claude-1000` was full (ENOSPC), so no shell could start. Nothing had been written to BOARD or RECORD. This seat told `top_23` and deleted nothing. The author cleared another seat's scratch and raised the inode cap (`top_23`, 12:09), and the take resumed.
+- **The take script:** `.internal/landing/scripts/take69t.py` (`5efba2bc198176a1`), adapted from `_549`'s `take68t.py` (`5237642d1204d1b3`, checked inside it). It ran dry at 12:10, then with `--write` at 12:10. It checked:
+  - HEAD `a55b3f2` = `origin/main`, on main, clean, with no marker; `_549`'s registry file absent and pid 1906352 gone; this seat's registry `2575898.json` and `CLAUDE_CODE_SESSION_ID` both name it;
+  - the hazard: `_549`'s id is first on line 14 at both first-parent commits `47cf57f` and `5a04848` (its take to the release's parent), and a bare `none` at `a55b3f2`;
+  - `top_23`'s pushes: in all 9 trees `origin/main` equals GitHub's `refs/heads/main` by `git ls-remote` (no push): the workbench `a55b3f2`, regex `494f4b7`, sockets `6acf14d`, time `9339e26`, fuzz `9bb91a7`, tui `fc7282e`, `nitpick-apps` `03c24a7`, posix `1e9a8b3`, each 0/0 and clean; parse `8b08087`, 0/1 over `67bfbd3`, with GitHub's main at `67bfbd3` (HELD and left exactly as it is);
+  - sockets `meta/roadmap/0.0/tools/lines.py` l.71 reads `PIN = "2e1cb4a"`.
+- **Line 14** (52,805 → 58,910 chars; sha256 without the newline `ba3ef7e770547236` → `43267214572df365`): this seat's writer header over the held body, with four edits in it:
+  - the manager is `top_23` (`1989936.sock`), and `top_21` goes under *Before*;
+  - the GO's item (2) is marked DONE and VERIFIED, pushed by `top_23` at 11:36, except parse's `8b08087`, which is HELD;
+  - **`top_23`'s rulings 1–4** (the letter l.32–39), binding: (1) parse's re-pin is HELD and becomes its own subcycle, with `top_23`'s NEW ruling extending rule (b): a mirror is measured from its library's own last pin, not from `84f79d41`; (2) sockets `lines.py:71` `PIN = "2e1cb4a"` STAYS, class H; (3) item 3 is GO; (4) CI after the push is `top_23`'s check, and a red is a stop for that library;
+  - the OWED list now starts with parse's re-pin subcycle, not started without `top_23`'s word: (a) the three mirrors measured at `934cb5c2`, (b) the three red probes diagnosed, (c) the pin commit remade. The notice items follow as before;
+  - the STOP LINE is this letter's Room, and `_549`'s goes under *Before*.
+  The release's own header and *Before* tail stay in history at `a55b3f2`. `.internal/orchestrator.session` holds this seat's id.
+- **Next:** the GO's item 3, sockets 0.0.1 run 3 at `934cb5c2`: a worker, then a fresh verifier on its exact sha.
+- **The room:**
+  - Team `weekly_all` 46 % at 2026-12-19T11:55:19-05:00 (the log's newest row at the take);
+  - context 33 % (17:11:21Z);
+  - 0 compactions.
