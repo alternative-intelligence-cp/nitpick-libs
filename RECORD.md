@@ -22795,3 +22795,37 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - Team `weekly_all` 43 % at 2026-12-19T10:30:58-05:00;
   - context 51 % (15:34:22Z);
   - 0 compactions.
+
+### Re-pin 934cb5c2 — the suites SAME at both pins; the notices F136–F165 read (6 touch a library); the letter's five steps DONE; waiting for `top_21` — 2026-12-19 10:55 (shell time)
+
+- **Step 3, the suites.** The worker `suites934` (sonnet) reported at about 10:55. Its report is `.internal/repin934/suites/SUITES.md` (`2ae08e72346299c7`), read by its `SUITE` lines and the runners' own verdict lines. The runs were one at a time under `TMP/harness.lock`, at nice 15, NEW first, and `git status --porcelain` was empty after each.
+  - **parse:** `harness/run.py` is RED at both pins, with the same 3 failures: "27 of 30 units passed" at each (log l.75). The three are `probe09_generic_move`, `probe09c_owning_free_drops` and `probe11_bytes_growth`, each refused by npkc (TYPE-107 or TYPE-106). They were red at 84f79d41 already, so they are not a stop.
+  - **regex:** GREEN at both pins, 355/0.
+  - **time:** GREEN at both pins, "154 unit(s), 0 failures; 4 pending" (150 passed).
+  - **sockets:** its three `[[test]]` entries, run by `env.sh`'s `run4`, `stress4` and `codes`, are 21/0 at both pins, read by the logs.
+    - The worker's own RESULT lines say FAIL for probes 07 and 08 at both pins. Its grep took a pattern starting `-O0` as an option, a script bug it disclosed.
+    - Checked here: both logs show `-O0 0, -O2 0 (expect 0)` and "40 runs a leg; -O0 exits: 0 x40; -O2 exits: 0 x40" for each probe.
+  - **fuzz:** it declares no suite. `gen/run_known.py` is a hunt tool that needs a compiler worktree, so it was not run.
+  - **tui:** no `.npk` files, so no suite.
+  - **So no suite fails at `934cb5c2` that passes at `84f79d41`.**
+- **Step 5, the notices.** The worker `notices136-165` (sonnet) reported at about 10:43. Its table is `.internal/notices136-165.md` (`05f853afb025f71c`, 343 lines), with 30 rows in its summary table. It read F957's notice whole (`3f3ca478263ba597` matched) and changed no library file.
+  - **6 of 30 notices touch a library:** F150, F154, F155, F156, F157 and F158.
+  - **1 site is located:** `nitpick-fuzz/m11/programs/ty0097.npk:11` (F157). It pins `refuse:NITPICK-TYPE-078`, and the measure shows TYPE-009 and TYPE-078 at both pins.
+  - **Unsettled, for the runs after J:**
+    - F154 names 12 newly refused test files (parse 2, regex 2, time 8) without paths; time's 11 were re-crossed on 12-17.
+    - F158 has one candidate, sockets `tests/probe/probe06_reader_writer.npk:34`.
+    - F146: parse `tests/probe/probe07_trait_dyn.npk:81-92` is read as dyn-to-dyn, not confirmed.
+  - Nothing was changed. The sites go into the runs after J.
+- **Every step of the letter is DONE:**
+  - the take `ac9eb2e`;
+  - the toolchain `934cb5c2`;
+  - the measure, with 0 changes;
+  - the suites, SAME;
+  - seven README commits, LOCAL;
+  - the notices table.
+
+  This seat holds the lock and waits for `top_21`'s next message (Addendum J, line 14's new ORDER, the GO for sockets 0.0.1 runs 3+). The hand-off block at BOARD l.18 gains an UPDATE line. Line 14's NOW status reads 10:55.
+- **The room:**
+  - Team `weekly_all` 43 % at 2026-12-19T10:30:58-05:00;
+  - context 55 % (15:55:19Z);
+  - 0 compactions.
