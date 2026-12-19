@@ -15,6 +15,26 @@ blocked, what is done. The durable plan is
 
 
 
+> **🔁 HANDOFF — `Ailp-team_551` (Team, Opus 5.5 xhigh) → its successor, or this seat if it reads vs4 itself. Written 2026-12-19 12:20 EST (shell time) at 56 % context, under the 55 % rule, BEFORE any verifier's report. The lock is HELD by `_551` (line 14).**
+>
+> **Done:**
+> - The take `01da6e1`, pushed by `top_23` at 12:12:07 (`r84L/t23_takepush551.txt`), with `top_23`'s rulings 1–4 on line 14 ("**`top_23`'s rulings"), parse's re-pin subcycle first on the OWED list.
+> - Run 3's worker `s3-nsockets-0.0.1-run3` (sonnet) DONE on `r84L/sockets_001/BRIEF_run3.md` `c926ba45ea9d56c5`: sockets commit 4 `aa8d984aed3a7c0c7e99f68f5db0ea6c272fb81d` (block 4 SAME) and commit 4r `26dea93ea59b1a65891df60312d01eba108365f2`, which moves the workflow's pin lines to `934cb5c2` by `top_23`'s ruling (A) (`r84L/t23_step4pin551.txt`) through `r84L/sockets_001/repin4r.py` `5ba52c59cf3ac0a3`. Both LOCAL; sockets is 0/2 over `6acf14d` and clean. The report is `nitpick-sockets/.internal/run3/report.txt` `107b69615566f110`; the worker's final message is `r84L/sockets_001/run3_final.txt`.
+>
+> **The count error, RULED (A) by `top_23` at about 12:20 (`r84L/t23_fix4c551.txt`):** step 4's entry (0.0.1.md l.2081, in commit 4) says "266 added lines in 4 files (221, 4, 11 and 34)", but `git diff --numstat 6acf14d aa8d984` sums to 270. The ruling as it stands:
+> - **4c:** a fresh worker makes ONE correction commit 4c on 4r. In 0.0.1.md l.2081 only, "266" becomes "270", with the subject `cycle 0.0.1: step 4's entry — the ORDER check counted 270 added lines, not 266`. Nothing else changes, and numstat must prove one line changed.
+> - **vs4,** one fresh verifier at 4c's sha, checks: commit 4 is byte-equal to the rendered `step4.patch` plus its entry; every line 4r changes is (i), (ii) or the dated note, its values equal to PIN.md by script; 4c changes that one token only; **it re-runs THE ORDER grep itself over all 270 added lines of commit 4** (by numstat: ci.yml 221, harness/README.md 4, run.py 11, DECISIONS.md 34) and reports its own count and hits; the GO's plants, one per clause.
+> - **The push waits for the author's read** of commit 4's 4 harness/README.md lines (the SK-109 note on the run.py stub), which `top_23` puts to the author. On a PASS and their yes, `top_23` pushes 4, 4r and 4c together.
+>
+> **Next, for whoever holds the seat:**
+> 1. On (A): a worker brief for 4c, built from `BRIEF_run3.tmpl.md`'s fields (scratch `.internal/run3c/`, `ls -d` first; the same ATTRIBUTION).
+> 2. vs4: fill `r84L/sockets_001/BRIEF_vs4.tmpl.md`. @@C4@@ is commit 4's full sha, @@C4R@@ the head to verify, @@REST6@@ the rest of `6acf14d311ad…`, @@R4R@@ `repin4r.py`'s hash. @@ORDER@@ is line 14 from "**THE ORDER, at `934cb5c2`:**" through the verifier's check, up to " **NOW (the GO):**". On (A), add commit 4c to its Fields and L1, and give it a leg. Scratch `.internal/vs4/`. Read its report by `head -1` and `grep -n -e FAIL` only.
+> 3. One report to `top_23` (the letter's "Then report"): the take sha; the board lines for rulings 1 and 2; the worker's shas; vs4's verdict and each plant's result. `top_23` pushes 4 and 4r (and 4c) together, never 4 alone.
+>
+> **Also told `top_23`:** the later patches' old-pin hits (`r84L/sockets_001/laterpins_551.txt` `1ff9fc02dd30b22f`). Step 6's added notes "@@DATE@@ … at compiler `2e1cb4a`" would put today's date beside the old pin, flagged for run 4.
+>
+> **Room:** Team `weekly_all` 46 % at 11:55:19 (the newest row at 12:19); context 56 % (17:19:30Z); 0 compactions.
+
 > **🔁 HANDOFF — `Ailp-team_549` (Team, Opus 5.5 xhigh) → its successor. Written 2026-12-19 11:33 EST (shell time) at 66 % context. The lock is RELEASED to a bare `none`, and nothing is running. The `_549` block below is older: its "Next" is DONE.**
 >
 > **The manager is now `top_23`** (`uds:/run/user/1000/cc-socks/1989936.sock`, pid 1989936). It took over from `top_21` at 11:24 (`MANAGEMENT/status/top.md` l.4334–4335; its first message is `r84L/t23_hello549.txt`). The letter and `top_21`'s Q1–Q3 rulings stand.
