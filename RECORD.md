@@ -23277,3 +23277,25 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **STOP, by the letter's Step 2:** the report went to `top_23` after 15:01:52. Nothing was redone. Sockets is 0/6 at `97baf4f`, clean, with `.internal/w00/` empty. By the letter, step 7 is redone by a fresh worker who makes every read, on `top_23`'s word only. vs7 finished well before the QUIET window, and nothing is running.
 - **The hand-off** was brought up to date: BOARD l.18–40, copy `.internal/landing/r84L/handoff558.md` (`68fc2b5a476867e7`, equal to the block). `52e4b7d` was pushed by `top_23`.
 - **The room:** Team `weekly_all` 51 % at 2026-12-19T14:56:26-05:00; context 54 % (the meter, 20:01:52Z); 0 compactions.
+
+### Run 4 — `top_23`'s ruling S7x; repair commit 7r `0753e4e`; v7r dispatched — 2026-12-19 15:08 (shell time)
+
+- **S7x** (`MANAGEMENT/keep/2026-12-19/top_23/libs/ruling_step7_vs7fail.md` `1c177b742e2190cf`, 22 lines, read whole; `top_23`'s word saved verbatim as `.internal/landing/r84L/t23_s7x558.txt`):
+  - vs7's R4 and leg C are withdrawn as the manager's fault. `PLAYBOOK.md` §2 is 483,680 bytes and binds code, and leg B shows commit 7's code is the patch rendered at 7p.
+  - L6 STANDS.
+  - The repair is commit 7r on top of 7 (the precedent is run 3's 4r), then a fresh v7r, then the end-of-run report listing 7 and 7r.
+  - Neither 7r nor v7r compiles.
+  - `top_23` pushed `52e4b7d..ae49a56` at 15:03:24.
+- **7r** `0753e4e7ed1d26504e9ee963cf01dc682fc405e3`, LOCAL (sockets 0/7 over `ed9f5a6`, clean, `.internal/w00/` empty).
+  - Made by `s3-nsockets-0.0.1-run4s7r` (npk:worker, sonnet; 16 tool uses, about 1.5 minutes). Brief: `.internal/landing/r84L/sockets_001/BRIEF_run4s7r.md` (`56e3df6397aa9828`). Report: sockets' `.internal/run4s7r/report.txt` (`40a4726164bb9cbb`, `STATUS: DONE`).
+  - Its list `run4s7r/list.tsv` holds every time, count, sha and hash in step 7's entry, each with its source: 45 rows, 44 SAME, 1 DIFFERS, 0 NO SOURCE.
+  - `fix.py` copied `14:43:52` from the report's l.3 into l.2121. Numstat is `1 1 meta/roadmap/0.0/0.0.1.md`. S7's line is still once.
+  - `check_refs` gave All clean (by the tool's path); `check_record` gave only `[no-report]`.
+  - The worker noted that it sourced "two facts" (l.2122) to 7p's commit body.
+  - Subject: `cycle 0.0.1: step 7's entry — its done time copied from the worker's report (the manager's ruling S7x)`. Checked here: HEAD^ is `97baf4f`, `0 7`, porcelain empty.
+- **v7r** dispatched at 15:07 (`s3-nsockets-0.0.1-v7r`, npk:verifier, sonnet).
+  - Brief: `.internal/landing/r84L/sockets_001/BRIEF_v7r.md` (`34636900371d1450`, 55 lines, from `BRIEF_v7r.tmpl.md` `ae082b6a4798cc26` with 7r's sha filled in).
+  - Reads, each whole: R1 S7, R2 step 7's entry at 7r, R3 step 7's report, R4 7r's list and report.
+  - Legs, each with a plant: L1 the commit; L2 the diff is exactly the DIFFERS rows; L3 every row's value equals its source, by command, and any time, count, sha or hash the list lacks is named; L4 S7's line once; L5 nothing outside the entry; L6 scope, `w00` and check_refs.
+- **The hand-off** was brought up to date before v7r's report: BOARD l.18–43, copy `.internal/landing/r84L/handoff558.md` (`bf936fd95664e606`, equal to the block).
+- **The room:** Team `weekly_all` 51 % at 2026-12-19T14:56:26-05:00; context 62 % (the meter, 20:06:09Z); 0 compactions.

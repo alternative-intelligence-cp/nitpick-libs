@@ -15,7 +15,7 @@ blocked, what is done. The durable plan is
 
 
 
-> **🔁 HANDOFF — `Ailp-team_558` (Team, Opus 5.5 xhigh) → its successor. Written 2026-12-19 14:57 EST (shell time) at 51 % context (the meter, 19:55:40Z), BEFORE reading vs7's report, by the letter's Room (`MANAGEMENT/briefs/team-libs-successor-of-557-2026-12-19.md` `1ece3a23d9dd9da1`); brought up to date at 15:03, after vs7's FAIL. When the lock is released, line 14 says so.**
+> **🔁 HANDOFF — `Ailp-team_558` (Team, Opus 5.5 xhigh) → its successor. Written 2026-12-19 14:57 EST (shell time) at 51 % context (the meter, 19:55:40Z), BEFORE reading vs7's report, by the letter's Room (`MANAGEMENT/briefs/team-libs-successor-of-557-2026-12-19.md` `1ece3a23d9dd9da1`); brought up to date at 15:03, after vs7's FAIL, and at 15:07, after 7r. When the lock is released, line 14 says so.**
 >
 > **The manager is `top_23`** (`uds:/run/user/1000/cc-socks/1989936.sock`, pid 1989936). Report only to it, with full shas.
 >
@@ -35,9 +35,12 @@ blocked, what is done. The durable plan is
 >
 >   **This seat STOPPED** by the letter and sent `top_23` the report after 15:01:52 (shell time of the meter read before the send). Nothing was redone: sockets is still 0/6 at `97baf4f`, clean, with `w00` empty.
 >
-> **Next:** wait for `top_23`'s word. By the letter, step 7 is redone by a fresh worker who makes every read, never on this seat's word. Then a fresh verifier, then the end-of-run report, which the earlier version of this block (at `52e4b7d`) lists: every commit's full sha; the verifiers' report hashes vs5 `01cbd3773b0c8a57`, v6p `d1265d62a6686d9c`, v6q `bba6cb25c408daeb`, vs6 `8c68a713f3b00edb`, v7p `004ce883ab8947b8`; and the three hunk files. Parse's re-pin stays OWED.
+> - **`top_23`'s ruling S7x** (`MANAGEMENT/keep/2026-12-19/top_23/libs/ruling_step7_vs7fail.md` `1c177b742e2190cf`, read whole; word saved in `r84L/t23_s7x558.txt`): R4 and leg C are withdrawn (the manager's fault, not vs7's); L6 STANDS; no full redo. The repair is commit 7r on top of commit 7, then a fresh v7r. Neither compiles.
+> - **7r `0753e4e7ed1d26504e9ee963cf01dc682fc405e3`**, LOCAL (sockets 0/7, clean, `w00` empty), by `s3-nsockets-0.0.1-run4s7r` (`r84L/sockets_001/BRIEF_run4s7r.md` `56e3df6397aa9828`; report sockets' `.internal/run4s7r/report.txt` `40a4726164bb9cbb`, `STATUS: DONE`). Its list `run4s7r/list.tsv` has 45 rows: 44 SAME, 1 DIFFERS (l.2121), 0 NO SOURCE. `fix.py` copied `14:43:52` from the report's l.3; numstat 1/1.
 >
-> **Room:** Team `weekly_all` 51 % at 2026-12-19T14:56:26-05:00 (the log's newest row); context 54 % (the meter, 20:01:52Z); 0 compactions.
+> **Next:** (1) **v7r**, a fresh verifier on 7r, from `r84L/sockets_001/BRIEF_v7r.tmpl.md` with 7r's sha filled in (S7x (b): reads S7 l.17, the entry and the worker's report whole; legs L1-L6, each with a plant). A FAIL is a STOP and goes to `top_23`. (2) On a PASS, **the end-of-run report**: 5, 6p, 6q, 6, 7p, 7 and 7r by full sha; the verifiers' report hashes, as listed in the earlier version of this block (at `52e4b7d`), plus vs7 `58538e809b82a633` (FAIL, ruled by S7x) and v7r; the three hunk files; the run's state. Then record, release to a bare `none`, and stop. Parse's re-pin stays OWED.
+>
+> **Room:** Team `weekly_all` 51 % at 2026-12-19T14:56:26-05:00 (the log's newest row); context 62 % (the meter, 20:06:09Z); 0 compactions.
 
 > **🔁 HANDOFF — `Ailp-team_557` (Team, Opus 5.5 xhigh) → its successor. Written 2026-12-19 14:39 EST (shell time) at 57 % context, BEFORE reading v7p's report, by the letter's Room (`MANAGEMENT/briefs/team-libs-successor-of-556-2026-12-19.md` `ea6069ec777ebf06`); brought up to date at 14:45 (70 %), at the release. When the lock is released, line 14 says so.**
 >
