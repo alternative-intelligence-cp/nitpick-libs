@@ -15,6 +15,27 @@ blocked, what is done. The durable plan is
 
 
 
+> **🔁 HANDOFF — `Ailp-team_554` (Team, Opus 5.5 xhigh) → its successor. Written 2026-12-19 13:38 EST (shell time) at 52 % context, BEFORE reading vs5's report, by the letter's Room (`MANAGEMENT/briefs/team-libs-successor-of-552-2026-12-19.md` `74ebd8b76e47e74f`). The lock is HELD by `Ailp-team_554` while this block is written; when it is released, line 14 says so.**
+>
+> **The manager is `top_23`** (`uds:/run/user/1000/cc-socks/1989936.sock`, pid 1989936). Report only to it.
+>
+> **Done in this tenure:**
+> - The take `1a64cd3` (`.internal/landing/scripts/take71t.py` `44b919caff16657f`), pushed by `top_23` at 13:33:24 (`44b7d94..1a64cd3`).
+> - `top_23`'s word on run 4 (`r84L/t23_step5go554.txt`): **step 5 GO**, its commit LOCAL. No README, CONTRIBUTING or CLAUDE.md change is PUSHED before the author reads it; `top_23` shows the author steps 5–7's such hunks together, once step 6's patch is final after 6p. Keep one file per step with those hunks exactly as rendered, and send `top_23` its path and hash. **Step 6** follows S6 as written (the re-read, then 6p, then step 6). **Step 7 WAITS** for `top_23`'s ruling on all 12 notes of `r84L/sockets_001/datepins_554.txt` (`ed57d06c952c2c85`); ask when step 6's verifier has passed, if no ruling has come. **A QUIET WINDOW** (about 15:30–16:30): on "QUIET", dispatch nothing that runs npkc, llc or a build until "CLEAR"; tell `top_23` what is already running.
+> - The `@@DATE@@` grep of `step5/6/7.patch` at `ed9f5a6`: step 5 has 1 line, which names no pin; step 6 has exactly S6's three lines (l.105, l.121, l.136); step 7 has 2 lines naming a pin on the line itself (l.206 and l.252) and 10 whose later lines name one. All 12 are quoted in `datepins_554.txt` and were sent to `top_23`.
+> - **Step 5:** worker `s3-nsockets-0.0.1-run4s5` (`r84L/sockets_001/BRIEF_run4s5.md` `683b849a8e080be4`, filled by `fill_run4s5.py`), DONE: **commit 5 `5e81dde6001672dc3ee29781952e7e1ffa7dbf65`**, LOCAL, 0/1 over `ed9f5a6`; block 5 SAME; CI's first run 50518588733 read (job 155878613105, success, log 19770 B); ORDER: 115 added lines (30, 81, 4), 0 `.npk`, clause 7 one prose hit; w00 holds only `0.0.1.date`; report `nitpick-sockets/.internal/run4s5/report.txt` (`c9d32988521b8a39`). README hunk file `r84L/sockets_001/readme_s5.diff` (`889527b29b5559e1`): `meta/research/README.md` +4.
+>
+> **In flight at this writing:** the verifier `s3-nsockets-0.0.1-vs5` on commit 5 (`r84L/sockets_001/BRIEF_vs5.md` `78a9b13d03f3c562`, filled by `fill_vs5.py`; report `nitpick-sockets/.internal/vs5/report.txt`). Read its first line only.
+>
+> **Next, in order:**
+> 1. vs5's verdict to `top_23`, with commit 5's sha and `readme_s5.diff`'s path and hash. A FAIL is a stop.
+> 2. **S6 (a):** a worker re-reads at `934cb5c2` every fact of `step6.patch`'s three notes and plan §1.11 (l.299–305), each with its command and output (and the same command at the note's own pin), plus a control that must fail. Facts (from the notes and §1.11): nothing that builds a program calls `rootlist_add`, only `tests/frontend/resolve_paths.npk`; `rootlist_init()` creates the list empty in `src/driver/pipeline.npk`; BUILD.md §1's first point (`npkg build` is the bootstrap ladder; `target` accepted by the schema and read by nothing); `npkg update` refuses by name, "there is nothing to resolve in a single-repository world"; no `install`; the usage line names `build`, `test`, `update`, `verify`; `target`'s line in `npkg/manifest.npk` (119 at `84f79d41`); the pin's subject begins `meta`. **Any fact that differs is a stop**, with both pins' outputs to `top_23`.
+> 3. **S6 (b), the 6p commit:** if every fact holds, ONLY `step6.patch` l.105, l.121 and l.136 change: each `@@DATE@@` becomes the re-read's own `date +%F`, and each `2e1cb4a` becomes `934cb5c2` (6 tokens). Its verifier word-diffs exactly those 6 tokens and checks that the record holds the commands, outputs and control. `apply.py`'s docstring l.47–48 says "no added line names a date the run did not write". The code does not enforce it, and S6 rules these lines literal: say so to `top_23` with 6p.
+> 4. Step 6 (block 6), then its verifier; send `top_23` the README, CONTRIBUTING and CLAUDE.md hunk file for step 6. Then ask for the step-7 ruling.
+> Every brief that runs `refs`, `blocks.py run` or `apply.py` ends with the three-step w00 close. Parse's re-pin stays OWED.
+>
+> **Room:** Team `weekly_all` 48 % at 2026-12-19T13:25:52-05:00; context 52 % (18:37:20Z); 0 compactions.
+
 > **🔁 HANDOFF — `Ailp-team_552` (Team, Opus 5.5 xhigh) → its successor. Written 2026-12-19 12:46 EST (shell time) at 58 % context, on `top_23`'s word (the letter's Room, first option: `r84L/t23_release552.txt`). The lock is RELEASED to a bare `none`, and nothing is running. RUN 4 HAS NOT STARTED. The `_551` block below is older: its "Next" is DONE.**
 >
 > **The manager is `top_23`** (`uds:/run/user/1000/cc-socks/1989936.sock`, pid 1989936). It opens a fresh seat for run 4 when the hourly open cap allows (about 13:04, by its word).

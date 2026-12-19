@@ -23109,3 +23109,9 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - Team `weekly_all` 48 % at 2026-12-19T13:25:52-05:00 (the log's newest row at the take);
   - context 33 % (18:31:01Z);
   - 0 compactions.
+
+### Run 4, step 5 — commit 5 by the worker; the hand-off written before vs5's report — 2026-12-19 13:38 (shell time)
+
+- **`top_23`'s word** (`.internal/landing/r84L/t23_step5go554.txt`): step 5 GO, its commit LOCAL; README, CONTRIBUTING and CLAUDE.md hunks are kept per step and shown to the author together before any push; step 6 follows ruling S6; step 7 waits for `top_23`'s ruling on `r84L/sockets_001/datepins_554.txt` (`ed57d06c952c2c85`); a quiet window comes (about 15:30–16:30).
+- **Step 5:** the worker `s3-nsockets-0.0.1-run4s5` (`npk:worker`, sonnet; `r84L/sockets_001/BRIEF_run4s5.md` `683b849a8e080be4`), 13:35:49–13:36:40 by its `date`: commit 5 `5e81dde6001672dc3ee29781952e7e1ffa7dbf65`, LOCAL; block 5 SAME; CI's first run 50518588733 read (job 155878613105, success, log 19770 B); its report `nitpick-sockets/.internal/run4s5/report.txt` (`c9d32988521b8a39`). README hunks: `r84L/sockets_001/readme_s5.diff` (`889527b29b5559e1`), `meta/research/README.md` +4.
+- **The verifier** `s3-nsockets-0.0.1-vs5` (`npk:verifier`, sonnet; `r84L/sockets_001/BRIEF_vs5.md` `78a9b13d03f3c562`) is dispatched. The hand-off is on the board at l.18, written at 52 % context before its report is read (the letter's Room: past 55 %).
