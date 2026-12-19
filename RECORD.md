@@ -22731,3 +22731,67 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
     `_535`'s line goes under *Before*.
 
   `.internal/orchestrator.session` holds this seat's id.
+
+### Re-pin 934cb5c2 — the toolchain pinned; the measure 0 changes (control caught); seven README commits LOCAL; sockets pushed by `top_21`; suites and the notices read RUNNING; hand-off on the board — 2026-12-19 10:36 (shell time)
+
+- **`top_21`'s later words**, saved verbatim: `.internal/landing/r84L/t21_548_later.txt`.
+  - [3] The take `ac9eb2e` is pushed.
+  - [4] The author answered "sockets README approved. library warning text approved". **Sockets is PUSHED:** `3685fe5..d7a5b95`, origin/main `d7a5b958017755ac23cf120a5edd51b6a40195f1`, sockets 0/0.
+  - [4] The umbrella's README is now a commit on WT main, not a patch file.
+- **Step 2, the toolchain:** `.internal/toolchain/934cb5c2/`, made where `test ! -e` held.
+  - **The copies:** `npkc` and `npkrt.o` were copied by `cat` from the compiler clone's `build/` (`chmod 755 npkc`), and each is `cmp`-identical to the source.
+  - **Full digests by `sha256sum -c`, OK:**
+    - `npkc`: 15,421,928 B, `af5cf967d55a0957951d0f4d9bb209152213439a220888bc297feb1a3dccc06f`;
+    - `npkrt.o`: 73,104 B, `9720172130fe5f21658a1e835e14b9dfa24f710fb876ffce76e91e43ea97ff13`, the same as `84f79d41`'s.
+  - **The control:** both figures one digit off are each FAILED (rc 1).
+  - **The source check, in `84f79d41/PIN.md`'s form:**
+    - the compiler clone is clean at `934cb5c2` on main, and main = HEAD;
+    - npkc's mtime (09:16:16) is 1,706 s older than `934cb5c2`'s commit (09:44:42), so its source is F957's record `0bfca0e5` (an ancestor);
+    - `git diff --name-only 0bfca0e5 934cb5c2` lists 6 files, `CLAUDE.md` and five under `meta/`.
+  - **LLVM** is 20.1.8 (`nitpick.toml` l.46 at `934cb5c2`; `llc --version`).
+  - **`PIN.md`** (`007e9c49aa5a3ac6`) carries the emission row from F957's notice l.13: `npkc.ll` `cf5b4dc7…`, 40,594,888 B, by the BUILD road, not measured here. `SHA256SUMS` is `e6029ea1e31d1008`.
+- **Step 3, the measure, `84f79d41` → `934cb5c2`:** `.internal/repin934/run.sh` (`a57e794cdfa8d125`) and `one.sh` (`ef5a113dd3fe2c40`), in the form of `management_165`'s `repin_one.sh`.
+  - **The files:** every tracked `.npk` file of the six libraries at each repo's HEAD, compiled in a `git archive` copy: fuzz 2,848, parse 39, regex 192, sockets 31, time 171 and tui 0. That makes 3,281.
+  - **The run:** 8 jobs at nice 15, 10:30:36 to 10:34:08, xargs rc 0, an empty stderr log, and only rc 0/0 and 1/1 (no timeout).
+  - **Classes** (`verdicts.txt` `ecdfdc5efbd7beba`, `rows.tsv` `bdc47cf1909da7e5`), per library as OK-BOTH / BOTH-REFUSED-SAME, with every other class 0:
+
+    | library | OK-BOTH | BOTH-REFUSED-SAME |
+    |---|---|---|
+    | fuzz | 1,735 | 1,113 |
+    | parse | 25 | 14 |
+    | regex | 158 | 34 |
+    | sockets | 23 | 8 |
+    | time | 119 | 52 |
+    | total | 2,060 | 1,221 |
+
+  - **Totals:** 0 NEW-REFUSED, 0 NEW-ACCEPTED and 0 BOTH-REFUSED-DIFF. All 3,281 have a byte-equal stderr (ERR-SAME).
+  - **The control**, through the same `one.sh` (`ctl_row.tsv` `46d3a7197e1434f0`): regex's `src/core/bytes.npk` at `14817a1`, `2e1cb4a` → `84f79d41`, is NEW-REFUSED with exactly two reports, `NITPICK-TYPE-106` at 195:5 and 204:5. By hand, `934cb5c2` gives the same two.
+  - Compared with 12-15's 4,291 files: the copy now holds only tracked files and includes no `tools/` or control files, and fuzz has 2,848 `.npk` files on disk, all tracked.
+- **Step 3, the suites: RUNNING.**
+  - **The worker:** `suites934` (general-purpose, sonnet), dispatched at 10:35 on `.internal/repin934/BRIEF_suites.md` (`5f10c2b822b729fb`).
+  - **What it runs:** each library's suites at NEW, then OLD, one harness at a time under `/home/randy/Team/TMP/harness.lock`.
+    - parse, regex and time: `harness/run.py` with `NPKC` and `NPKRT`;
+    - sockets: its three `[[test]]` entries, by `env.sh`'s `run4` and `codes`;
+    - fuzz: a suite only if it declares one.
+  - **Its report:** `.internal/repin934/suites/SUITES.md`.
+- **Step 4, the warning: seven LOCAL commits**, "README: the experimental warning, as the compiler's", made by `.internal/repin934/readme_warn.py`.
+  - **The text:** `libs-readme-warning-2026-12-19.md`, `0ee8432c74a9dd4d`, which the author approved. BLOCK-LIB is 13 lines (`a8ab845087812f85`) and BLOCK-UMBRELLA 13 lines (`42ef73224a08cda4`).
+  - **Placement:** each block goes after the title line, with one blank line before it. The README's own blank line 2 becomes the blank line after it.
+  - **Each commit was checked** as 1 file, `--numstat` 14 added and 0 deleted, with its inserted lines `cmp`-equal to the block.
+  - **The commits:**
+    - fuzz `9bb91a7f98e3b968e6efa972e7cec829eed7b62e` on `9b91dd5`;
+    - parse `67bfbd3e550347b0773413b187945c7d367995b0` on `a0765ca`;
+    - regex `6627f96db4e2fb68d0c47b353b2530fb569da436` on `a23533d`;
+    - sockets `b82b7ce99d3be3561799e172d1e9e15260d9e3ba` on `d7a5b95`;
+    - time `41af7afc5cadc259ce591ae8f7db3d1dec0a7921` on `5e7ef10`;
+    - tui `fc7282e8b105278244855888f05b7272de29a423` on `e5439ee`;
+    - the umbrella `cd630663b067e7cc6ec0e9c76e6721cf1d21e043` on WT main, on `ac9eb2e`.
+  - **State:** each repo is 0/1 and clean, and nothing is pushed. The library commits are made on the brief's step 4, `top_21`'s word.
+- **Step 5: RUNNING.**
+  - **The worker:** `notices136-165` (general-purpose, sonnet), dispatched at 10:32 on `.internal/repin934/BRIEF_notices.md` (`2269f14310b8da63`).
+  - **Its output:** `.internal/notices136-165.md`. Its scratch is `.internal/notices_scratch/`.
+- **The hand-off** is on the board at l.18–36 (its copy is `r84L/handoff548.md` `2ab3e979e8dc4ba7`), written at 51 % context before any worker's report was read. Line 14's NOW gains a 10:36 status (47,471 chars, `f0cc41193aa4f431`).
+- **The room:**
+  - Team `weekly_all` 43 % at 2026-12-19T10:30:58-05:00;
+  - context 51 % (15:34:22Z);
+  - 0 compactions.
