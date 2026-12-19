@@ -23061,3 +23061,17 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - Team `weekly_all` 47 % at 2026-12-19T12:25:30-05:00 (the log's newest row at the take);
   - context 42 % (17:32:00Z);
   - 0 compactions.
+
+### Sockets 0.0.1 run 3 — the `w00` leftovers removed; vs4b PASS at `ed9f5a6` — 2026-12-19 12:38 (shell time)
+
+- **The take `be5f78e`** was pushed by `top_23` at 12:33:16 (`r84L/t23_takepush552.txt`).
+- **The removal**, done by this seat by two commands (the letter allows one worker or two commands). Before, at 12:33:08, `ls -la nitpick-sockets/.internal/w00/` listed `0.0.1.date` (11 B, 12-18 04:49), `refs.out` (116 B, 12-19 12:21) and `tmp/` (12:21). `tmp/` was empty (`find -mindepth 1`: 0), and `git check-ignore` matched `.gitignore:39:.internal`. Then `rm -v …/w00/refs.out` and `rmdir -v …/w00/tmp`, each by its literal path. After, at 12:33:17, `ls -a` printed `. .. 0.0.1.date` only. Sockets stayed at `ed9f5a6`, 0/3, clean, and `.internal/vs4b` did not exist.
+- **The brief:** `r84L/sockets_001/BRIEF_vs4b.md` (`970a73bcd549a6db`, 86 lines), made by `make_vs4b.py` from `BRIEF_vs4.md` (`7b31766e13613a8d`, checked inside it). It renamed 18 scratch paths (`.internal/vs4` to `.internal/vs4b`) on 13 lines, and line 1 names `s3-nsockets-0.0.1-vs4b` and its dispatcher. Everything else is unchanged and asserted so: L10's fixture subfolder `vs4/`, the clone branches `vs4-base` and `vs4-head`, and every leg and plant. Its ORDER paragraph (l.48) is word for word in line 14.
+- **vs4b** (`s3-nsockets-0.0.1-vs4b`, `npk:verifier`, sonnet, fresh) was dispatched at 12:34:37 and reported by 12:37:51.
+  - The verdict: `VERIFY nitpick-sockets 0.0.1 run 3 at ed9f5a6 PASS`.
+  - Legs: L1, L2 (`SAME 4`, staged = commit 4 byte for byte), L3 (13 lines, none NONE), L3c, L4 (270 lines read, 0 `.npk`, clauses 1, 2 and 7 0 hits), L5, L6, L7 (`w00` = `. .. 0.0.1.date`), L8 and L10, each PASS. Every plant was caught, L4's seven among them, clauses 3 to 6 by reading.
+  - The report: `nitpick-sockets/.internal/vs4b/report.txt`, copied to `r84L/sockets_001/vs4b_report.txt` (`57ac6d611ddc6bd2`). It was read by its first line and `grep -e FAIL` only: 4 hits, all plant results.
+  - This seat re-ran L10's `find` (pruning `.internal/vs4b`, `-newer` its `start.stamp`): 0 lines.
+- **Line 14:** the RUN 3 clause gets its DONE note (`.internal/landing/scripts/vs4b_done552.py`).
+- **Next:** `top_23` pushes 4, 4r and 4c together and checks sockets' first CI run. Run 4 waits for `top_23`'s word.
+- **The room:** Team `weekly_all` 47 % at 2026-12-19T12:25:30-05:00 (the log's newest row at 12:38); context 49 % (17:38:32Z); 0 compactions.
