@@ -22691,3 +22691,43 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - `top_19`'s rulings filed: the verdict per step, the scope leg L9, `simd<` and clause 4's field-following read, and the `guard_domains.py` later item.
 
   Every brief and script is in `r84L/sockets_001/` and `.internal/landing/scripts/`, with its hash in this record.
+
+### Take — `Ailp-team_548` (Team) takes the workbench lock from `Ailp-team_535`'s bare `none` — 2026-12-19 10:27 (shell time)
+
+- **writer: `none` → `5dd24436-cad0-4cad-bcb3-f910719a9647`** (`Ailp-team_548`, the Team account, Opus 5.5 xhigh, pid 746262, in the Team clone). `Ailp-team_535` released the lock at `ab3023a` at its context line, with sockets 0.0.1 run 2 DONE and VERIFIED (vs3 PASS); its registry `~/.claude-team/sessions/2926591.json` is absent (existence only) and pid 2926591 is gone.
+- **`top_21`'s word**, saved verbatim: `.internal/landing/r84L/t21_team548.txt` (`0b28bcb1a4d8448e`): the letter's pointer, and its answer to this seat's step-0 line. The letter said line 14 holds rules 179 to 181 as clauses 6 to 9, but `grep` finds no "rule 179/180/181" in BOARD.md. `top_21` then ruled that rules 179 and 180 have LIFTED at `934cb5c2` (held brief l.2988–2990), and that only rule 181 goes in, word for word from libs-44 l.2956, because DEF-963 is OPEN on the landed build (l.2991).
+- **The brief:** `MANAGEMENT/briefs/team-libs-successor-of-535-2026-12-19.md` (`1b6f0fea6b7f1d01`, 70 lines), read whole. Its rules, each hash checked by `sha256sum`:
+  - the move brief (`fc0b3773a7537c06`, 51 lines), read whole;
+  - `team-libs-successor-of-526-2026-12-17.md` (`5e0694bdd1304f98`): "Standing rulings" only;
+  - `team-libs-successor-of-527-2026-12-17.md` (`55dee12127c0f4b3`): the "Every brief:" paragraph and the "A FAIL anywhere" rule only;
+  - `team-libs-successor-of-533-2026-12-18.md` (`d9e00587b5d3b058`): "Context hygiene" and "Rulings in force for sockets 0.0.1" only;
+  - libs-44 (`2687a4a25a0b0931`): l.2934–2970 only.
+- **The id, two values agreeing:** `CLAUDE_CODE_SESSION_ID`, and the registry `~/.claude-team/sessions/746262.json` (pid 746262, `Ailp-team_548`). **Hazard 4:** `_535`'s id is the first token of line 14 at each of its 5 first-parent commits `6d7a2ee`, `75ec548`, `aa612be`, `c039d37` and `9b53d72`, and line 14 is a bare `none` at the release `ab3023a`.
+- **State at the take, checked by `.internal/landing/scripts/take67t.py`** (`take66t.py` `e374631869992bac` adapted, its hash checked; the script refuses otherwise):
+  - `HEAD` `ab3023a` = `origin/main` (= `git ls-remote origin refs/heads/main`, `ab3023adb06d…`), on `main`, clean, no marker;
+  - line 14 at the release: 43,731 chars, `bc9d2938c51949cf`;
+  - the hand-off copy `r84L/handoff535.md` `61fd59936ed60df9`;
+  - vs2's report `6eb3043a7dff57f4`, vs3's `c3fccf6330da529d` (both copies, and sockets' own).
+- **The sweep: 9 trees**, clean, on `main`, read from their own refs with no fetch. Each of these is 0/0: the workbench `ab3023a` (before this commit), time `5e7ef10`, regex `a23533d`, parse `a0765ca`, tui `e5439ee`, fuzz `9b91dd5`, `nitpick-apps` `03c24a7` and posix `1e9a8b3`.
+- **Sockets** is at `d7a5b95`, 0/8 on `origin/main` `3685fe5` (= `ls-remote`), from HEAD down: `d7a5b95`, `9b236ad`, `bf01819`, `4785c48`, `67f1e6a`, `d958c60`, `7eaad11`, `a7c531c`. All eight are LOCAL.
+- **The verifier paragraph:** this seat loads the plugin by `--plugin-dir=` the Team clone (from its `/proc` cmdline). Its `agents/verifier.md` l.25 holds "A claim of reading needs its evidence", so `npk:verifier` prompts carry no paste.
+- **The room:**
+  - Team `weekly_all` 42 % at 2026-12-19T10:00:47-05:00 (the log's newest `weekly_all` row at 10:27);
+  - context 33 % (this seat's `CONFIG/context/` file, 15:27:40Z);
+  - 0 compactions.
+- **Done:** line 14 is this seat's writer header, then the held body with five edits, then a *Before* tail for `_535`'s release at `ab3023a` (47,267 chars, sha256 without its newline `af059511a7f2e4d1`). The edits:
+  - **the manager is `top_21`** (`42969.sock`, pid 42969), and `top_19`'s clause goes under *Before*. `_535`'s mention there now reads "at its take".
+  - **the ORDER leads with this letter:** steps 1–5, no library code, then STOP and wait for `top_21`'s next message (Addendum J, the ORDER's replacement, the GO for runs 3+). Runs past 2 need `top_21`'s GO, nothing is pushed by this seat, and a FAIL is a stop.
+    - The standing rule stays in force until that message, even where a clause has lifted at `934cb5c2`.
+    - Rules 179 and 180 are not added (`top_21`).
+    - `_535`'s ORDER stays below, held.
+  - **clause (6), rule 181 (DEF-963):** "Until the landing that fixes DEF-963, no `Mutex` payload holds a type aligned above 8." It is placed after clause (5) in the STANDING RULE and cited as `top_21` asked. Every other word of the STANDING RULE and of the DEF-459 note stays as it was.
+  - **THE STOP LINE names this brief's Room:**
+    - `weekly_all` 80 %;
+    - past 55 % context, the hand-off goes on the board before any verifier's report is read;
+    - at about 68 %, the step in flight finishes only if it can report before 75 %; otherwise commit, write the hand-off, release, tell `top_21` and stop;
+    - a second compaction is a stop.
+
+    `_535`'s line goes under *Before*.
+
+  `.internal/orchestrator.session` holds this seat's id.
