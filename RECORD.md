@@ -23384,3 +23384,9 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - Team `weekly_all` 52 % at 2026-12-19T15:26:37-05:00 (the log's newest row at the take);
   - context 38 % (`CONFIG/context/`, written 20:26:29Z);
   - 0 compactions.
+
+### Run 4 — 8p's worker dispatched by S8; `Ailp-team_560`'s hand-off — 2026-12-19 15:35 (shell time)
+
+- **`top_23`'s words**, saved verbatim: the take pushed at 15:32:07 (`.internal/landing/r84L/t23_takepush560.txt` `8b58b68d4e65ed9b`); the QUIET window moved earlier, to about 16:15 until `top_23`'s CLEAR, so anything that runs npkc, llc or a build ends by 16:10 or waits (`.internal/landing/r84L/t23_quiet560.txt` `5ae6a9242c5c11a3`).
+- **The worker** `s3-nsockets-0.0.1-run4s8p` (npk:worker, sonnet) dispatched at 15:34 on `.internal/landing/r84L/sockets_001/BRIEF_run4s8p.md` (`76fd6ba219d29c23`). It takes the nine keys by command from run4s8b's `block8.out` (`fe15123321ab7523`), re-keys `census.txt`'s nine `hit:` numbers by script, and runs block 8. The first compare may differ only on the five `# expect 8` lines S8 names, and each got text is copied from the compare log into `0.0.1.md` by script. The second run must give `SAME 8`. Then it commits 8p, with nothing else changed; any other difference is a STOP before any commit.
+- **The hand-off** is BOARD l.18–32, written at 59 % context (the meter, 20:34:15Z) before any report, by the letter's Room; its copy is `.internal/landing/r84L/handoff560.md` (`8a48895c946b48cf`).
