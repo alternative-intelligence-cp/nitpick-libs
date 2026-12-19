@@ -23409,3 +23409,45 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - the author has approved run 4's three hunk files, and the sockets push goes after v8b passes.
 - **The hand-off** at BOARD l.18–35 was brought up to date at 33 % context (the meter, 23:23:29Z). Its copy is `.internal/landing/r84L/handoff560.md` (`d7d250f4e8e7d115`).
 - **The room:** Team `weekly_all` 52 % and context 33 % (the meter, 23:23:29Z); 1 compaction.
+
+### Run 4 — block 8 again on 8p: the worker BLOCKED on a drift in DECISIONS.md; `top_23`'s ruling on `2cc11d42`; v8b dispatched — 2026-12-19 18:42 (shell time)
+
+- **The worker** `s3-nsockets-0.0.1-run4s8c` (npk:worker, sonnet) ran on `.internal/landing/r84L/sockets_001/BRIEF_run4s8c.md` (`2d69998209ac76f2`), 18:28:12-18:38:37. That brief is `BRIEF_run4s8b.md` re-based on 8p, with the letter's addition (i) (the §5 mapping by reading, drifts explained by 5..7r, `b82b7ce` or `26dea93`, every map row in the report) and addition (ii) (every census hit on a new-side line of `git diff -U0 ed9f5a6 0753e4e` hand-read against `census.txt`'s header). §5 (`0.0.1.md` l.1458-1560) was read whole before the brief. `6acf14d`, a third out-of-plan commit, touches only the cycle folder, which the sweep does not read.
+- **Its result: `STATUS: BLOCKED`** on (4)(a) STOP (iii). DECISIONS.md's drift runs are 0 at l.53-365, +2 at l.430-636 and +4 at l.667-800, and no commit in its set adds a line in either gap. The report is sockets' `.internal/run4s8c/report.txt`, sha256 `8827c12089e52863977f109e817d0f4af93101e39bc4887c925967ac27fb093c`. `map.tsv` is `c60c8057c8a3c2265a31c0a74ebbbde956f1d94849a1bf44e98eab57db94f7e5` (69 rows), and `census_ii.tsv` is `dc25832d0eb63bc0c355b696bc016b44c147611fc18522dfbb12bf5b99e63643` (135 rows).
+  - Everything else passed. Block 8 gave `SAME 8`, and `block8.out` is cmp-equal to 8p's `block8p.out`.
+  - (a): NAMED 67 of 69, with no STOP (i) or (ii).
+  - (b): `BARE: 0 -- exit 0`.
+  - (c): hits 1782 (A 305, D 159, N 1318, S 0), grep 2974, kept-out 6, `census run: exit 0`.
+  - (d): 135 hits, all STANDS (A 83, D 28, N 24); none sits on a line 8p changed.
+  - Porcelain was empty before and after.
+- **Its deviations:** one edit of its own script went through a shell heredoc, against its brief. Its `sed` reads on Team paths `top_23` allows.
+- **The cause, found by this seat by command:** `2cc11d42` (12-17 22:44, cycle 0.0.0a's record). It comes before the cut `67f1e6a`, is in origin/main, and is later than §5's table rows (`9335eb68`, 10-31). Its DECISIONS.md hunks `@@ -378,0 +379,2 @@` and `@@ -631,0 +634,2 @@` are the only two of the nine in `git diff -U0 9335eb68 0753e4e -- meta/DECISIONS.md` that the plan's steps do not make, and each sits in one gap.
+- **`top_23` RULED** (`.internal/landing/r84L/t23_rule2cc560.txt` `9a5aa05d2a5d1dcc`): `2cc11d42` joins (i)'s explaining set for DECISIONS.md, since §5's line numbers predate it. l.430 and l.667 are NAMED, because the worker found their sites by reading. run4s8c's report stands as written. v8b sends nothing through a heredoc.
+- **v8b** (`s3-nsockets-0.0.1-v8b`, npk:verifier, sonnet) was dispatched before 18:41:40 on `.internal/landing/r84L/sockets_001/BRIEF_v8b_560.md` (`3c32e6718563b387`). That brief is `_559`'s draft re-based on 8p and run4s8c, and the draft is left as it was.
+  - (0): it states its tools, and its report is its final message, copied by the dispatcher's script.
+  - L3: the mapping on its own, with `2cc11d42` in the set.
+  - L4: (ii)'s hit set on its own, and the classes read again (all, or a sample stated before reading with every D, N and A-to-D/N edge case).
+  - L2: block 8 in its own clone. L6: the BUILD.md plant. L7: the close with `top_23`'s `.git` ruling.
+- **The hand-off** at BOARD l.18–41 was brought up to date at 55 % context (the meter, 23:41:38Z). Its copy is `.internal/landing/r84L/handoff560.md` (`671ac696d93d2cd8`).
+
+### Run 4 — v8b PASSES block 8 on 8p; Step 2's report to `top_23`; `Ailp-team_560` releases the lock to a bare `none` — 2026-12-19 18:47 (shell time)
+
+- **v8b's verdict:** `VERIFY nitpick-sockets 0.0.1 run 4 block 8 at 440dafe PASS` (18:41:21-18:44:52 by its date). Its report is sockets' `.internal/v8b/report.txt`, sha256 `30d74464ec8689b96a5be6646cd47e8b90ff1fe2b489f0140091f06044147f48` (169 lines).
+- **How it was filed:** the dispatcher's script copied the report at 18:45, byte for byte, from v8b's final message. The transcript is this session's `subagents/agent-a823e1ec8585e2863.jsonl`, sha256 `c30a3475c8a318bbee88471f547658ee31cafbaff41dfcf6e4585ba698ac7875`, and the message is `msg_011CiBySVoeD2SdMPsCFgUpL`, 23:45:32.308Z, one text block. The script asserted the first line.
+- **Its legs:** (0) its tools are Read and Bash; it sent no heredoc and spawned no agents. R1-R5 READ WHOLE. L1-L7 PASS, and all 3 plants were caught.
+  - L2: `SAME 8` in its own clone, its output equal to the worker's.
+  - L3: its own `map.tsv` (`6623d0ca848b2f2a`) differs from the worker's only in the verdict field of DECISIONS.md l.430 and l.667, the rows `top_23`'s ruling makes NAMED. It showed on its own that `2cc11d42`'s two hunks (HEAD l.399-400 and l.662-663) explain the two +2 drift changes, and it read both sites.
+  - L4: its own 135-hit set equals the worker's. It read all 135 by hand, STANDS 135.
+  - L5: BARE 0; hits 1782, grep 2974, kept-out 6; `census run: exit 0`.
+  - L6: the BUILD.md `20.1.2` plant gave `DIFF 8` and `listed: 70`.
+  - L7: `top_23`'s `.git` find printed nothing.
+- **The letter's Step 2 report went to `top_23`** at 18:46, with these items:
+  - 8p `440dafe034d3c272b0342b7d0a3598b1d96c2499`;
+  - v8p2 PASS (`232a3ba013d9d4f1`);
+  - block 8 SAME (run4s8c, `8827c12089e52863`, BLOCKED on the drift the ruling settled);
+  - the mapping's 69 rows (67 NAMED, plus 2 NAMED by the ruling);
+  - (ii)'s 135 hits, all STANDS;
+  - v8b PASS (`30d74464ec8689b9`).
+- **The release:** `.internal/landing/scripts/release76t.py` sets line 14's writer to a bare `none` and puts the hand-off block, brought up to date at 59 % context (the meter, 23:45:37Z), at BOARD l.18 (copy `.internal/landing/r84L/handoff560.md`). `.internal/orchestrator.session` is removed.
+- **The sockets push** is done by `top_23`: sockets' origin/main is `440dafe034d3c272b0342b7d0a3598b1d96c2499`, 0/0, by command at the release; the workbench is 0/0 over `ca8ca36`. Commit 8, step 8's record, is not this tenure's.
+- **The room:** Team `weekly_all` 52 % and context 59 % (the meter, 23:45:37Z); 1 compaction.
