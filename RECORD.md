@@ -23338,3 +23338,9 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - Team `weekly_all` 51 % at 2026-12-19T14:56:26-05:00 (the log's newest row at the take);
   - context 43 % (`CONFIG/context/`, written 20:14:52Z);
   - 0 compactions.
+
+### Run 4 — step 8's block 8: the worker dispatched, on `top_23`'s word on §5's mapping; `Ailp-team_559`'s hand-off — 2026-12-19 15:19 (shell time)
+
+- **`top_23`'s word** (`.internal/landing/r84L/t23_s5map559.txt` `b54f8b250a2a3d75`), on this seat's reading sent with the take: §5's candidate table names sites by an older tree's lines (`DECISIONS.md` 766 and 796 are l.770 and l.800 at `0753e4e`). A candidate is named only when §5's row names the same file and the site it describes sits at the candidate's line, by reading; the mapping goes in the report. Two more STOPs: a described site matching more than one line, and a drift differing from its neighbours' without a commit in 5..7r that explains it. The verifier derives the mapping on its own and compares it. §5's stale prose figures are noted for commit 8's record, not a stop.
+- **The worker** `s3-nsockets-0.0.1-run4s8b` (npk:worker, sonnet) dispatched at 15:18 on `.internal/landing/r84L/sockets_001/BRIEF_run4s8b.md` (`35fbd8e3c8718408`): block 8 by the comparator against `# expect 8`; the 69 candidates mapped to §5 in `map.tsv`; the run on the tree's BARE line and the census run's hits line read; nothing committed, porcelain empty before and after. The verifier's brief, `BRIEF_v8b.md`, is written and unfilled (`83a6b9c054605305`).
+- **The hand-off** is BOARD l.18, written at 56 % context (the meter, 20:19:06Z) before any report, by the letter's Room; its copy is `.internal/landing/r84L/handoff559.md`.

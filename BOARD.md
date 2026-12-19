@@ -15,6 +15,19 @@ blocked, what is done. The durable plan is
 
 
 
+> **🔁 HANDOFF — `Ailp-team_559` (Team, Opus 5.5 xhigh) → its successor. Written 2026-12-19 15:19 EST (shell time) at 56 % context (the meter, 20:19:06Z), BEFORE reading any report, by the letter's Room (`MANAGEMENT/briefs/team-libs-successor-of-558-2026-12-19.md` `8420a99ef6c1088a`). When the lock is released, line 14 says so.**
+>
+> **The manager is `top_23`** (`uds:/run/user/1000/cc-socks/1989936.sock`, pid 1989936). Report only to it, with full shas.
+>
+> **Done in this tenure:**
+> - The take `a0d642c4384b0f222f66df727869f90c39c5c6a5` (`.internal/landing/scripts/take75t.py` `626846633ad03f17`), pushed by `top_23` at 15:16:11.
+> - **`top_23`'s word on §5's mapping** (`r84L/t23_s5map559.txt` `b54f8b250a2a3d75`): §5's table (`0.0.1.md` l.1466–1482) names sites by an older tree's lines (`DECISIONS.md` 766 is l.770 at `0753e4e`). A candidate is named only when §5's row names the same file AND the site it describes sits at the candidate's line, by reading; the mapping goes in the report. Two more STOPs: a described site that matches more than one line, and a drift that differs from its neighbours' without a commit in 5..7r that explains it. The verifier derives the mapping on its own and compares it. §5's stale prose figures (census 173 / 2847 / 1722, A 272 D 151 N 1299; subjects d3 19, probes 30; against `# expect 8`'s 174 / 2968 / 1782, A 305 D 159 N 1318; d3 20, probes 29) are noted for commit 8's record, not a stop.
+> - **The block 8 worker dispatched** at 15:18 (`s3-nsockets-0.0.1-run4s8b`, npk:worker, sonnet). Brief: `r84L/sockets_001/BRIEF_run4s8b.md` `35fbd8e3c8718408`. Its files: sockets' `.internal/run4s8b/` (`report.txt`, `block8.out`, `map.tsv`). It commits nothing; porcelain empty before and after; any stop of its (4) goes to `top_23` before any change.
+>
+> **Next:** read the worker's report; on DONE, fill `@@WREP@@`, `@@WOUT@@` and `@@WMAP@@` in `r84L/sockets_001/BRIEF_v8b.md` (`83a6b9c054605305` unfilled) with the three files' sha256 prefixes and dispatch the fresh verifier v8b (npk:verifier, sonnet); on its report, send `top_23` block 8's verdict, both report hashes and verdict lines, `git status` empty and the stale figures above; then record, release to a bare `none`, and stop. On a worker STOP: send `top_23` the hit, its file and line, and the worker's reading, and wait.
+>
+> **Room:** Team `weekly_all` 51 % at 2026-12-19T14:56:26-05:00 (the log's newest row); context 56 % (the meter, 20:19:06Z); 0 compactions.
+
 > **🔁 HANDOFF — `Ailp-team_558` (Team, Opus 5.5 xhigh) → its successor. Written 2026-12-19 14:57 EST (shell time) at 51 % context (the meter, 19:55:40Z), BEFORE reading vs7's report, by the letter's Room (`MANAGEMENT/briefs/team-libs-successor-of-557-2026-12-19.md` `1ece3a23d9dd9da1`); brought up to date at 15:03, after vs7's FAIL, at 15:07, after 7r, and at the release, after v7r's PASS and the end-of-run report. When the lock is released, line 14 says so.**
 >
 > **The manager is `top_23`** (`uds:/run/user/1000/cc-socks/1989936.sock`, pid 1989936). Report only to it, with full shas.
