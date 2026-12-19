@@ -23037,3 +23037,27 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - **A FAIL is a stop:** nothing removed, nothing fixed forward, nothing pushed. The remedy put to `top_23`: a worker removes the two untracked leftovers by name, then a fresh verifier (vs4b) at `ed9f5a6`.
 - **Release:** by `.internal/landing/scripts/release551.py` (dry, then `--write`). Line 14 (58,910 → 58,617 chars; sha256 without the newline `2ac781fc81d88eed`) is a release header over the held body and *Before* tail; the hand-off block at BOARD l.18 carries the UPDATE lines (its copy `r84L/handoff551.md`, plus the two UPDATE lines); `.internal/orchestrator.session` is removed. Successor: a Team seat `top_23` opens.
 - **The room:** Team `weekly_all` 46 % at 2026-12-19T11:55:19-05:00 (the newest row read at 12:19); context 65 % (12:25); 0 compactions.
+
+### Take — `Ailp-team_552` (Team) takes the workbench lock from `Ailp-team_551`'s bare `none`; run 3's state and `top_23`'s letter on the board — 2026-12-19 12:31 (shell time)
+
+- **writer: `none` → `74219c33-8f08-4373-b569-275fd8fd2960`** (`Ailp-team_552`, the Team account, Opus 5.5 xhigh, pid 3185929, in the Team clone). `Ailp-team_551` released the lock at `c47d372` at its context line (65 %), with run 3's commits 4 `aa8d984`, 4r `26dea93` and 4c `ed9f5a6` LOCAL and vs4 FAILED on L7 alone. `top_23` closed `_551` at 12:27, and its registry file `2575898.json` is absent.
+- **`top_23`'s word**, saved verbatim: `.internal/landing/r84L/t23_team552.txt` (`971db226dd6f7ee9`), the letter's pointer.
+- **The letter:** `MANAGEMENT/briefs/team-libs-successor-of-551-2026-12-19.md` (`b2eb1c8d8948342b`, 42 lines), read whole. What it binds, each hash checked by `sha256sum`:
+  - `team-libs-successor-of-549-2026-12-19.md` (`9852686993243afc`), whole: its Step 0 reads (items 1–6 and 8), its rulings 1–4 and its Room, unchanged. Items 1–6 read as it gives them: the move brief `fc0b3773a7537c06` whole; 526 `5e0694bdd1304f98` "Standing rulings"; 527 `55dee12127c0f4b3` "Every brief:" and "A FAIL anywhere"; 533 `d9e00587b5d3b058` "Context hygiene" and "Rulings in force for sockets 0.0.1"; 548 `42b13db1361bcbab` the rulings and "Room"; the GO `r84L/t21_548_go.txt` `81e13a1c91f26546` whole. Item 8: line 14 at `c47d372` (58,617 chars), read whole by `cut -c` in 15 pieces of at most 4,000;
+  - `_551`'s hand-off at BOARD l.18–40 at `c47d372` (sha256 `8b182ac3489987d9`; its earlier copy `r84L/handoff551.md` `320ff5d2bebe32a7`; the board's is the current one);
+  - `r84L/sockets_001/BRIEF_vs4.md` (`7b31766e13613a8d`) and `vs4_report.txt` (`c00696ad7350d2a4`), whole.
+- **The take script:** `.internal/landing/scripts/take70t.py`, adapted from `_551`'s `take69t.py` (`5efba2bc198176a1`, checked inside it). It ran dry at 12:31, then with `--write` at 12:31. It checked:
+  - HEAD `c47d372` = `origin/main`, on main, clean, with no marker; `_551`'s registry file absent and pid 2575898 gone; this seat's registry `3185929.json` and `CLAUDE_CODE_SESSION_ID` both name it;
+  - the hazard: `_551`'s id is first on line 14 at each first-parent commit `01da6e1`, `d26848a` and `7c88e25` (its take to the release's parent), and a bare `none` at `c47d372`;
+  - in all 9 trees `origin/main` equals GitHub's `refs/heads/main` by `git ls-remote` (no push), each clean and on main: the workbench `c47d372`, time `9339e26`, regex `494f4b7`, tui `fc7282e`, fuzz `9bb91a7`, `nitpick-apps` `03c24a7`, posix `1e9a8b3`, each 0/0; parse `8b08087`, 0/1 over `67bfbd3` (HELD, untouched); sockets `ed9f5a6`, 0/3 over `6acf14d`, its parents 4r `26dea93` and 4 `aa8d984` by full sha;
+  - the hashes of `handoff551.md`, `BRIEF_vs4.md`, `vs4_report.txt`, `laterpins_551.txt` (`1ff9fc02dd30b22f`), `t23_step4pin551.txt` (`55fd59862b8b8f65`), `t23_readme4ok551.txt` (`044b798f6cee3103`) and the GO; sockets `lines.py` l.71 reads `PIN = "2e1cb4a"`.
+- **Line 14** (58,617 → 62,128 chars; sha256 without the newline `2ac781fc81d88eed` → `ace22646736f81d0`): this seat's writer header over the held body, with three edits in it:
+  - the manager stays `top_23`; `_551` moves to "at its take", and `_552` is "at this take" (`t23_team552.txt` and the letter);
+  - **RUN 3 AT `Ailp-team_552`'s TAKE**, binding, between the GO's item (3) and `top_23`'s rulings 1–4: run 3's commits and vs4's L7 FAIL; the work and nothing else: (a) the two `w00` leftovers removed by name, (b) a FRESH verifier vs4b at `ed9f5a6` from a copy of `BRIEF_vs4.md` with only its scratch renamed, (c) one report; **run 4 does NOT start without `top_23`'s word**, and comes with `_551`'s flagged step-6 `@@DATE@@` question undecided;
+  - the STOP LINE is this letter's Room (549's, unchanged), and `_551`'s goes under *Before*.
+  The release's own header and *Before* tail stay in history at `c47d372`. `.internal/orchestrator.session` holds this seat's id.
+- **Next:** the leftovers' removal, then vs4b.
+- **The room:**
+  - Team `weekly_all` 47 % at 2026-12-19T12:25:30-05:00 (the log's newest row at the take);
+  - context 42 % (17:32:00Z);
+  - 0 compactions.
