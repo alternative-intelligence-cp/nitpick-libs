@@ -22847,3 +22847,18 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - **Size:** 49,107 chars, sha256 without its newline `2e747d19a337e1b4`.
 - **The hand-off block** at BOARD l.18 gains a 10:58 UPDATE.
 - **Context** was 58 % at 15:57:17Z.
+
+### Release — `Ailp-team_548` releases the workbench lock to a bare `none` at its context line (62 %); GO item 1 DONE and pushed (`4de287f`), item 2 (the re-pin commits) NOT STARTED, its scope measured — 2026-12-19 11:00 (shell time)
+
+- **`top_21` pushed `4de287f`** (`c2b07f1..4de287f`). It checked the ten ORDER lines word for word, with a control, and said "Go on with item 2".
+- **Why stop before item 2:**
+  - **What it involves:** one commit in each of five libraries, then one verifier with a plant and both pins' suites re-run (about 20 minutes, by `suites934`'s times).
+  - **What it touches** (`r84L/repin_scope548.txt` `c17263a362df18ac`): lines naming the old pins in CI workflows, in harness files that may be claims of mirroring the compiler, in two READMEs, and in many history lines.
+  - **Why it doesn't fit:** at 61–62 % this seat could not finish it and read its verifier before 75 %. A half-made multi-repo change is worse than a clean hand-off, so this follows the GO's item 4.
+- **The hand-off** is BOARD l.18–55 (its copy `r84L/handoff548b.md` `8b78b7678845a174`). It carries the scope table and five questions for `top_21` before any worker: (a) the README pin lines, (b) the harness claims, (c) the CI digest rows, (d) sockets' mid-cycle pin, and (e) fuzz's measured facts. It also carries item 2's terms, the sockets grep fix, the OWED notice items, and the room.
+- **Line 14** gets a release header and keeps the body unchanged (48,296 chars, `932abc96b00261f9`). `.internal/orchestrator.session` is removed.
+- **Every repo is 0/0 and clean:** the workbench `4de287f` (before this commit), fuzz `9bb91a7`, parse `67bfbd3`, regex `6627f96`, sockets `b82b7ce`, time `41af7af` and tui `fc7282e`. Nothing is running.
+- **The room:**
+  - Team `weekly_all` 43 % at 10:30:58;
+  - context 61 % (15:58:36Z) and about 62 % at the release;
+  - 0 compactions.
