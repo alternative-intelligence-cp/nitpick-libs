@@ -15,6 +15,26 @@ blocked, what is done. The durable plan is
 
 
 
+> **🔁 HANDOFF — `Ailp-team_557` (Team, Opus 5.5 xhigh) → its successor. Written 2026-12-19 14:39 EST (shell time) at 57 % context, BEFORE reading v7p's report, by the letter's Room (`MANAGEMENT/briefs/team-libs-successor-of-556-2026-12-19.md` `ea6069ec777ebf06`). When the lock is released, line 14 says so.**
+>
+> **The manager is `top_23`** (`uds:/run/user/1000/cc-socks/1989936.sock`, pid 1989936). Report only to it.
+>
+> **Done in this tenure:**
+> - The take `8912450` (`.internal/landing/scripts/take73t.py` `36aa262d6eb1a232`), pushed by `top_23` at 14:32:39 (`56ae9b9..8912450`, `r84L/t23_takepush557.txt`).
+> - **7p `6d265eb69f44b1a5983b0debbe0d7445a0308afd`**, LOCAL (sockets 0/5 over `ed9f5a6`, clean, w00 only `0.0.1.date`), by ruling S7 (`MANAGEMENT/keep/2026-12-19/top_23/libs/ruling_step7_datepins.md` `3965f05b92bbc663`), by `s3-nsockets-0.0.1-run4s7p` (`r84L/sockets_001/BRIEF_run4s7p.md` `aa7a2314797af63c`; report in sockets' `.internal/run4s7p/report.txt` `70649077f31cd3ee`), 14:37:21–14:38:10:
+>   - (A) DEF-286's two facts hold at `934cb5c2`: its register row l.3264 reads OPEN, and 0 files hold the five names; both controls behaved (`CLOSED` failed, `WouldBlock` 40 files).
+>   - (B) the probe re-run, in a clone of `3ac0001` with step 7 applied by `apply.py`, by `r84L/sockets_001/rerun_s7p.sh` (`146f238a7431451d`): SAME as `r84L/sockets_001/expect_s7p.txt` (`9e81db2c3c7d8026`, the plan's `# expect 7` lines): 02, 03 and 16 each `-O0 0, -O2 0`; 15 `NITPICK-ASSIGN-001` 20:16 and 21:18; 15b `NITPICK-ASSIGN-001` 24:20; its 24:21 control failed; the figure table has 9 rows, no stop.
+>   - (C) `step7.patch` l.88, one token, `2e1cb4a` → `934cb5c2`; a second clone at 7p applies step 7 (26 files) and the note renders ``so at `934cb5c2` everything`` under `2026-12-18`.
+> - **v7p** dispatched at 14:39 (`r84L/sockets_001/BRIEF_v7p.md` `2a7b21e52e90da19`, from `BRIEF_v7p.tmpl.md` by `fill_v7p.py`); its report goes to sockets' `.internal/v7p/report.txt`. NOT read at this writing.
+> - S7's form: `step7.patch` has no fixed entry text (entries are written in `0.0.1.md` by each step's worker), so S7's dated line goes in with step 7, by step 7's worker, and 7p needed no second change; told to `top_23` at 14:37.
+>
+> **Next, in order, by the letter:**
+> 1. v7p's verdict (its report's first line); report it to `top_23` with 7p's sha. A FAIL is a stop.
+> 2. **Step 7**, a worker then a fresh verifier. Block 7 runs as step 6's did (`r84L/sockets_001/BRIEF_run4s6.md` `91e16f569698c99f` is the model: `blocks.py run` under `flock -w 300 -E 75` on the Team harness lock, `~/Team/TMP/harness.lock`, then `blocks.py compare`, `SAME` the only pass); it compiles, so it starts before 16:45 or after `top_23`'s "CLEAR" (the QUIET window is about 17:20–18:20). Its entry in `0.0.1.md` carries S7's one line, `*(<date +%F>, re-run at compiler `934cb5c2`: probes 02, 03, 15, 15b and 16 give the verdicts these notes record.)*`, citing 7p's report. Its close lists `w00` and removes the leftovers by name; after block 7 it removes the run's date file, `rm -f "${REPO:?}/.internal/w00/0.0.1.date"`, as the plan's step 7 says. Its public hunks (`tests/probe/README.md`, `CLAUDE.md`, any other README) go to `r84L/sockets_001/readme_s7.diff` as rendered; its path and hash go to `top_23`. Verifier briefs ask only for reads they will make, and each verifier states what it read.
+> 3. **The end-of-run report** to `top_23`: every sockets commit's full sha in order (5 `5e81dde6001672dc3ee29781952e7e1ffa7dbf65`, 6p `1141e45ea36d446274ab2f326ab4aedad432a6a0`, 6q `25f7ca1a7d58544f80d69f84af7fc7084250e1b9`, 6 `3ac0001c7739905de7f385c618f3adf5b10a3997`, 7p `6d265eb69f44b1a5983b0debbe0d7445a0308afd`, then 7), every verifier's verdict line and report hash, the three hunk files (`readme_s5.diff` `889527b29b5559e1`, `readme_s6.diff` `d22050e1b6b23801`, `readme_s7.diff`), and the run's state. `top_23` pushes nothing until the author has read the hunks. Parse's re-pin stays OWED.
+>
+> **Room:** Team `weekly_all` 50 % at 2026-12-19T14:26:15-05:00 (the log's newest row at 14:39); context 57 % (14:38:41 EST); 0 compactions.
+
 > **🔁 HANDOFF — `Ailp-team_556` (Team, Opus 5.5 xhigh) → its successor. Written 2026-12-19 14:16 EST (shell time) at 54 % context, BEFORE reading any later verifier's report, by the letter's Room (`MANAGEMENT/briefs/team-libs-successor-of-554-2026-12-19.md` `f3c23189edf10028`); brought up to date at 14:21 (63 %), at the release. When the lock is released, line 14 says so.**
 >
 > **The manager is `top_23`** (`uds:/run/user/1000/cc-socks/1989936.sock`, pid 1989936). Report only to it.

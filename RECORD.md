@@ -23195,3 +23195,14 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - Team `weekly_all` 50 % at 2026-12-19T14:26:15-05:00 (the log's newest row at the take);
   - context 27 % (19:29:11Z);
   - 0 compactions.
+
+### Run 4 — 7p `6d265eb` by ruling S7 (DEF-286's facts and the probe re-run at `934cb5c2`); v7p dispatched; `Ailp-team_557`'s hand-off at BOARD l.18 — 2026-12-19 14:40 (shell time)
+
+- **7p** `6d265eb69f44b1a5983b0debbe0d7445a0308afd`, LOCAL in sockets (0/5 over `ed9f5a6`, clean), by `s3-nsockets-0.0.1-run4s7p` (sonnet), on ruling S7 (`MANAGEMENT/keep/2026-12-19/top_23/libs/ruling_step7_datepins.md` `3965f05b92bbc663`) and the letter `team-libs-successor-of-556-2026-12-19.md` (`ea6069ec777ebf06`), Step 2 item 1. Brief `.internal/landing/r84L/sockets_001/BRIEF_run4s7p.md` (`aa7a2314797af63c`); report in sockets' `.internal/run4s7p/report.txt` (`70649077f31cd3ee`, first line `STATUS: DONE`); 14:37:21–14:38:10 by its `date`.
+  - (A) DEF-286's two facts at `934cb5c2`: its register row, `meta/roadmap/OPEN_DECISIONS.md` l.3264, reads `DEF-286 — OPEN`; `git grep -l -w` of the five names gives 0 files. Controls: `CLOSED` expected exits 1; `WouldBlock` added gives 40 files.
+  - (B) The probe re-run, in a clone of `3ac0001` holding the run's date file, step 7 applied by `apply.py`: `rerun_s7p.sh` (`146f238a7431451d`) printed `APPLY 0.0.1 step7: 26 file(s)`; probes 02, 03 and 16 `-O0 0, -O2 0`; 15 `npkc 1 -- NITPICK-ASSIGN-001 20:16 NITPICK-ASSIGN-001 21:18`; 15b `npkc 1 -- NITPICK-ASSIGN-001 24:20`. That is SAME as `expect_s7p.txt` (`9e81db2c3c7d8026`, written before dispatch from the plan's `# expect 7`, `0.0.1.md` l.722–746); the comparator's 24:21 control printed a difference. The figure table over S7's nine notes has 9 rows and no stop.
+  - (C) `step7.patch` l.88, one token, `2e1cb4a` → `934cb5c2` (numstat 1/1; `2e1cb4a` now on 24 lines, `934cb5c2` on 1, `@@DATE@@` still on 17). A second clone at 7p applied step 7 (26 files), and `meta/OPEN_QUESTIONS.md` renders ``so at `934cb5c2` everything`` once, under `*(2026-12-18, …`. ORDER greps over the line: 0, 0, 0.
+- **S7's form:** `step7.patch` has no fixed entry text: entries are written in `0.0.1.md` by each step's worker. So S7's dated line goes in with step 7, by step 7's worker, and 7p needed no second change. Told to `top_23` at 14:37.
+- **v7p** dispatched 14:39 (npk:verifier, sonnet): `.internal/landing/r84L/sockets_001/BRIEF_v7p.md` (`2a7b21e52e90da19`, from `BRIEF_v7p.tmpl.md` by `fill_v7p.py`, THE ORDER's text cut from `BRIEF_v6q.md` and asserted word for word in line 14). Ten legs, each with a plant; L5 re-runs the probes in its own clone of 7p.
+- **The hand-off**, written at 57 % context before v7p's report is read, by the letter's Room: BOARD l.18–36, copy `.internal/landing/r84L/handoff557.md` (`9ce0edb428b585e4`).
+- **The room:** Team `weekly_all` 50 % at 2026-12-19T14:26:15-05:00; context 57 % (14:38:41 EST); 0 compactions.
