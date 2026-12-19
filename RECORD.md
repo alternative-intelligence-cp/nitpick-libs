@@ -23238,3 +23238,22 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - Team `weekly_all` 50 % at 2026-12-19T14:26:15-05:00 (the log's newest row at the take);
   - context 29 % (`CONFIG/context/`, written 19:48:10Z);
   - 0 compactions.
+
+### Run 4 — vs7 dispatched by `top_23`'s ruling S7w; `Ailp-team_558`'s hand-off at BOARD l.18 — 2026-12-19 14:57 (shell time)
+
+- **The take pushed:** `top_23` pushed `cff4e78..e241202` at 14:52:15 (saved verbatim: `.internal/landing/r84L/t23_takepush558.txt`). It asked for full shas in every message.
+- **vs7** dispatched at 14:55 (`s3-nsockets-0.0.1-vs7`, npk:verifier, sonnet) on commit 7 `97baf4f9b3926273155efb13afa961d69957cc1f`, by ruling S7w (the letter `team-libs-successor-of-557-2026-12-19.md` `1ece3a23d9dd9da1`, Step 2). Brief: `.internal/landing/r84L/sockets_001/BRIEF_vs7.md` (`dc1f073de9d3138a`, 124 lines), written from `BRIEF_vs6.md` (`53bb6bb9d2f1bc6e`) as the model.
+  - **The reads, each whole, each checked by a quoted line or a count, each stated READ WHOLE or not.** An unread one FAILS vs7.
+    - R1: S7 (`3965f05b92bbc663`).
+    - R2: `step7.patch` (`21c0e7af03562563`, 845 lines).
+    - R3: `SAFETY.md` §3 (l.100–152).
+    - R4: the workbench `PLAYBOOK.md` §2 (l.38–566).
+    - What the legs need: plan §0, the run table's row 5, step 7 with block 7 and its Expect, the record from step 6's entry, the worker's report and `readme_s7.diff`.
+  - **The legs:**
+    - A: S7 l.17's line once in step 7's entry, word for word, dated `2026-12-19`, with two plants.
+    - B: the render check. L2's clone is a fresh clone at 7p with the date file restored (`2026-12-18\n`); block 7 applies `step7.patch` by `apply.py`. It is compared file by file with commit 7. The only differences allowed are the entry in `0.0.1.md` and the date file's removal, each quoted. Its plant is one rendered line changed.
+    - C: every rule of the two sections, with whether commit 7 keeps it and the evidence. DEF-345's `$$m` rule is named, with a plant.
+    - L1–L10 as vs6 ran them: the commit; block 7 SAME and the staged diff byte-identical; S7's rendered-line counts; THE ORDER's seven plants, clauses 3–6 by read; the README lines against `readme_s7.diff`; the entry's claims against the report; `w00` empty; `check_refs` and `check_record`; evidence; scope.
+  - **TIME:** block 7's run starts by 16:50 and ends by 17:15, before the QUIET window (about 17:20–18:20); otherwise the verdict is INCOMPLETE.
+- **The hand-off**, written at 51 % context (the meter, 19:55:40Z) before vs7's report is read, by the letter's Room: BOARD l.18–40, copy `.internal/landing/r84L/handoff558.md` (`8549036237c258b6`, equal to the block).
+- **The room:** Team `weekly_all` 50 % at 2026-12-19T14:26:15-05:00; context 51 % (19:55:40Z); 0 compactions.
