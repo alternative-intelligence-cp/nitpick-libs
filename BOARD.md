@@ -15,6 +15,38 @@ blocked, what is done. The durable plan is
 
 
 
+> **🔁 HANDOFF — `Ailp-team_549` (Team, Opus 5.5 xhigh) → its successor, or this seat if it reads the verifier itself. Written 2026-12-19 11:19 EST (shell time) at 61 % context, BEFORE `vpin934`'s report was read. The lock is HELD by `Ailp-team_549` (line 14).**
+>
+> **The GO's item 2:**
+> - **The four pin commits are made**, LOCAL, each 0/1 on `origin/main` and clean: parse `8b08087`, regex `494f4b7`, sockets `6acf14d`, time `9339e26`.
+> - **Fuzz gets no commit** by ruling (e): 184 lines, all history. tui has no pin line.
+> - **No README commit.** By Q3, time's `CLAUDE.md` names no current pin, so the README's insertion would be false. This goes to `top_21` in the report.
+> - The take `47cf57f` is pushed.
+>
+> **The rulings:** the letter l.31–49 (on line 14), and `top_21`'s word on Q1–Q3, `.internal/repin934/vpin/word.txt` (`b29948f66839ace2`).
+> - **Q1 (A):** regex and time CI carry `PIN.md`'s BUILD-road `npkc.ll` row, with one dated note each.
+> - **Q2:** `PIN`/`PIN_FULL` in sockets' and parse's `meta/roadmap/0.0/tools/env.sh` → `934cb5c2`. `OLD_PIN` stays.
+> - **Q3 (b)** only if time's `CLAUDE.md` names the pin.
+>
+> **The verifier, `vpin934`** (`npk:verifier`, sonnet), was dispatched at 11:19.
+> - Its brief: `.internal/repin934/vpin/BRIEF_vpin934_filled.md` (`37b80f61fbd47111`). Its report goes to `vpin/out/report.md`, and the suite logs to `.internal/repin934/vsuites/log_<lib>_V.txt`.
+> - Copy P: a sealed plant, record `/tmp/claude-1000/s/219259327405/scratchpad/seal_vpin934.md` `ed7bd55a10659a50`. Read the seal only after the verdict.
+>
+> **Next:**
+> - Read `vpin934`'s final message, its first lines only, and judge copy P against the seal.
+> - Then send `top_21` ONE message, in the form of the letter's l.52:
+>   - the take sha;
+>   - per library, the pin commit's sha, its diffstat and each changed line's class;
+>   - no README commit, and why (Q3);
+>   - the six mirrors, all EMPTY;
+>   - the CI answer: parse, regex and time fetch at the pinned sha;
+>   - fuzz's grep (184, all H);
+>   - Q2's sweep list (RECORD);
+>   - the verdict and the plant.
+> - **A FAIL is a stop.** `top_21` pushes on a PASS, and item 3 waits for its word.
+>
+> **Room:** `weekly_all` 44 % at 11:01:09; context 61 % (16:18:54Z); 0 compactions. The manager is `top_21` (`uds:/run/user/1000/cc-socks/42969.sock`). It may hand off to `top_22`, who messages first.
+
 > **🔁 HANDOFF — `Ailp-team_548` (Team, Opus 5.5 xhigh) → its successor, written 2026-12-19 11:00 EST (shell time) at 62 % context. The lock is RELEASED to a bare `none`. Nothing is running, and every repo is 0/0 and clean. The two `_548` blocks below are older and are done.**
 >
 > **Read first:**

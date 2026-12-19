@@ -22910,3 +22910,46 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
     `_548`'s line goes under *Before*.
 
   `.internal/orchestrator.session` holds this seat's id.
+
+### Re-pin 934cb5c2, the GO's item 2: Q1–Q3 ruled; four pin commits LOCAL; fuzz no commit; `vpin934` dispatched; hand-off on the board — 2026-12-19 11:19 (shell time)
+
+- **Phase A** ran from 11:10 to 11:16. Five sonnet workers, `pin934-fuzz`, `-parse`, `-regex`, `-sockets` and `-time` (general-purpose), each worked to its own brief:
+  - the template is `.internal/repin934/pin/BRIEF_pin_template.md`, and the letter's rulings l.31–49 are in `pin934_rulings.txt` (`931f564f5b73c4bb`);
+  - each did a census of the pin lines, wrote classes, made edits and committed nothing;
+  - detail is in `.internal/repin934/pin/<lib>/`.
+- **Three questions went to `top_21`.** Its word is in `.internal/repin934/vpin/word.txt` (`b29948f66839ace2`).
+  - **Q1 (A):** regex's and time's CI carry `PIN.md`'s BUILD-road `npkc.ll` row (`cf5b4dc7…`, 40,594,888 B), with one dated note each.
+  - **Q2:** `PIN`/`PIN_FULL` in `meta/roadmap/0.0/tools/env.sh` are class (i) wherever they live, so they move to `934cb5c2`, and `OLD_PIN` stays. Every library's `meta/roadmap` is to be swept for such variables.
+  - **Q3 (b):** only if time's `CLAUDE.md` names the current pin.
+- **The red stretch (Q1):** regex's CI has been RED since `a23533d` (12-16) and time's since `1900bff` (12-17), both again on today's README pushes.
+  - The failing step is the `npkc.ll` assert. Checked here with `gh run view --log-failed`: regex run 50507853141 (`6627f96`) and time run 50507859136 (`41af7af`).
+  - In both, CI printed `npkc.ll 40513377 bytes 82d359d5d3592c21…`, which is `84f79d41`'s BUILD-road row in its `PIN.md` l.22. They held it against the derived row `f31c741f0768e5b5…`, 40,468,808 B.
+  - **The cause:** the derived row came from RX-255's road, the pinned bare `npkc` compiling the compiler's `src/npkc.npk`. CI doesn't build that way. The cross-machine claim held; the row was the fault. Steps after the assert were skipped, so they are unproven until the first run after the push.
+- **Q2's sweep:** assignments of a pin sha in `meta/roadmap` `*.sh`/`*.py`/`*.toml`.
+  - **CHANGED (i):** sockets `0.0/tools/env.sh` l.27–28 and parse `0.0/tools/env.sh` l.22–23.
+  - **LEFT, as history:**
+    - sockets `0.0/tools/lines.py:71` `PIN = "2e1cb4a"`: the anchor for citations in plans written at `2e1cb4a`, and not moved at `84f79d41`'s adoption either;
+    - regex `done/0.2/0.2.5a_tools/env.sh:32–33` and `done/0.2/0.2.6_tools/env.sh:24–25`: archived cycles;
+    - time `0.4/0.4.0a_tools/env.sh:28–29` and `facts.sh:15`: 0.4.0a's own adoption tools;
+    - the `OLD_PIN` lines: the old-pin leg;
+    - two quoted strings, regex `0.3/0.3.0a_tools/step2.py:56` and sockets `0.0/0.0.5_tools/citations.py:56`.
+- **Q3:** time's `CLAUDE.md` names its pins only in dated cycle sections (the newest is "After cycle 0.4.0b: the adoption of compiler `84f79d41`"). It has no list of pins and no present-tense pin. The README insertion would be false, so the README is unchanged; `top_21` is told.
+- **Fuzz (ruling (e)):** `git grep -n -E '84f79d41|2e1cb4a|c9baa9e' -- . ':!meta/roadmap'` at `9bb91a7` gives **184** lines, all history (KNOWN_DEFECTS, PROGRESS, CLAIMS, `gen/` claim data, generated `.npk` headers). There is no workflow, `nitpick.toml` or pin variable. **No fuzz commit.**
+- **The mirrors (b):** six, each EMPTY by `git -C <compiler> diff --stat 84f79d41 934cb5c2 -- <files>`, each with one dated note: regex `lexical.py` and `treecheck.py`; time `checks.py` and `lexical.py`; parse `expect.py` and `manifest.py`.
+  - regex `selfcheck.py`, time `selfcheck.py` and parse `run.py:90` name a pin only as history. No change.
+- **CI (c):** parse, regex and time each check out the compiler from GitHub at `NITPICK_COMMIT` and assert HEAD equals it. Values were copied by script (`ci_edit.py` per worker, `.internal/repin934/edits549.py`).
+- **The pin commits**, LOCAL, each 0/1 and clean:
+
+  | library | commit | stat |
+  |---|---|---|
+  | parse | `8b08087` | 4 files, +11 −6 |
+  | regex | `494f4b7` | 4 files, +12 −6 |
+  | sockets | `6acf14d` | 2 files, +4 −2 |
+  | time | `9339e26` | 3 files, +29 −8 |
+
+  Parse's message names its three red probes (`probe09_generic_move`, `probe09c_owning_free_drops`, `probe11_bytes_growth`), red at both pins.
+- **The verifier `vpin934`** (`npk:verifier`, sonnet) was dispatched at 11:19 on `.internal/repin934/vpin/BRIEF_vpin934_filled.md` (`37b80f61fbd47111`).
+  - It gets the changed lines per file (`vpin/<lib>_changed.txt`), the rulings and the word, and none of this seat's classes.
+  - It re-runs the suites at the new pin with `.internal/repin934/vsuites/` (548's runners; sockets' result grep is now `grep -e`).
+  - Copy P: a sealed plant, record `/tmp/claude-1000/s/219259327405/scratchpad/seal_vpin934.md` `ed7bd55a10659a50`.
+- **The hand-off** is BOARD l.18–48 (its copy `r84L/handoff549.md` `ec53b18485c5bb36`), written before any verifier report was read, at 61 % context.
