@@ -23257,3 +23257,23 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - **TIME:** block 7's run starts by 16:50 and ends by 17:15, before the QUIET window (about 17:20–18:20); otherwise the verdict is INCOMPLETE.
 - **The hand-off**, written at 51 % context (the meter, 19:55:40Z) before vs7's report is read, by the letter's Room: BOARD l.18–40, copy `.internal/landing/r84L/handoff558.md` (`8549036237c258b6`, equal to the block).
 - **The room:** Team `weekly_all` 50 % at 2026-12-19T14:26:15-05:00; context 51 % (19:55:40Z); 0 compactions.
+
+### Run 4 — vs7 FAILS on commit 7 `97baf4f`; `Ailp-team_558` STOPS by the letter and reports to `top_23` — 2026-12-19 15:03 (shell time)
+
+- **vs7 FAIL** (`s3-nsockets-0.0.1-vs7`, sonnet; 200,744 tokens, 60 tool uses, about 6 minutes). Report: sockets' `.internal/vs7/report.txt` (`58538e809b82a633`, 26 lines), first line `VERIFY nitpick-sockets 0.0.1 run 4 step 7 at 97baf4f FAIL`. Its READ lines were read before its verdict.
+  - **READ:** R1 S7, R2 `step7.patch` and R3 `SAFETY.md` §3 (l.100–153) were READ WHOLE. **R4, the workbench `PLAYBOOK.md` §2 (l.38–566), was NOT READ WHOLE:** l.38–267 were read, and l.268–566 were left as "too large for this seat's context". The legs' other reads were each READ WHOLE.
+    - Measured here by `sed -n … | wc -c` on `PLAYBOOK.md` at `e241202`: §2 is 483,680 bytes (the file is 637,871); l.38–267 are 107,474 bytes and l.268–566 are 376,206.
+  - **The FAIL legs:**
+    - R: R4 was not read whole. By ruling S7w, that is a FAIL of the verifier.
+    - C: incomplete for the same reason. `SAFETY.md` §3 and `PLAYBOOK.md` l.38–267 are each kept or not engaged, with greps. DEF-345 holds: the only non-comment `$$` is probe 15b l.24, in `tests/probe/refused/`, and the `$$m` plant was caught. The one `SAFETY.md` line commit 7 changes (l.47) is in §2, not §3.
+    - L6: step 7's entry (`0.0.1.md` l.2121 at `97baf4f`) says "done 14:43:32 EST", but the worker's report l.3 says `End: 2026-12-19 14:43:52 EST`. Both lines were checked here by `grep -n`.
+  - **The PASS legs**, each with its plants caught:
+    - A: S7 l.17's line, rendered `2026-12-19`, is at l.2123, with count 1 in the file and 1 in the entry.
+    - B: block 7 ran SAME in vs7's clone at 7p with the date file restored. Its first run died with npkc rc 127 because NPKC and NPKRT were unset; vs7 reset its own clone and ran block 7 again. 174 paths were compared by `cmp`, and the only differences are step 7's entry and the date file.
+    - L1, L2 (the staged diff byte-identical to the commit's, 52,782 bytes), L3 (counts 0/21/1/17).
+    - L4: THE ORDER at 0 / 0 / 15 outside the entry, with all seven plants caught, clauses 3–6 by read.
+    - L5: `CLAUDE.md` +1 −1, `tests/probe/README.md` +11 −2, equal to `readme_s7.diff` byte for byte.
+    - L7, L8, L9 and L10.
+- **STOP, by the letter's Step 2:** the report went to `top_23` after 15:01:52. Nothing was redone. Sockets is 0/6 at `97baf4f`, clean, with `.internal/w00/` empty. By the letter, step 7 is redone by a fresh worker who makes every read, on `top_23`'s word only. vs7 finished well before the QUIET window, and nothing is running.
+- **The hand-off** was brought up to date: BOARD l.18–40, copy `.internal/landing/r84L/handoff558.md` (`68fc2b5a476867e7`, equal to the block). `52e4b7d` was pushed by `top_23`.
+- **The room:** Team `weekly_all` 51 % at 2026-12-19T14:56:26-05:00; context 54 % (the meter, 20:01:52Z); 0 compactions.

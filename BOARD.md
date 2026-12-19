@@ -15,7 +15,7 @@ blocked, what is done. The durable plan is
 
 
 
-> **🔁 HANDOFF — `Ailp-team_558` (Team, Opus 5.5 xhigh) → its successor. Written 2026-12-19 14:57 EST (shell time) at 51 % context (the meter, 19:55:40Z), BEFORE reading vs7's report, by the letter's Room (`MANAGEMENT/briefs/team-libs-successor-of-557-2026-12-19.md` `1ece3a23d9dd9da1`). When the lock is released, line 14 says so.**
+> **🔁 HANDOFF — `Ailp-team_558` (Team, Opus 5.5 xhigh) → its successor. Written 2026-12-19 14:57 EST (shell time) at 51 % context (the meter, 19:55:40Z), BEFORE reading vs7's report, by the letter's Room (`MANAGEMENT/briefs/team-libs-successor-of-557-2026-12-19.md` `1ece3a23d9dd9da1`); brought up to date at 15:03, after vs7's FAIL. When the lock is released, line 14 says so.**
 >
 > **The manager is `top_23`** (`uds:/run/user/1000/cc-socks/1989936.sock`, pid 1989936). Report only to it, with full shas.
 >
@@ -27,17 +27,17 @@ blocked, what is done. The durable plan is
 >   - TIME: block 7's run starts by 16:50 and ends by 17:15; otherwise the verdict is INCOMPLETE.
 >   - Its report: sockets' `.internal/vs7/report.txt`.
 >
-> **Next, in order:**
-> 1. **Read vs7's report:** its READ lines first (a NOT READ WHOLE is a FAIL of vs7), then its verdict. **On a FAIL or an INCOMPLETE: STOP,** and send `top_23` the report's path, hash, verdict line and READ lines. Step 7 is then redone by a fresh worker on `top_23`'s word, never on this seat's.
-> 2. **On a PASS, the end-of-run report** to `top_23`:
->    - every sockets commit's full sha: 5 `5e81dde6001672dc3ee29781952e7e1ffa7dbf65`, 6p `1141e45ea36d446274ab2f326ab4aedad432a6a0`, 6q `25f7ca1a7d58544f80d69f84af7fc7084250e1b9`, 6 `3ac0001c7739905de7f385c618f3adf5b10a3997`, 7p `6d265eb69f44b1a5983b0debbe0d7445a0308afd`, 7 `97baf4f9b3926273155efb13afa961d69957cc1f`;
->    - every verifier's verdict line and report hash: vs5 `01cbd3773b0c8a57`, v6p `d1265d62a6686d9c`, v6q `bba6cb25c408daeb`, vs6 `8c68a713f3b00edb`, v7p `004ce883ab8947b8` (each in sockets' `.internal/<name>/report.txt`), and vs7;
->    - the three hunk files: `readme_s5.diff` `889527b29b5559e1`, `readme_s6.diff` `d22050e1b6b23801`, `readme_s7.diff` `57094da5280c810a`;
->    - the run's state.
+> - **vs7 FAILED** (sockets' `.internal/vs7/report.txt` `58538e809b82a633`, first line `VERIFY nitpick-sockets 0.0.1 run 4 step 7 at 97baf4f FAIL`).
+>   - Leg R: R4, `PLAYBOOK.md` §2, was NOT READ WHOLE. l.268–566 is 376,206 bytes; §2 is 483,680.
+>   - Leg C is incomplete for the same reason.
+>   - L6: step 7's entry (l.2121) says "done 14:43:32 EST", but the worker's report End is 14:43:52.
+>   - Every other leg PASSED, each plant caught: A; B (block 7 SAME, 174 paths, the only differences the entry and the date file); L1–L5; L7–L10.
 >
->    `top_23` pushes nothing until the author has read the hunks. Then commit the record, release the lock to a bare `none`, and stop. Parse's re-pin stays OWED.
+>   **This seat STOPPED** by the letter and sent `top_23` the report after 15:01:52 (shell time of the meter read before the send). Nothing was redone: sockets is still 0/6 at `97baf4f`, clean, with `w00` empty.
 >
-> **Room:** Team `weekly_all` 50 % at 2026-12-19T14:26:15-05:00 (the log's newest row); context 51 % (the meter, 19:55:40Z); 0 compactions.
+> **Next:** wait for `top_23`'s word. By the letter, step 7 is redone by a fresh worker who makes every read, never on this seat's word. Then a fresh verifier, then the end-of-run report, which the earlier version of this block (at `52e4b7d`) lists: every commit's full sha; the verifiers' report hashes vs5 `01cbd3773b0c8a57`, v6p `d1265d62a6686d9c`, v6q `bba6cb25c408daeb`, vs6 `8c68a713f3b00edb`, v7p `004ce883ab8947b8`; and the three hunk files. Parse's re-pin stays OWED.
+>
+> **Room:** Team `weekly_all` 51 % at 2026-12-19T14:56:26-05:00 (the log's newest row); context 54 % (the meter, 20:01:52Z); 0 compactions.
 
 > **🔁 HANDOFF — `Ailp-team_557` (Team, Opus 5.5 xhigh) → its successor. Written 2026-12-19 14:39 EST (shell time) at 57 % context, BEFORE reading v7p's report, by the letter's Room (`MANAGEMENT/briefs/team-libs-successor-of-556-2026-12-19.md` `ea6069ec777ebf06`); brought up to date at 14:45 (70 %), at the release. When the lock is released, line 14 says so.**
 >
