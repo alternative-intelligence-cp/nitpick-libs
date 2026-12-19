@@ -1,5 +1,19 @@
 # nitpick-libs — the library workbench
 
+> **⚠ Experimental. Not for production use.** Nitpick is a work in progress and
+> will stay unstable for a while. The language, the compiler, what it emits and
+> every library built on it, these included, can change at any time, with no
+> compatibility promise. Don't build anything on them that you need to keep
+> working, and don't use them anywhere a failure would matter.
+>
+> **The compiler these libraries are built with has known open faults,** some
+> of them memory-safety faults: a correct program miscompiled, or a wrong one
+> accepted. The open ones are listed in the compiler's
+> [Issues](https://github.com/alternative-intelligence-cp/nitpick/issues?q=is%3Aopen+label%3Afault)
+> and, in full, in its register
+> [`meta/roadmap/OPEN_DECISIONS.md`](https://github.com/alternative-intelligence-cp/nitpick/blob/main/meta/roadmap/OPEN_DECISIONS.md).
+> Safety is the design goal, not yet a guarantee.
+
 The shared documents for the **[Nitpick](https://github.com/alternative-intelligence-cp/nitpick)**
 library ecosystem. Every library has its own repository; this one holds what
 belongs to none of them.
