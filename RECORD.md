@@ -22862,3 +22862,51 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - Team `weekly_all` 43 % at 10:30:58;
   - context 61 % (15:58:36Z) and about 62 % at the release;
   - 0 compactions.
+
+### Take — `Ailp-team_549` (Team) takes the workbench lock from `Ailp-team_548`'s bare `none` — 2026-12-19 11:07 (shell time)
+
+- **writer: `none` → `3f8f4527-ac0a-4846-a437-7f2afa3aa71e`** (`Ailp-team_549`, the Team account, Opus 5.5 xhigh, pid 1906352, in the Team clone). `Ailp-team_548` released the lock at `2dbadc6` at its context line (62 %), with `top_21`'s GO item 1 DONE (`4de287f`) and item 2 (the re-pin commits) NOT STARTED.
+- **`top_21`'s word**, saved verbatim: `.internal/landing/r84L/t21_team549.txt` (`6dfc2e707d00dc2a`), the letter's pointer.
+- **The letter:** `MANAGEMENT/briefs/team-libs-successor-of-548-2026-12-19.md` (`42b13db1361bcbab`, 58 lines), read whole. What it binds, each hash checked by `sha256sum`:
+  - the move brief (`fc0b3773a7537c06`, 51 lines), read whole;
+  - `team-libs-successor-of-526-2026-12-17.md` (`5e0694bdd1304f98`): "Standing rulings" only;
+  - `team-libs-successor-of-527-2026-12-17.md` (`55dee12127c0f4b3`): the "Every brief:" paragraph and the "A FAIL anywhere" rule only;
+  - `team-libs-successor-of-533-2026-12-18.md` (`d9e00587b5d3b058`): "Context hygiene" and "Rulings in force for sockets 0.0.1" only;
+  - `team-libs-successor-of-535-2026-12-19.md` (`1b6f0fea6b7f1d01`): Step 1 and "Room" only;
+  - the GO `r84L/t21_548_go.txt` (`81e13a1c91f26546`), whole;
+  - `_548`'s hand-off `r84L/handoff548b.md` (`8b78b7678845a174`), whole, equal to BOARD l.18–55 (`diff -q`, and again inside the take script); `r84L/repin_scope548.txt` (`c17263a362df18ac`), whole;
+  - line 14 by `cut -c`, at most 4,000 characters a piece: chars 1–4000 and 8250–12249 (THE ORDER at `934cb5c2`, its seven clauses, the verifier's check and the GO's NOW), and short windows at the manager clause, the stop line and the *Before* tail for this take's edits. The rest of line 14 was not read.
+- **Step 0's line** went to `top_21` after 11:04:26 (the last `date` before the send) and before the take.
+- **The id, two values agreeing:** `CLAUDE_CODE_SESSION_ID`, and the registry `~/.claude-team/sessions/1906352.json` (pid 1906352, `Ailp-team_549`). **`_548` is gone:** its registry `746262.json` is ABSENT (existence only), and pid 746262 is gone. **The hazard:** `_548`'s id is the first token of line 14 at each of its 5 first-parent commits `ac9eb2e`, `cd63066`, `34d971a`, `c2b07f1`, `4de287f` (from its take `ac9eb2e` to the release's parent), and line 14 is a bare `none` at the release `2dbadc6`.
+- **State at the take, checked by `.internal/landing/scripts/take68t.py`** (`5237642d1204d1b3`; `take67t.py` `425780b3f0fd3938` adapted, its hash checked; the script refuses otherwise):
+  - `HEAD` `2dbadc6` = `origin/main` (= `git ls-remote origin refs/heads/main`, `2dbadc62004d…`), on `main`, clean, no marker;
+  - line 14 at the release: 48,296 chars, `932abc96b00261f9`;
+  - the GO, the hand-off copy and the scope file at the letter's hashes.
+- **The sweep: 9 trees**, each fetched by this seat, then clean, on `main` and 0/0 with `origin/main`: the workbench `2dbadc6` (before this commit), fuzz `9bb91a7`, parse `67bfbd3`, regex `6627f96`, sockets `b82b7ce`, time `41af7af`, tui `fc7282e`, `nitpick-apps` `03c24a7`, posix `1e9a8b3`. The six library HEADs equal `_548`'s release line.
+- **The verifier paragraph:** this seat loads the plugin by `--plugin-dir=` the Team clone (from its `/proc` cmdline). Its `agents/verifier.md` l.25 holds "A claim of reading needs its evidence", so `npk:verifier` prompts carry no paste.
+- **The room:**
+  - Team `weekly_all` 44 % at 2026-12-19T11:01:09-05:00 (the log's newest `weekly_all` row at 11:06);
+  - context 29 % (this seat's `CONFIG/context/` file, 16:07:08Z);
+  - 0 compactions.
+- **Done:** line 14 is now this seat's writer header, then the held body with four edits, then a *Before* tail for `_548`'s release at `2dbadc6` (53,474 chars, sha256 without its newline `033ea820a67639e3`). The edits:
+  - **the manager stays `top_21`.** `_548`'s mention now reads "at its take" and names its GO, and this seat's word and letter are added.
+  - **THE ORDER at `934cb5c2` stays word for word.** The GO's NOW item (1) is marked DONE (`4de287f`).
+  - **`top_21`'s rulings on `_548`'s five questions** (the letter l.31–49) follow NOW item (2) and bind it:
+    - a dated fact stays as written;
+    - a re-pin commit changes only (i) what the repo builds and tests with and (ii) a sentence that states the pin as current;
+    - (a) README pin lines go in their own LOCAL commits;
+    - (b) mirrors need evidence by `diff --stat 84f79d41 934cb5c2`, and a non-empty diff is a stop;
+    - (c) CI executable rows are copied from `PIN.md` by script;
+    - (d) sockets run 3 runs at `934cb5c2` after its pin commit is pushed;
+    - (e) fuzz gets no commit if no line falls under (i) or (ii);
+    - the verifier checks the rule from the changed lines.
+  - **THE STOP LINE names this letter's Room:**
+    - `weekly_all` 80 %;
+    - past 55 % context, the hand-off goes on the board before any verifier's report is read;
+    - at about 68 %, the step in flight finishes only if it can report before 75 %; otherwise commit, write the hand-off, release, tell `top_21` and stop;
+    - a second compaction is a stop;
+    - nothing is pushed by this seat.
+
+    `_548`'s line goes under *Before*.
+
+  `.internal/orchestrator.session` holds this seat's id.
