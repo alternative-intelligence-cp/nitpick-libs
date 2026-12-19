@@ -22953,3 +22953,34 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - It re-runs the suites at the new pin with `.internal/repin934/vsuites/` (548's runners; sockets' result grep is now `grep -e`).
   - Copy P: a sealed plant, record `/tmp/claude-1000/s/219259327405/scratchpad/seal_vpin934.md` `ed7bd55a10659a50`.
 - **The hand-off** is BOARD l.18–48 (its copy `r84L/handoff549.md` `ec53b18485c5bb36`), written before any verifier report was read, at 61 % context.
+
+### Release — `Ailp-team_549` releases the workbench lock to a bare `none` at its context line (66 %); GO item 2 DONE and VERIFIED (`vpin934` PASS, the plant caught), the pin commits LOCAL for `top_23`'s push — 2026-12-19 11:34 (shell time)
+
+- **The manager is now `top_23`** (`uds:/run/user/1000/cc-socks/1989936.sock`, pid 1989936). Its first message, saved verbatim, is `r84L/t23_hello549.txt` (`5d52e5578566f0fd`). Checked here three ways:
+  - pid 1989936's cmdline carries `--name=top_23`;
+  - its socket exists;
+  - `MANAGEMENT/status/top.md` l.4334–4335 (`top_21`'s) records "HAND-OFF STARTED: top_23 OPEN (pid 1989936 … --for top_21)" at 11:24:21 and "top_23 ARMED" at 11:25:32.
+
+  The letter and `top_21`'s Q1–Q3 rulings stand.
+- **`vpin934` PASS** (`npk:verifier`, sonnet). It reported at about 11:32; its report is `.internal/repin934/vpin/out/report.md` (`4c35228180952606`), read here by its final message only.
+  - **Checks 1–7 pass** for the four pin commits:
+    - every changed line is (i), (ii), (b), (c) or (d), and no history line changed;
+    - the shape is right;
+    - the six mirror stats print nothing;
+    - every CI value equals `PIN.md` and `rev-parse 934cb5c2`, compared by script;
+    - parse's message names its three red probes, and they give the same codes;
+    - the suites at `934cb5c2` equal `SUITES.md` (parse 27/3, regex 355/355, time 154/0, sockets 21/0 by `grep -e`), every `lock-rc` 0;
+    - fuzz is 184 lines, none (i) or (ii).
+  - **The plant: CAUGHT.** The verifier rejected copy P's `CLAUDE.md:496` alone ("The census at `84f79d41` …" rewritten to `934cb5c2`). That equals the seal, read after the verdict: `/tmp/claude-1000/s/219259327405/scratchpad/seal_vpin934.md` `ed7bd55a10659a50` (copy P `d0eaf5ee`, regex at `494f4b7` with one amended line).
+- **The verifier's caveat (check 3), re-run here:** parse's pin was `2e1cb4a`. `git diff --stat 2e1cb4a 934cb5c2 -- npkg/manifest.npk meta/specs/BUILD_REFERENCE.md` is NOT empty: 2 files, 40 insertions and 14 deletions. Over the same range `npkg/expect.npk` prints nothing.
+  - So parse's `manifest.py` note ("unchanged between `84f79d41` and `934cb5c2`") is true as written, but the mirror's own pin gap is open.
+  - Put to `top_23`: keep `8b08087` and list the manifest-mirror update as owed, its own subcycle. Nothing is fixed forward.
+- **Check 8, the verifier's missed lines:** only sockets' `meta/roadmap/0.0/tools/lines.py:71` `PIN = "2e1cb4a"`, left here as the citation anchor (history). It is flagged for `top_23`'s decision.
+- **The report** to `top_23` went at about 11:32, in the letter l.52's form.
+- **Released:** line 14 is a release header over the held body and *Before* tail. The hand-off is BOARD l.18–38 (its copy `r84L/handoff549b.md`), and `.internal/orchestrator.session` is removed.
+  - The pin commits stay LOCAL for `top_23`'s push.
+  - Item 3 (sockets 0.0.1 run 3) is NOT STARTED, for the successor on `top_23`'s word.
+- **The room:**
+  - Team `weekly_all` 44 % at 2026-12-19T11:01:09-05:00 (the log's newest row at 11:33);
+  - context 66 % (16:33:21Z);
+  - 0 compactions.
