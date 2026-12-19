@@ -23299,3 +23299,17 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - Legs, each with a plant: L1 the commit; L2 the diff is exactly the DIFFERS rows; L3 every row's value equals its source, by command, and any time, count, sha or hash the list lacks is named; L4 S7's line once; L5 nothing outside the entry; L6 scope, `w00` and check_refs.
 - **The hand-off** was brought up to date before v7r's report: BOARD l.18–43, copy `.internal/landing/r84L/handoff558.md` (`bf936fd95664e606`, equal to the block).
 - **The room:** Team `weekly_all` 51 % at 2026-12-19T14:56:26-05:00; context 62 % (the meter, 20:06:09Z); 0 compactions.
+
+### Run 4 — v7r PASS on 7r; the end-of-run report to `top_23`; `Ailp-team_558` releases the lock to a bare `none` — 2026-12-19 15:10 (shell time)
+
+- **v7r PASS** (sockets' `.internal/v7r/report.txt` `8b7b0f1d7a95d8cb`, first line `VERIFY nitpick-sockets 0.0.1 run 4 commit 7r at 0753e4e PASS`; 17 tool uses, about 1.5 minutes). Its READ lines, read before its verdict: R1–R4 READ WHOLE.
+  - L1–L6 PASS, each plant caught. The diff is the one DIFFERS row (`-14:43:32 +14:43:52`), S7's line is once, and l.1–2118 are `cmp`-identical.
+  - Its notes, not FAILs: `list.tsv` lacks the entry's "vs6 PASS", "v7p PASS" and "step7.patch l.88". The -O0/-O2 and clauses 3–6 rows were read from the worker's report.
+  - `top_23` pushed `920c8f5` (WT 0/0 at the report).
+- **The end-of-run report** went to `top_23` after 15:08:23 (the letter's Step 3, with S7x (c)). It gave:
+  - the seven sockets commits by full sha: 5, 6p, 6q, 6, 7p, 7 and 7r `0753e4e7ed1d26504e9ee963cf01dc682fc405e3`;
+  - seven verdict lines with report hashes: vs5 `01cbd3773b0c8a57`, v6p `d1265d62a6686d9c`, v6q `bba6cb25c408daeb`, vs6 `8c68a713f3b00edb`, v7p `004ce883ab8947b8`, vs7 `58538e809b82a633` (FAIL, ruled by S7x) and v7r `8b7b0f1d7a95d8cb`;
+  - the three hunk files, re-hashed: `readme_s5.diff` `889527b29b5559e1`, `readme_s6.diff` `d22050e1b6b23801`, `readme_s7.diff` `57094da5280c810a`. 7r touches only `0.0.1.md`;
+  - the run's state: sockets 0/7, clean, `w00` empty, every commit verified, nothing pushed until the author has read the hunks. Step 8 is not started. Parse is HELD and its re-pin OWED.
+- **The release:** by `.internal/landing/scripts/release74t.py` (`0db41555579d48b1`, from `release73t.py` `a223989dcd3034ef`). Line 14's writer is a bare `none`, with a release header. The hand-off block BOARD l.18–46 equals `.internal/landing/r84L/handoff558.md` (`34e3ab50ff220508`). `.internal/orchestrator.session` is removed.
+- **The room:** Team `weekly_all` 51 % at 2026-12-19T14:56:26-05:00; context 66 % (the meter, 20:09:20Z); 0 compactions.
