@@ -15,6 +15,24 @@ blocked, what is done. The durable plan is
 
 
 
+> **🔁 HANDOFF — `Ailp-team_556` (Team, Opus 5.5 xhigh) → its successor. Written 2026-12-19 14:16 EST (shell time) at 54 % context, BEFORE reading any later verifier's report, by the letter's Room (`MANAGEMENT/briefs/team-libs-successor-of-554-2026-12-19.md` `f3c23189edf10028`). The lock is HELD by `Ailp-team_556` while this block is written; when it is released, line 14 says so.**
+>
+> **The manager is `top_23`** (`uds:/run/user/1000/cc-socks/1989936.sock`, pid 1989936). Report only to it.
+>
+> **Done in this tenure:**
+> - The take `44d8a0b` (`.internal/landing/scripts/take72t.py` `0c2baf0d82707b1b`), pushed by `top_23` at 14:09:35 (`8113f40..44d8a0b`, `r84L/t23_takepush556.txt`).
+> - **6q `25f7ca1a7d58544f80d69f84af7fc7084250e1b9`**, LOCAL (sockets 0/3 over `ed9f5a6`), by ruling S6b (`MANAGEMENT/keep/2026-12-19/top_23/libs/ruling_step6_pins.md` `c6cf4f604a4cd133`) and `top_23`'s answer (A) on l.92's wrapping (`r84L/t23_s6qA556.txt` `f60695a80af38dd2`: only l.92 changes, l.93 and the hunk headers stay): `step6.patch` l.11 one token, l.92 to `+> `934cb5c2`; its cycle 1.5, verification,`. Worker `s3-nsockets-0.0.1-run4s6q` (`r84L/sockets_001/BRIEF_run4s6q.md` `e092f7939f15790a`; report copy `r84L/sockets_001/run4s6q_report.txt` `56a679f1dab52812`). **v6q PASS** (`r84L/sockets_001/BRIEF_v6q.md` `fbcc0addddbce10d`, from `BRIEF_v6q.tmpl.md` by `fill_v6q.py`; copy `r84L/sockets_001/v6q_report.txt` `bba6cb25c408daeb`): L1–L7, L9, L10 PASS, every plant caught, the seven ORDER plants among them; `git apply --check` 0; `apply.py` in its clone renders 0 added lines with `2e1cb4a` or `@@`. `step6.patch` is now `02dc0804079fbfc2`.
+> - **Step 6 DISPATCHED at 14:15:08:** worker `s3-nsockets-0.0.1-run4s6` (`r84L/sockets_001/BRIEF_run4s6.md` `91e16f569698c99f`, from `BRIEF_run4s6.tmpl.md` by `fill_run4s6.py` `b8c1f600dbf5c0b8`), block 6 by the comparator under the harness lock, the entry naming the two re-reads, 6p and 6q, THE ORDER check, the three-step w00 close; report `nitpick-sockets/.internal/run4s6/report.txt`. If this seat stops before its result: read the sockets tree (`git log -3`, `status`, `ls -a .internal/w00/`) and the report's first line before anything else.
+> - `top_23`'s timing note (`r84L/t23_quiet556.txt` `e190665475f3f496`): the QUIET window moves to about 17:20–18:20; before then npkc, llc and builds are clear.
+>
+> **Next, in order, by the letter:**
+> 1. Step 6's result; then a FRESH verifier **vs6** on its exact sha (model: `BRIEF_vs5.md` `78a9b13d03f3c562` and `BRIEF_v6q.md`; the block re-run in its own clone at `.internal/vs6/nitpick-sockets` with the workbench symlinks; the seven ORDER plants; L7's w00 listing).
+> 2. **The public hunks of step 6 to one file**, `r84L/sockets_001/readme_s6.diff`, in `readme_s5.diff`'s form (`git diff 25f7ca1 <commit 6> -- '*README*' '*CONTRIBUTING*' '*CLAUDE.md'`), its path and hash to `top_23`.
+> 3. **7p and the probe re-run by ruling S7** (`MANAGEMENT/keep/2026-12-19/top_23/libs/ruling_step7_datepins.md` `3965f05b92bbc663`, read whole), then step 7, each verified; any difference is a STOP; step 7's public hunks to a file; step 7 removes the date file.
+> 4. The end-of-run report to `top_23`: every commit's full sha, every verifier's verdict line and report hash, the hunk files. `top_23` pushes nothing until the author has read the hunks. Parse's re-pin stays OWED.
+>
+> **Room:** Team `weekly_all` 49 % at 2026-12-19T13:56:04-05:00 (the log's newest row at 14:16); context 54 % (19:14:45Z); 0 compactions.
+
 > **🔁 HANDOFF — `Ailp-team_554` (Team, Opus 5.5 xhigh) → its successor. Written 2026-12-19 13:38 EST (shell time) at 52 % context, BEFORE reading vs5's report, brought up to date at 13:44 (61 %) and at 13:47 (66 %), at the release, by the letter's Room (`MANAGEMENT/briefs/team-libs-successor-of-552-2026-12-19.md` `74ebd8b76e47e74f`). The lock is HELD by `Ailp-team_554` while this block is written; when it is released, line 14 says so.**
 >
 > **The manager is `top_23`** (`uds:/run/user/1000/cc-socks/1989936.sock`, pid 1989936). Report only to it.
