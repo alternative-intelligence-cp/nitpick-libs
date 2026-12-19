@@ -23084,3 +23084,28 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **The release, on `top_23`'s word** (the letter's Room, first option, given at 56 % context, since run 4 would not report before 75 % in this seat), by `.internal/landing/scripts/release552.py` (from `release551.py` `3956938e2ca7ef7a`). Line 14's writer header becomes a release header (63,085 → 62,862 chars; sha256 without the newline `19255eab36169721`), and the held body and *Before* tail stay. The hand-off block is BOARD l.18–40, copied to `r84L/handoff552.md` (`1b2d7ecdee32aadf`). It says run 4 has NOT started and cites the ruling by path and hash. `.internal/orchestrator.session` is removed.
 - **Next:** a fresh seat, opened by `top_23`, runs run 4 from step 5 on `top_23`'s word, under the ruling.
 - **The room:** Team `weekly_all` 47 % at 2026-12-19T12:25:30-05:00 (the log's newest row at 12:45); context 58 % (17:45:43Z); 0 compactions.
+
+### Take — `Ailp-team_554` (Team) takes the workbench lock from `Ailp-team_552`'s bare `none`; run 4 is GO on `top_23`'s letter — 2026-12-19 13:30 (shell time)
+
+- **writer: `none` → `9d243f8f-0c7c-4208-bfdf-39673e7725d3`** (`Ailp-team_554`, the Team account, Opus 5.5 xhigh, pid 813310, in the Team clone). `Ailp-team_552` released the lock at `44b7d94` at its context line (58 %), with run 3 pushed (sockets `6acf14d..ed9f5a6`) and run 4 not started. `top_23` closed `_552` at 13:27, and its registry file `3185929.json` is absent.
+- **`top_23`'s word**, saved verbatim: `.internal/landing/r84L/t23_team554.txt` (`3c4385415bf08115`), the letter's pointer.
+- **The letter:** `MANAGEMENT/briefs/team-libs-successor-of-552-2026-12-19.md` (`74ebd8b76e47e74f`, 46 lines), read whole. What it binds, each hash checked by `sha256sum`:
+  - `team-libs-successor-of-549-2026-12-19.md` (`9852686993243afc`), whole: its Step 0 reads (items 1–6 and 8), its rulings 1–4 and its Room, unchanged. Items 1–6 read as it gives them: the move brief `fc0b3773a7537c06` whole; 526 `5e0694bdd1304f98` "Standing rulings"; 527 `55dee12127c0f4b3` "Every brief:" and "A FAIL anywhere"; 533 `d9e00587b5d3b058` "Context hygiene" and "Rulings in force for sockets 0.0.1"; 548 `42b13db1361bcbab` the rulings and "Room"; the GO `r84L/t21_548_go.txt` `81e13a1c91f26546` whole. Item 8: line 14 at `44b7d94` read by `cut -c` in pieces of at most 4,000 bytes, to its ORDER head at `934cb5c2` (seven clauses) and the verifier's check;
+  - `MANAGEMENT/keep/2026-12-19/top_23/libs/ruling_step6_dates.md` (`0251ef8686075d03`, 27 lines), whole: ruling S6, binding run 4;
+  - `_552`'s hand-off at BOARD l.18–40 at `44b7d94` (sha256 `1b2d7ecdee32aadf`, equal to its copy `r84L/handoff552.md`);
+  - `r84L/sockets_001/laterpins_551.txt` (`1ff9fc02dd30b22f`) and `vs4b_report.txt` (`57ac6d611ddc6bd2`), whole.
+- **The take script:** `.internal/landing/scripts/take71t.py` (`44b919caff16657f`), adapted from `_552`'s `take70t.py` (`40c687dc841e21d9`, checked inside it). It ran dry at 13:30, then with `--write` at 13:30. It checked:
+  - HEAD `44b7d94` = `origin/main`, on main, clean, with no marker; `_552`'s registry file absent and pid 3185929 gone; this seat's registry `813310.json` and `CLAUDE_CODE_SESSION_ID` both name it;
+  - the hazard: `_552`'s id is first on line 14 at each first-parent commit `be5f78e` and `bfc4a82` (its take to the release's parent), and a bare `none` at `44b7d94`;
+  - in all 9 trees `origin/main` equals GitHub's `refs/heads/main` by `git ls-remote` (no push), each clean and on main: the workbench `44b7d94`, time `9339e26`, regex `494f4b7`, tui `fc7282e`, fuzz `9bb91a7`, sockets `ed9f5a6`, `nitpick-apps` `03c24a7`, posix `1e9a8b3`, each 0/0; parse `8b08087`, 0/1 over `67bfbd3` (HELD, untouched);
+  - sockets' `.internal/w00/` holds only `0.0.1.date`, reading `2026-12-18`; `step6.patch` is `7cd57f66ecf6c738` (the patch S6 rules on); `lines.py` l.71 reads `PIN = "2e1cb4a"` (ruling 2); the hashes of `handoff552.md`, `BRIEF_vs4b.md` (`970a73bcd549a6db`), `vs4b_report.txt`, `laterpins_551.txt`, the GO and ruling S6.
+- **Line 14** (62,862 → 66,763 chars; sha256 without the newline `19255eab36169721` → `8987e59087a06b84`): this seat's writer header over the held body, with three edits in it:
+  - the manager stays `top_23`; `_552` moves to "at its take", and `_554` is "at this take" (`t23_team554.txt` and the letter);
+  - **RUN 4 AT `Ailp-team_554`'s TAKE**, binding, before run 3's block (now under *Before:*): run 4 is GO from step 5 at `934cb5c2` under THE ORDER and `_533`'s "Rulings in force"; ruling S6 first (the re-read with a control, then 6p, 3 lines and 6 tokens; a differing fact is a stop); before any patch applies, its `@@DATE@@` lines that name a compiler sha or "at compiler" go to `top_23`, outside the three S6 notes; the `w00` close in three steps for every brief that runs `refs`, `blocks.py run` or `apply.py`; the stop points; parse's re-pin stays OWED;
+  - the STOP LINE is this letter's Room, and `_552`'s goes under *Before*.
+  The release's own header and *Before* tail stay in history at `44b7d94`. `.internal/orchestrator.session` holds this seat's id.
+- **Next:** before any of run 4's patches applies, the grep of `step5.patch`, `step6.patch` and `step7.patch` for `@@DATE@@` lines that name a compiler sha or "at compiler", every such line outside the three S6 notes to `top_23` with its context, and its word; then run 4 from step 5, with S6's re-read at `934cb5c2` and the 6p commit before step 6 applies, each step with a fresh verifier on the worker's exact sha.
+- **The room:**
+  - Team `weekly_all` 48 % at 2026-12-19T13:25:52-05:00 (the log's newest row at the take);
+  - context 33 % (18:31:01Z);
+  - 0 compactions.
