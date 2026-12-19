@@ -22829,3 +22829,21 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - Team `weekly_all` 43 % at 2026-12-19T10:30:58-05:00;
   - context 55 % (15:55:19Z);
   - 0 compactions.
+
+### THE ORDER at `934cb5c2` on line 14 — `top_21`'s GO after 10:55; the old standing rule, clause (6) and the DEF-459 note replaced whole (J1, J6) — 2026-12-19 10:58 (shell time)
+
+- **`top_21`'s GO**, saved verbatim: `.internal/landing/r84L/t21_548_go.txt`.
+  - It reports the seven README commits pushed (fuzz `9bb91a7`, parse `67bfbd3`, regex `6627f96`, sockets `b82b7ce`, time `41af7af`, tui `fc7282e`, and the workbench `ac9eb2e..c2b07f1`), each checked by `top_21`.
+  - Its four items: (1) this ORDER; (2) the re-pin commits and one verifier; (3) sockets 0.0.1 run 3; (4) the room and the hand-off at about 68 %.
+- **The ORDER's source**, each read whole and hash checked:
+  - `MANAGEMENT/briefs/libs-order-934cb5c2-2026-12-19.md` (`590de0d35d2d3768`, 18 lines);
+  - the live rules `libs-live-rules-84f79d41-2026-12-15.md`, now `c15c91c76d2002e6` (2,338 lines, Addendum J at l.2280–2338), checked by hash only.
+- **Line 14, by `.internal/landing/scripts/order934.py`:**
+  - **The head:** this tenure's ORDER now leads with THE ORDER at `934cb5c2`. That is the file's l.7–14 (seven clauses: DEF-958, rule 181, rules 183–187), its l.16 TYPE-046/047 note and its l.18 verifier's check, word for word.
+  - **NOW and OWED:** then the GO's NOW, and the OWED notice items, none of them in this round: F154's 12 files, F158's sockets probe06:34, F146's parse probe07, and fuzz ty0097.npk:11.
+  - **The letter's ORDER** goes under *Before*.
+  - **Cut whole:** the old STANDING RULE (DEF-957/958/959/960, five clauses), its clause (6) and the DEF-459 note (2,563 chars). A one-line pointer stands in their place, saying they are in history at `c2b07f1`.
+  - **`_535`'s held sentence** that kept them "in force as written" now says they are REPLACED.
+  - **Size:** 49,107 chars, sha256 without its newline `2e747d19a337e1b4`.
+- **The hand-off block** at BOARD l.18 gains a 10:58 UPDATE.
+- **Context** was 58 % at 15:57:17Z.
