@@ -23390,3 +23390,22 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **`top_23`'s words**, saved verbatim: the take pushed at 15:32:07 (`.internal/landing/r84L/t23_takepush560.txt` `8b58b68d4e65ed9b`); the QUIET window moved earlier, to about 16:15 until `top_23`'s CLEAR, so anything that runs npkc, llc or a build ends by 16:10 or waits (`.internal/landing/r84L/t23_quiet560.txt` `5ae6a9242c5c11a3`).
 - **The worker** `s3-nsockets-0.0.1-run4s8p` (npk:worker, sonnet) dispatched at 15:34 on `.internal/landing/r84L/sockets_001/BRIEF_run4s8p.md` (`76fd6ba219d29c23`). It takes the nine keys by command from run4s8b's `block8.out` (`fe15123321ab7523`), re-keys `census.txt`'s nine `hit:` numbers by script, and runs block 8. The first compare may differ only on the five `# expect 8` lines S8 names, and each got text is copied from the compare log into `0.0.1.md` by script. The second run must give `SAME 8`. Then it commits 8p, with nothing else changed; any other difference is a STOP before any commit.
 - **The hand-off** is BOARD l.18–32, written at 59 % context (the meter, 20:34:15Z) before any report, by the letter's Room; its copy is `.internal/landing/r84L/handoff560.md` (`8a48895c946b48cf`).
+
+### Run 4 — v8p stopped at a permission prompt; v8p2 PASSES 8p; `top_23`'s word to go on to block 8 again and v8b — 2026-12-19 18:24 (shell time)
+
+- **v8p** (`s3-nsockets-0.0.1-v8p`, npk:verifier, sonnet) was dispatched at 15:37 on `.internal/landing/r84L/sockets_001/BRIEF_v8p.md` (`7df9ce137d0d956b`). From about 15:40 it sat at a permission prompt over its Bash heredoc write of its report, which no seat may answer. On `top_23`'s word (`.internal/landing/r84L/t23_v8pstop560.txt` `2c9cb3bf5c289ead`) it was stopped at 18:17, unreported. Its partial files in sockets' `.internal/v8p/` are no evidence and were not read.
+- **QUIET** ran from 15:59 to `top_23`'s CLEAR at 18:15 (`.internal/landing/r84L/t23_clear560.txt` `11b54ac5d625003d`). Only v8p was out, and it compiles nothing.
+- **v8p2** (`s3-nsockets-0.0.1-v8p2`, npk:verifier, sonnet) was dispatched at 18:18 on `.internal/landing/r84L/sockets_001/BRIEF_v8p2.md` (`19ef492209a95539`). That is v8p's brief with three changes: its own folder, the report written by the Write tool, and `top_23`'s ruling for L6 (the `$REPO/.git` directory entry alone is left out of the no-write find).
+- **npk:verifier has no Write tool**, and the dispatcher did not check that before dispatch, so v8p2 verified and stopped short of the write. On `top_23`'s ruling (`.internal/landing/r84L/t23_v8p2rule560.txt` `7f22e9673e91e5fe`), v8p2 was resumed to give its whole report as its final message. The dispatcher's script then copied that message byte for byte from v8p2's transcript into sockets' `.internal/v8p2/report.txt`, asserting its first line. The transcript is this session's `subagents/agent-a8df36efcfa6d42d9.jsonl`, sha256 `e40dd3bbd7e022ec0440c5ac8c0a0cfe3cb64a5f0e09f88562abd46a197eb0dd` at the copy, and the message is `msg_011CiBwjac7Gtji5Djaxgdin`, 23:22:59.865Z.
+- **v8p2's verdict:** `VERIFY nitpick-sockets 0.0.1 run 4 commit 8p at 440dafe PASS`, report sha256 `232a3ba013d9d4f1a56be0f0d2e777adc27290ceeb39af25134984ce3586314a` (92 lines). R1-R4 READ WHOLE; L0, (a)-(e) and L6 PASS; 7 plants caught.
+  - (a): nine rows, README.md +14 for five and ci.yml +3 for four, each equal to the net lines `b82b7ce` and `26dea93` put above it.
+  - (b): 6 record lines (l.2102; l.2119, 2123, 2124, 2126, 2128).
+  - (c): 5 changed `# expect 8` lines (l.1058, 1059, 1149, 1412, 1416).
+  - (e): `SAME 8` in its own clone, its output equal to the worker's `block8p.out`.
+- **8p stands:** sockets `440dafe034d3c272b0342b7d0a3598b1d96c2499`, LOCAL, 0/8.
+- **`top_23`'s word** (`.internal/landing/r84L/t23_goon560.txt` `f6403b0228eb6df2`):
+  - the PASS and the filing are accepted, and there is no release before the 68 % line;
+  - go on to block 8 again with the §5 mapping and the census-class read, then v8b. v8b's brief checks its own agent type's tools, and its report comes as its final message, copied by script;
+  - the author has approved run 4's three hunk files, and the sockets push goes after v8b passes.
+- **The hand-off** at BOARD l.18–35 was brought up to date at 33 % context (the meter, 23:23:29Z). Its copy is `.internal/landing/r84L/handoff560.md` (`d7d250f4e8e7d115`).
+- **The room:** Team `weekly_all` 52 % and context 33 % (the meter, 23:23:29Z); 1 compaction.
