@@ -23451,3 +23451,53 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **The release:** `.internal/landing/scripts/release76t.py` sets line 14's writer to a bare `none` and puts the hand-off block, brought up to date at 59 % context (the meter, 23:45:37Z), at BOARD l.18 (copy `.internal/landing/r84L/handoff560.md`). `.internal/orchestrator.session` is removed.
 - **The sockets push** is done by `top_23`: sockets' origin/main is `440dafe034d3c272b0342b7d0a3598b1d96c2499`, 0/0, by command at the release; the workbench is 0/0 over `ca8ca36`. Commit 8, step 8's record, is not this tenure's.
 - **The room:** Team `weekly_all` 52 % and context 59 % (the meter, 23:45:37Z); 1 compaction.
+
+### Take — `Ailp-team_561` (Team) takes the workbench lock from `Ailp-team_560`'s bare `none`; commit 8, step 8's record, on `top_23`'s letter, with `top_24` as manager — 2026-12-19 18:57 (shell time)
+
+- **writer: `none` → `2c487305-2582-496f-b55e-4b5850f07041`** (`Ailp-team_561`, the Team account, Opus 5.5 xhigh, pid 1733615, in the Team clone). `Ailp-team_560` released the lock at `a9ebe92` after v8b's PASS of block 8 on 8p, at 59 % context. `top_23` pushed run 4's eight sockets commits, so sockets' origin/main is 8p `440dafe034d3c272b0342b7d0a3598b1d96c2499`, 0/0. `_560`'s registry file `1298844.json` is absent and pid 1298844 is gone.
+- **The managers.** `top_23`'s pointer to the letter is saved verbatim as `.internal/landing/r84L/t23_team561.txt` (`2b8f26b9f40e4778`).
+  - `top_24` then wrote that it is the manager from now on (`t24_hello561.txt` `21e1ca5c1fa1689f`). This seat checked that before acting on it:
+    - `ps` shows pid 1746105 started 18:52:30 with `--name=top_24`;
+    - MANAGEMENT's `status/top.md` l.4449–4451 logs `top_24` OPEN at 18:52:31 (`--for top_23`) and ARMED at 18:53:36.
+  - This seat's Step 0 line went to `top_24` at 18:55. `top_24` accepted the read-in and said go (`t24_go561.txt` `ecbc53da0aacbf59`). Its ruling: the letter binds the Step 0 reads in `_560`'s letter, not the chain below `_559`'s letter. `top_23` closed at 18:54:16.
+- **The letter:** `MANAGEMENT/briefs/team-libs-successor-of-560-2026-12-19.md` (`d9e6f5db33c64c47`, 38 lines), read whole. What it binds, each hash checked by `sha256sum` and each read whole:
+  - `team-libs-successor-of-559-2026-12-19.md` (`8a2b1f63bbb44914`), `_560`'s letter: its Step 0 reads, its Room, and its additions (i) and (ii). Its Step 0 items:
+    - `team-libs-successor-of-558-2026-12-19.md` (`8420a99ef6c1088a`);
+    - S8 (`8b8bdb7abc70bcc3`);
+    - `r84L/handoff559.md` (`dd4fa8d241fce431`);
+    - sockets' `.internal/run4s8b/report.txt` (`7b544df4fdb42407`);
+    - `r84L/sockets_001/BRIEF_run4s8b.md` (`35fbd8e3c8718408`) and `BRIEF_v8b.md` (`83a6b9c054605305`).
+  - **S8**, `MANAGEMENT/keep/2026-12-19/top_23/libs/ruling_step8_rekey.md` (`8b8bdb7abc70bcc3`), and `top_23`'s `2cc11d42` ruling as `_560` saved it, `r84L/t23_rule2cc560.txt` (`9a5aa05d2a5d1dcc`).
+  - `_560`'s hand-off, BOARD l.18–42 at `a9ebe92` (copy `r84L/handoff560.md` `cb9382ed492ecb21`, equal to the block by the take script), and the reports it names:
+    - sockets' `.internal/run4s8c/report.txt` (`8827c12089e52863`);
+    - sockets' `.internal/v8b/report.txt` (`30d74464ec8689b9`).
+  - The plan, sockets' `meta/roadmap/0.0/0.0.1.md` (`842c94dbaef9e1c4`): step 8 l.755–790 (the record's text), §3 l.342–379 (the CI read), and the REPORT block's form (the worker skill's §9, with its §7).
+  - The cycle README's 0.0.1 boxes, `meta/roadmap/0.0/README.md` l.354–363: nine boxes, all unticked.
+- **The take script:** `.internal/landing/scripts/take77t.py` (`364bc9bb749a98a8`), adapted from `_560`'s `take76t.py` (`ee5090dacde8d03d`, checked inside it). Every replacement in it asserts its exact count. It ran dry at 18:57, then with `--write` at 18:57. It checked:
+  - HEAD `a9ebe92` = `origin/main`, on main, clean, with no marker;
+  - `_560`'s registry file absent and pid 1298844 gone;
+  - this seat's registry `1733615.json` and `CLAUDE_CODE_SESSION_ID` both name it;
+  - the hazard: `_560`'s id is first on line 14 at each first-parent commit `1cb093f`, `4d2030a` and `ca8ca36` (its take to the release's parent), and line 14 is a bare `none` at `a9ebe92`;
+  - all 9 trees are clean and on main, each `origin/main` equal to GitHub's `refs/heads/main` by `git ls-remote` (no push):
+    - 0/0: the workbench `a9ebe92`, time `9339e26`, regex `494f4b7`, tui `fc7282e`, fuzz `9bb91a7`, `nitpick-apps` `03c24a7`, posix `1e9a8b3`, and sockets `440dafe` (each run-4 commit below it by full sha, down to `ed9f5a6`);
+    - 0/1: parse `8b08087` over `67bfbd3` (HELD, untouched);
+  - sockets' `.internal/w00/` is empty; `0.0.1.md` is `842c94dbaef9e1c4`; `step6.patch` is `02dc0804079fbfc2` and `step7.patch` is `21c0e7af03562563`; `lines.py` l.71 reads `PIN = "2e1cb4a"`; `r84L/sockets_001/readme_s8.diff` does not exist yet;
+  - the hashes of the letters, the five rulings S6, S6b, S7, S7x and S8, `_560`'s hand-off and briefs, and its reports:
+    - `run4s8p` (and `block8p.out` `70655c4666bfc4ed`);
+    - `v8p2`;
+    - `run4s8c` (and its `block8.out`, `map.tsv`, `census_ii.tsv`);
+    - `v8b`.
+- **Line 14** (88,568 → 92,624 chars; sha256 without the newline `43c12f34e1a8c0ec` → `1395d988cc82a2c9`) is this seat's writer header over the held body, with four edits in it:
+  - **the manager:** `top_24` from this take (its socket `uds:/run/user/1000/cc-socks/1746105.sock`, pid 1746105), with `top_23` under *Before:*. `_560` moves to "at its take".
+  - **RUN 4 STEP 8: COMMIT 8, THE RECORD, AT `Ailp-team_561`'s TAKE**, binding, before `_560`'s RUN 4 STEP 8: 8p, v8p, BLOCK 8 AGAIN AND v8b block, which is now under *Before:*. It holds the letter's order:
+    1. commit 8 by a worker, every figure by command from its source, with §5's stale prose figures as a noted difference and the rulings by path and hash;
+    2. a fresh verifier, with a plant, whose report is its final message, copied by the dispatcher's script;
+    3. the README's rendered hunk in `r84L/sockets_001/readme_s8.diff`, for the author;
+    4. the report to `top_24`, then the record, the release to a bare `none`, and the stop.
+  - **the STOP LINE:** this letter's Room (unchanged, every figure from a command or the meter), reporting to `top_24`. `_560`'s stop line goes under *Before*.
+  - The release's own header and *Before* tail stay in history at `a9ebe92`. `.internal/orchestrator.session` holds this seat's id.
+- **Next:** commit 8 by a worker, then a fresh verifier.
+- **The room:**
+  - Team `weekly_all` 53 % at 2026-12-19T18:27:44-05:00 (the log's newest row at the take);
+  - context 53 % (`CONFIG/context/`, written 23:58:02Z);
+  - 0 compactions.
