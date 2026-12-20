@@ -23501,3 +23501,17 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - Team `weekly_all` 53 % at 2026-12-19T18:27:44-05:00 (the log's newest row at the take);
   - context 53 % (`CONFIG/context/`, written 23:58:02Z);
   - 0 compactions.
+
+### Run 4 — commit 8, step 8's record, committed by its worker; the README's hunk file; v8r dispatched; `Ailp-team_561`'s hand-off — 2026-12-19 19:08 (shell time)
+
+- **`top_24` pushed the take** `f098fd7cca02c5f85b57da23846d393404843b88` at 18:59:39. Its word is saved as `.internal/landing/r84L/t24_takepush561.txt`.
+- **Commit 8's worker:** `s3-nsockets-0.0.1-run4s8r` (npk:worker, sonnet), brief `r84L/sockets_001/BRIEF_run4s8r.md` (`08a54f23b804806e`), 19:02:27–19:05:56. Its report is sockets' `.internal/run4s8r/report.txt`, sha256 `74ba3b540ec17e763deb3c8f8f265b8e0e9e431cc2851683d1ba405d2c6e0948`, STATUS: DONE.
+  - **Commit 8** is sockets `19e3a7ad2236a5232989f0a86806ab3e0f378b3f`, parent 8p `440dafe034d3c272b0342b7d0a3598b1d96c2499`, LOCAL (0/1). Its subject is the plan's (l.787–788), word for word. By this seat's commands, its numstat is `meta/roadmap/0.0/0.0.1.md` 69 1 and `meta/roadmap/0.0/README.md` 9 9; porcelain is empty; `w00` is empty.
+  - In the worker's final message: CI run `50555519214` on `440dafe0` is `success`, with job `build` `155993946321` `success` and every green line of §3 in its log; 9 of 9 boxes ticked; a figure list of 39 rows; `check_refs` clean; `check_record` `record clean` after the commit.
+  - Box 9 ("probes 15b … and 16 … exit 0 at both legs") was ticked on the §6 reading: probe 16 exits 0 at both legs, and 15b is refused in `tests/probe/refused/`. The REPORT's `for-the-author` asks the manager to confirm. The worker also says a few record-line numbers in its figure list, near l.2194, are off by up to 3.
+- **The README's rendered hunk:** `.internal/landing/r84L/sockets_001/readme_s8.diff`, sha256 `9329f04151bea32513d3bfa83b4f4087fcfa4b1b1b0736609f501a4fe09b49d8`. It is 29 lines: one hunk, `@@ -352,15 +352,15 @@`, with nine `- [ ]` lines become `- [x]`. It is `git diff 440dafe 19e3a7a -- meta/roadmap/0.0/README.md`. `top_24` holds it for the author.
+- **v8r dispatched** at 19:06: `s3-nsockets-0.0.1-v8r` (npk:verifier, sonnet), brief `r84L/sockets_001/BRIEF_v8r.md` (`59dc6d7549b90f29`, filled from `BRIEF_v8r.tmpl.md`).
+  - Its legs: R1–R5 read whole; L1 the commit, with a plant; L2 exactly the two files, with l.1–2130 unchanged apart from the title, with a plant; L3 every figure by its source, with a plant; L4 the CI run; L5 the quoted §5 and `# expect 8` lines and the rulings' hashes; L6 the REPORT block, `check_record` and `check_refs`; L7 the nine boxes; L8 the close.
+  - Its report is its final message. `.internal/landing/scripts/copyfinal561.py` copies it byte for byte into sockets' `.internal/v8r/report.txt`. Before use, the script reproduced v8b's filed report from v8b's transcript, `cmp`-equal (`30d74464…`, message `msg_011CiBySVoeD2SdMPsCFgUpL`).
+- **The hand-off** is at BOARD l.18 (`.internal/landing/scripts/handoff561.py`), written before v8r's report is read, by the letter's Room.
+- **The room:** Team `weekly_all` 53 % at 2026-12-19T18:27:44-05:00 (the log's newest row); context 63 % (the meter, 00:06Z); 0 compactions.

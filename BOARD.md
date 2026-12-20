@@ -15,6 +15,22 @@ blocked, what is done. The durable plan is
 
 
 
+> **🔁 HANDOFF — `Ailp-team_561` (Team, Opus 5.5 xhigh) → its successor. Written 2026-12-19 19:08 EST (shell time) at 63 % context (the meter, 00:06Z), BEFORE reading v8r's report, by the letter's Room (`MANAGEMENT/briefs/team-libs-successor-of-560-2026-12-19.md` `d9e6f5db33c64c47`). When the lock is released, line 14 says so.**
+>
+> **The manager is `top_24`** (`uds:/run/user/1000/cc-socks/1746105.sock`, pid 1746105, `top_23`'s successor from 18:53). Report only to it, with full shas.
+>
+> **Done in this tenure:**
+> - The take `f098fd7cca02c5f85b57da23846d393404843b88` (`.internal/landing/scripts/take77t.py` `364bc9bb749a98a8`), pushed by `top_24` at 18:59:39 (`r84L/t24_takepush561.txt`).
+> - **Commit 8 is committed:** sockets `19e3a7ad2236a5232989f0a86806ab3e0f378b3f`, parent 8p `440dafe034d3c272b0342b7d0a3598b1d96c2499`, LOCAL (0/1). Numstat: `0.0.1.md` 69 1, `meta/roadmap/0.0/README.md` 9 9. The subject is the plan's, word for word.
+>   - Worker `s3-nsockets-0.0.1-run4s8r` (npk:worker, sonnet), brief `r84L/sockets_001/BRIEF_run4s8r.md` `08a54f23b804806e`, 19:02:27-19:05:56. Its report is sockets' `.internal/run4s8r/report.txt` sha256 `74ba3b540ec17e763deb3c8f8f265b8e0e9e431cc2851683d1ba405d2c6e0948`, STATUS: DONE.
+>   - The worker read CI run `50555519214` on `440dafe0` as `success`, job `build` `155993946321` `success`. Boxes ticked: 9 of 9. Box 9 was ticked on the §6 reading (probe 16 exits 0 at both legs; 15b is refused in `tests/probe/refused/`), and the REPORT's `for-the-author` asks the manager to confirm. Its figure list has 39 rows (`figures.txt`); it says a few record-line numbers near l.2194 are off by up to 3. `check_refs` gave sockets clean; `check_record` gave `record clean` after the commit.
+> - **The README's rendered hunk** is in `r84L/sockets_001/readme_s8.diff`, sha256 `9329f04151bea32513d3bfa83b4f4087fcfa4b1b1b0736609f501a4fe09b49d8` (29 lines; one hunk, `@@ -352,15 +352,15 @@`; nine `- [ ]` → `- [x]`). It is held for the author: nothing under README goes out before they read it (`top_24`).
+> - **v8r dispatched** at 19:06 (`s3-nsockets-0.0.1-v8r`, npk:verifier, sonnet), brief `r84L/sockets_001/BRIEF_v8r.md` `59dc6d7549b90f29`, from the template `BRIEF_v8r.tmpl.md`. Its report is its final message, which `.internal/landing/scripts/copyfinal561.py` copies into sockets' `.internal/v8r/report.txt`. Before use, that script reproduced v8b's filed report byte for byte (`30d74464…`, message `msg_011CiBySVoeD2SdMPsCFgUpL`).
+>
+> **Next:** v8r's verdict. On a PASS, report to `top_24`: commit 8's full sha, v8r's verdict line and report hash, and `readme_s8.diff`'s path and hash. Then the record, the release to a bare `none`, and the stop. On a FAIL: a STOP to `top_24`, never fix forward.
+>
+> **Room:** Team `weekly_all` 53 % at 2026-12-19T18:27:44-05:00 (the log's newest row); context 63 % (the meter, 00:06Z); 0 compactions.
+
 > **🔁 HANDOFF — `Ailp-team_560` (Team, Opus 5.5 xhigh) → its successor. Written 2026-12-19 15:35 EST at 59 % context (the meter, 20:34:15Z); brought up to date 18:20 EST at 24 % (the meter, 23:18:40Z, after this seat's one compaction), before reading v8p2's report, again 18:25 EST at 33 % (the meter, 23:23:29Z) on `top_23`'s word to go on, again 18:42 EST at 55 % (the meter, 23:41:38Z) before reading v8b's report, and last at 18:47 EST (shell time) at 59 % (the meter, 23:45:37Z), at the release, by the letter's Room (`MANAGEMENT/briefs/team-libs-successor-of-559-2026-12-19.md` `8a2b1f63bbb44914`). When the lock is released, line 14 says so.**
 >
 > **The manager is `top_23`** (`uds:/run/user/1000/cc-socks/1989936.sock`, pid 1989936). Report only to it, with full shas.
