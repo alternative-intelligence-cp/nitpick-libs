@@ -23515,3 +23515,31 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - Its report is its final message. `.internal/landing/scripts/copyfinal561.py` copies it byte for byte into sockets' `.internal/v8r/report.txt`. Before use, the script reproduced v8b's filed report from v8b's transcript, `cmp`-equal (`30d74464…`, message `msg_011CiBySVoeD2SdMPsCFgUpL`).
 - **The hand-off** is at BOARD l.18 (`.internal/landing/scripts/handoff561.py`), written before v8r's report is read, by the letter's Room.
 - **The room:** Team `weekly_all` 53 % at 2026-12-19T18:27:44-05:00 (the log's newest row); context 63 % (the meter, 00:06Z); 0 compactions.
+
+### Run 4 — v8r PASSES commit 8; `top_24`'s box-9 ruling and commit 8b; Step 2's report to `top_24`; `Ailp-team_561` releases the lock to a bare `none` — 2026-12-19 19:12 (shell time)
+
+- **v8r PASSES commit 8:** `VERIFY nitpick-sockets 0.0.1 run 4 commit 8 at 19e3a7a PASS` (19:06:29–19:08:25). Its report is sockets' `.internal/v8r/report.txt`, sha256 `37d8b1976f4680e006138a4f4e5bbfb0babb51cfcc3527615bed1f9d0a865aaa` (112 lines). `copyfinal561.py` copied it byte for byte from v8r's final message `msg_011CiC1EeVvWi7QYLKrDZtqt`. In it:
+  - R1–R5 READ WHOLE;
+  - L1: the subject is byte-equal to the plan's l.787–788, with its trailers;
+  - L2: exactly the two files; `0.0.1.md` has two hunks (the title → `DONE (2026-12-19)` and +68 after l.2130), and l.2–2130 are byte-equal, so §5 and `# expect 8` are untouched;
+  - L3: every figure checked against its source;
+  - L4: CI `50555519214` on `440dafe0` is `success`, job `build` `155993946321` is `success`, the log is 19769 B, and its 11 green lines are present;
+  - L5: the quoted §5 and `# expect 8` lines are word for word, and all six ruling hashes match;
+  - L6: `check_record` gave `record clean` and `check_refs` gave `All clean.`;
+  - L7 the nine boxes and L8 the close: PASS;
+  - three plants caught.
+  `top_24` accepted the PASS at 19:09:19, after checking the report's hash itself.
+- **`top_24` pushed the record** `0af0353548b4e113dee7155aaa95cc6e1d8d3e1b` at 19:08:50.
+- **`top_24`'s ruling on box 9** (19:08:57, confirmed 19:09:39): it does not confirm the tick as worded, because box 9 said probes 15b and 16 "exit 0 at both legs" and 15b is refused at `84f79d41`. Its ruling: commit 8b on commit 8, touching the cycle README's l.363 only. The new line is §6's l.1575–1576 words, without "(block 7)", ticked, and copied by script. A note in this seat's RECORD is enough; there is no new verifier, and `top_24` checks 8b itself. `0.0.1.md` stays as v8r passed it.
+- **Commit 8b:** sockets `16ece5d91e083d5a1e13f49089772c889a233da0`, parent commit 8 `19e3a7ad2236a5232989f0a86806ab3e0f378b3f`, LOCAL (0/2).
+  - It was made by worker `s3-nsockets-0.0.1-run4s8bb` (npk:worker, sonnet), 19:09:51–19:10:04, with the subject `cycle 0.0.1: 8b — the cycle README's box 9 in §6's words (top_24's ruling)`.
+  - Numstat is `meta/roadmap/0.0/README.md` 1 1, one hunk `@@ -363 +363 @@`.
+  - This seat's check: l.363 equals `- [x] ` + §6 l.1575 (without its `- [ ] `) + one space + l.1576 stripped, without ` (block 7)`; no trailing space.
+- **The README's rendered hunks, for the author:**
+  - `r84L/sockets_001/readme_s8.diff`, `9329f04151bea32513d3bfa83b4f4087fcfa4b1b1b0736609f501a4fe09b49d8`: commit 8, 29 lines;
+  - `r84L/sockets_001/readme_s8b.diff`, `f8161a774fd4524ee72882454ee805de32b1178bd933931fb8d86823821d661e`: `440dafe` to 8b, README only, 29 lines.
+  `top_24` holds both: nothing under README goes out before the author reads it.
+- **Step 2's report went to `top_24`** at 19:08 (commit 8's full sha, v8r's verdict line and report hash, `readme_s8.diff`). 8b's sha, parent, numstat and `readme_s8b.diff`'s hash followed by 19:10:49.
+- **The release:** `.internal/landing/scripts/release77t.py` sets line 14's writer to a bare `none` and puts the hand-off block, brought up to date, at BOARD l.18 (copy `.internal/landing/r84L/handoff561.md`). `.internal/orchestrator.session` is removed.
+- **Left for the next seat, on `top_24`'s word:** the author's read of the two hunk files; the sockets push of commits 8 and 8b; and that push's CI read.
+- **The room:** Team `weekly_all` 53 % at 2026-12-19T18:27:44-05:00 (the log's newest row at the take); context 72 % (the meter, 00:10:47Z); 0 compactions.
