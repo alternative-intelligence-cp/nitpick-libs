@@ -23543,3 +23543,35 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **The release:** `.internal/landing/scripts/release77t.py` sets line 14's writer to a bare `none` and puts the hand-off block, brought up to date, at BOARD l.18 (copy `.internal/landing/r84L/handoff561.md`). `.internal/orchestrator.session` is removed.
 - **Left for the next seat, on `top_24`'s word:** the author's read of the two hunk files; the sockets push of commits 8 and 8b; and that push's CI read.
 - **The room:** Team `weekly_all` 53 % at 2026-12-19T18:27:44-05:00 (the log's newest row at the take); context 72 % (the meter, 00:10:47Z); 0 compactions.
+
+### Take — `Ailp-team_565` (Team) takes the workbench lock from `Ailp-team_561`'s bare `none`; the re-pin to `934cb5c2` and the libraries' suites, on `top_25`'s brief — 2026-12-21 15:29 (shell time)
+
+- **writer: `none` → `e1331bcf-fe1e-40f7-9e36-e61078538574`** (`Ailp-team_565`, the Team account, Opus 5.5 xhigh, pid 1408122, in the Team clone). `Ailp-team_561` released the lock at `5993802` after v8r's PASS of sockets 0.0.1's commit 8 (`19e3a7a`) and commit 8b (`16ece5d`), at 72 % context. Sockets' origin/main is now `16ece5d91e083d5a1e13f49089772c889a233da0`, 0/0, so commits 8 and 8b are pushed. `_561`'s registry file `1733615.json` is absent and pid 1733615 is gone.
+- **The manager is `top_25`** (`uds:/run/user/1000/cc-socks/1376863.sock`, pid 1376863; `/proc` shows `--name=top_25`). Its opening message, naming the brief, is saved verbatim as `.internal/landing/r84L/t25_team565.txt` (`7fefef4b3f8d6114`). This seat's Step 0 line went to it at 15:26:37. `top_25` accepted it and said to go on to Steps 1 and 2 without waiting between them (`t25_go565.txt` `fd791c237cc1bd81`).
+- **The brief:** `MANAGEMENT/briefs/team-libs-repin-934cb5c2-2026-12-21.md` (`88bfd3377921ff46`, 49 lines), read whole. Its Step 0 reads, each hash checked by `sha256sum` before and after reading:
+  - this repository's `CLAUDE.md` (`45f9794c1e4ad0bf`), and `BOARD.md` l.14's writer line and `_561`'s hand-off block, l.18–31;
+  - the live rules, `MANAGEMENT/briefs/libs-live-rules-84f79d41-2026-12-15.md` (`c15c91c76d2002e6`, 2,338 lines): §1 (l.21–390), §4 (l.1743–1900) and Addendum J (l.2280–2338), each whole; §2 and §3 are read by DEF as a site needs them;
+  - the ORDER, `MANAGEMENT/briefs/libs-order-934cb5c2-2026-12-19.md` (`590de0d35d2d3768`), whole;
+  - the last re-pin's brief, `MANAGEMENT/briefs/libs-46-repin-2026-12-15.md` (`b68383b931f93187`), whole;
+  - `WORKSTREAMS.md` (`b6ddea6aad922a13`) W-18 and W-31, and `.internal/toolchain/934cb5c2/PIN.md` (`007e9c49aa5a3ac6`).
+- **The take script:** `.internal/landing/scripts/take78t.py` (`153218f7bffc6de9`), adapted from `_561`'s `take77t.py` (`364bc9bb749a98a8`, checked inside it). Every replacement in it asserts its exact count. Its dry runs failed twice on the script's own slips (the hand-off block ends at l.31, not l.32; `git rev-parse --short` takes one revision), each fixed in the script, and nothing had been written. It then ran dry clean at 15:29, and with `--write` at 15:29. It checked:
+  - HEAD `5993802` = `origin/main`, on main, clean, with no marker;
+  - `_561`'s registry file absent and pid 1733615 gone; pid 1376863 is `top_25`;
+  - this seat's registry `1408122.json` and `CLAUDE_CODE_SESSION_ID` both name it;
+  - the brief's hash (through `r84L/take78t_in.txt`) and its Step 0 files' hashes;
+  - the hazard: `_561`'s id is first on line 14 at each first-parent commit `f098fd7` and `0af0353` (its take to the release's parent), and line 14 is a bare `none` at `5993802`;
+  - `_561`'s hand-off block, BOARD l.18–31, hashes to `0ac2c11dda7ea590`, equal to its copy `r84L/handoff561.md`;
+  - all 9 trees are clean and on main, each `origin/main` equal to GitHub's `refs/heads/main` by `git ls-remote` (no push):
+    - 0/0: the workbench `5993802`, time `9339e26`, regex `494f4b7`, tui `fc7282e`, fuzz `9bb91a7`, sockets `16ece5d` (over commit 8 `19e3a7a` and 8p `440dafe`, by full sha), `nitpick-apps` `03c24a7`, posix `1e9a8b3`;
+    - 0/1: parse `8b08087` over `67bfbd3` (HELD, untouched);
+  - line 13's toolchain still names `84f79d41`. The brief's Step 3.1 moves it, after the staged toolchain is re-checked.
+- **Line 14** (92,212 → 96,395 chars; sha256 without the newline `661781c4d81eb94c` → `fe5ac33bac23e4c4`) is this seat's writer header over the held body, with four edits in it:
+  - **the manager:** `top_25` from this take, with `top_24` under *Before:*. `_561` moves to "at its take".
+  - **THE RE-PIN TO `934cb5c2` AND THE LIBRARIES' SUITES, AT `Ailp-team_565`'s TAKE**, binding, before `_561`'s RUN 4 STEP 8: COMMIT 8 block, which is now under *Before:*. It holds the brief's target (main `934cb5c2bbb03c7e7d8886961cd4c083a0105cd1`, npkc `af5cf967d55a0957`), the live rules at `c15c91c76d2002e6` with Addendum J, the ORDER at `590de0d35d2d3768`, the brief's steps in order (the take; the reconcile, reported before any dispatch; the re-pin by W-18 and W-31, its measure, the adoption one library at a time, and each library's own suites on the new pin), the host gate (nothing built, run or timed before `top_25` sends "a3m1 done"), and the brief's limits on agents, verifiers, READMEs and pushes.
+  - **the STOP LINE:** the brief's Limits (`weekly_all` 95 % or five-hour 95 %; a stage boundary past about 250K tokens, or the second compaction), reporting to `top_25`. `_561`'s stop line goes under *Before*.
+  - The release's own header and *Before* tail stay in history at `5993802`. `.internal/orchestrator.session` holds this seat's id.
+- **Next:** the brief's Step 2, the reconcile, reported to `top_25` before anything is dispatched.
+- **The room:**
+  - Team `weekly_all` 55 % and five-hour 0 %, both at 2026-12-21T15:09:43-05:00 (the log's newest rows at the take);
+  - context 48 % (`CONFIG/context/`, written 20:30:03Z);
+  - 0 compactions.
