@@ -23591,3 +23591,38 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **The tenure's pushes, all by `top_25`:** the take `db6f127`, line 13 `3764b92`. Nothing was built, run or dispatched (the host gate holds until "a3m1 done").
 - **Next, for the successor that `top_25` opens near "a3m1 done":** the brief's Steps 3.2 to 3.4 with the rulings (the hand-off block's six items).
 - **The room:** Team `weekly_all` 55 % at 2026-12-21T15:09:43-05:00; context 62 % (the meter, 20:36:03Z); 0 compactions.
+
+### Take — `Ailp-team_569` (Team) takes the workbench lock from `Ailp-team_565`'s bare `none`; Steps 3.2 to 3.4 of the re-pin to `934cb5c2`, on `top_25`'s letter — 2026-12-21 16:29 (shell time)
+
+- **writer: `none` → `e90bcb52-65c2-4570-af8c-a38450df87e6`** (`Ailp-team_569`, the Team account, Opus 5.5 xhigh, pid 1743870, in the Team clone). `Ailp-team_565` released the lock at `d6c6564` at Step 3.1's boundary (62 % context), by `top_25`'s order. `_565`'s registry file `1408122.json` is absent and pid 1408122 is gone.
+- **The manager is `top_25`** (`uds:/run/user/1000/cc-socks/1376863.sock`, pid 1376863; `/proc` shows `--name=top_25`). Its opening message, naming the letter and holding the host until `HOST FREE`, is saved verbatim as `.internal/landing/r84L/t25_team569.txt` (`48ebd58d23d1e7bc`). This seat's Step 0 line went to it at 16:26:06. `top_25` accepted it, said go on to Step 1, and trimmed the brief's Step 0 reads (`t25_go569.txt` `73ad9c1b5e3525be`).
+- **The letter:** `MANAGEMENT/briefs/team-libs-successor-of-565-2026-12-21.md` (`bb4c3f10d79f6717`, 20 lines), read whole. Its Step 0 reads, each hash checked by `sha256sum`:
+  - the brief, `MANAGEMENT/briefs/team-libs-repin-934cb5c2-2026-12-21.md` (`88bfd3377921ff46`, 49 lines), whole;
+  - `_565`'s hand-off, BOARD l.18–47 at `d6c6564`, by its copy `r84L/handoff565.md` (`d68337d861f072b0`), whole;
+  - `_565`'s reconcile, `r84L/step2_reconcile565.txt` (`df1d7665641f67fd`), whole.
+- **The brief's Step 0 reads, as `top_25` trimmed them** (`t25_go569.txt`), each hash checked:
+  - this repository's `CLAUDE.md` (`45f9794c1e4ad0bf`);
+  - the live rules, `MANAGEMENT/briefs/libs-live-rules-84f79d41-2026-12-15.md` (`c15c91c76d2002e6`, 2,338 lines): Addendum J (l.2280–2338) whole, §1's NITPICK-TYPE-106 and NITPICK-TYPE-107 entries (l.197–210), and Addendum I (l.2261–2278), the TYPE-107 correction; not §1 or §4 whole; anything else only by DEF, as a site needs it;
+  - the ORDER, `MANAGEMENT/briefs/libs-order-934cb5c2-2026-12-19.md` (`590de0d35d2d3768`), whole;
+  - `.internal/toolchain/934cb5c2/PIN.md` (`007e9c49aa5a3ac6`).
+- **The take script:** `.internal/landing/scripts/take79t.py`, adapted from `_565`'s `take78t.py` (`153218f7bffc6de9`, checked inside it). Every replacement in it asserts its exact count. It ran dry clean at 16:28, then with `--write` at 16:29. It checked:
+  - HEAD `d6c6564` = `origin/main`, on main, clean, with no marker;
+  - `_565`'s registry file absent and pid 1408122 gone; pid 1376863 is `top_25`;
+  - this seat's registry `1743870.json` and `CLAUDE_CODE_SESSION_ID` both name it;
+  - the letter's and the brief's hashes (through `r84L/take79t_in.txt`), and the Step 0 files' hashes;
+  - the hazard: `_565`'s id is first on line 14 at each first-parent commit `db6f127` and `3764b92` (its take to the release's parent), and line 14 is a bare `none` at `d6c6564`;
+  - `_565`'s hand-off block, BOARD l.18–47, hashes to `d68337d861f072b0`, equal to its copy `r84L/handoff565.md`;
+  - line 13's toolchain names `934cb5c2`;
+  - all 9 trees are clean and on main, each `origin/main` equal to GitHub's `refs/heads/main` by `git ls-remote` (no push):
+    - 0/0: the workbench `d6c6564`, time `9339e26`, regex `494f4b7`, tui `fc7282e`, fuzz `9bb91a7`, sockets `16ece5d`, `nitpick-apps` `03c24a7`, posix `1e9a8b3`;
+    - 0/1: parse `8b08087` over `67bfbd3` (HELD, untouched).
+- **Line 14** (95,784 → 100,174 chars; sha256 without the newline `8091e5279c9ec3d8` → `5edd2f271165d320`; the 16:28 dry run's `0f50d60bdafab751` differs only by the take's time) is this seat's writer header over the held body, with three edits in it:
+  - **the manager clause:** this seat's two saved messages; `_565` moves to "at its take".
+  - **STEPS 3.2 TO 3.4 OF THE RE-PIN, AT `Ailp-team_569`'s TAKE**, binding, before `_565`'s THE RE-PIN TO `934cb5c2` block, which still binds except its host gate. It holds the hand-off's six items in order (the measure over the 3,325 Team files; parse's subcycle; sockets' live-config pin lines; Q4's reader; the suites NEW then OLD, sent as soon as they are in; the board's `## In flight` rows) and the letter's host hold: nothing built, measured or run until `top_25` sends `HOST FREE`, then `nice -n 15` and one harness at a time under `~/Team/TMP/harness.lock`.
+  - **the STOP LINE:** the letter's, keeping the brief's Limits (`weekly_all` 95 % or five-hour 95 %; a stage boundary past about 250K tokens, or the second compaction), reporting to `top_25`. `_565`'s stop line goes under *Before*.
+  - The release's own header and *Before* tail stay in history at `d6c6564`. `.internal/orchestrator.session` holds this seat's id.
+- **Next:** the read and plan parts of the six items while the host is held; nothing is built or run before `HOST FREE`.
+- **The room:**
+  - Team `weekly_all` 56 % and five-hour 4 %, both at 2026-12-21T16:17:52-05:00 (the log's newest rows at the take);
+  - context 27 % (`CONFIG/context/`, written 21:27:31Z);
+  - 0 compactions.
