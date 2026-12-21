@@ -23575,3 +23575,10 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - Team `weekly_all` 55 % and five-hour 0 %, both at 2026-12-21T15:09:43-05:00 (the log's newest rows at the take);
   - context 48 % (`CONFIG/context/`, written 20:30:03Z);
   - 0 compactions.
+
+### Re-pin 934cb5c2, Step 3.1 — the staged toolchain re-checked against the compiler's `build/`; line 13 moves to `934cb5c2`, `84f79d41` kept for the old-pin legs — 2026-12-21 15:35 (shell time)
+
+- **The ruling:** `top_25` accepted this seat's Step 2 (the reconcile, `.internal/landing/r84L/step2_reconcile565.txt` `df1d7665641f67fd`) and answered Q1–Q4; saved verbatim as `r84L/t25_rule565.txt`. Its hand-off order: 3.1 now, then the hand-off at that boundary.
+- **The re-check (reads only, 15:34 EST):** `../nitpick` (the Workspace clone, read only, no fetch) is at `934cb5c2bbb03c7e7d8886961cd4c083a0105cd1` on main, clean (no diff, no untracked file). `build/npkc` (15,421,928 B) and `build/npkrt.o` (73,104 B) carry the mtimes `PIN.md` records (2026-12-19 09:16:16 and 09:15:10). Each is `cmp`-identical to `.internal/toolchain/934cb5c2/`'s copy; `sha256sum -c SHA256SUMS` gives OK on both (`af5cf967d55a0957…`, `9720172130fe5f21…`). The control: the same file with each line one digit off gives both FAILED, rc 1.
+- **Line 13** (12,515 → 13,807 chars; sha256 without the newline `ca90b3c415b239ab` → `996dc05f2e2175ad`), by `.internal/landing/scripts/line13_934_565.py`, which asserts the old line's prefix: `934cb5c2` with the re-check, the live rules `c15c91c76d2002e6` with Addendum J, the ORDER `590de0d35d2d3768`, the 12-19 pin commits already at `934cb5c2` (regex `494f4b7`, time `9339e26`, sockets' CI `26dea93`; parse's `8b08087` LOCAL, HELD), and `84f79d41` KEPT for the old-pin legs; the old line follows under *Before:*.
+- Nothing was built or run (the host gate holds until `top_25`'s "a3m1 done").
