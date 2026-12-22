@@ -23754,3 +23754,35 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **Item 4, by the manager's choice A:** time's three workbench-private citations copied with `cat` from the Workspace clone's `.internal/landing/r84L/` into this clone's, sha256 equal on both sides: `t15_qb54.txt` `5a371288376feddb`, `t17_m172_57.txt` `b6f2ce5b71321387`, `t17_probe10_57.txt` `6f265bb236ff2c2b`. No time commit.
 - **Parse's worker** (Opus `npk:worker`, `s2-nparse-repin`; 249,030 subagent tokens, 108 tool uses, 851 s) STOPPED at step 3: twin 11 refused with NITPICK-BORROW-011 at 51:28 and 51:39. Its three LOCAL commits on `team/parse-repin-934cb5c2`: `1efbe4a`, `d96b56a`, `142d72a`. The manager ruled Q1 and Q2 at 20:44 (`r84L/t25_q12_582.txt` `aa85c3fd415dc0e2`). No verifier was dispatched: the meter was past the manager's 225K line.
 - The hand-off block is at BOARD l.18; parse's In-flight row has a STOPPED head; `.internal/orchestrator.session` is removed.
+
+### Take — the libs seat (Opus 5.5, Team) takes the workbench lock from the previous libs seat's bare `none` (`ea39c3f`); the letter's Step 2 next, parse's Q1 first — 2026-12-21 21:19 (shell time)
+
+- **writer: `none` → `feb71604-5cb0-4a16-8a72-f9db3c918fb4`** (the libs seat, the Team account, Opus 5.5, pid 208421, in the Team clone). The previous libs seat (session `efb31e2c-…`) released the lock at `ea39c3f` at the stop line's boundary (60 % context, 0 compactions), its parse worker stopped at twin 11. Its registry file `3943177.json` is absent, and pid 3943177 is gone.
+- **The manager** is at `uds:/run/user/1000/cc-socks/1376863.sock` (pid 1376863, checked by `/proc`). Its opening message and its correction (the letter is 53 lines, not 68) are saved verbatim as `.internal/landing/r84L/t25_team584.txt` (`e4e0cc3b86299ae5`). They name the letter and keep the pin `934cb5c2` for parse: the compiler's new main `09f5475e` (21:03) is not a re-pin target until the manager rules on it, after parse's push. This seat's Step 0 line went to it at 21:15:48.
+- **The letter:** `MANAGEMENT/briefs/team-libs-successor-of-582-2026-12-21.md` (`3178b3bd0149b5c9`, 53 lines), read whole. Its Step 0 reads, each hash checked by `sha256sum`:
+  - the hand-off, BOARD l.18–46 at `ea39c3f`, whole; saved as `r84L/handoff582.md` (`92773e8ced283afd`, 29 lines);
+  - the Q1 and Q2 rulings on the stop, `r84L/t25_q12_582.txt` (`aa85c3fd415dc0e2`, 9 lines), whole;
+  - the worker's report, `.internal/repin582/parse/REPORT.md` (`063e28daaaaead59`, 80 lines), whole;
+  - the brief, `MANAGEMENT/briefs/team-libs-repin-934cb5c2-2026-12-21.md` (`88bfd3377921ff46`, 49 lines): its WT and N line, its Limits and its Reporting.
+- **The take script:** `.internal/landing/scripts/take82t.py` (`7ed50ced34536771`), adapted from `take81t.py` (`3a1dbd0a7b450c8e`, checked inside it). Every replacement in it asserts its exact count, and it asserts that every word it adds, this entry included, carries none of the names rule's patterns. It ran dry clean at 21:19:15, then with `--write` at 21:19. It checked:
+  - HEAD `ea39c3f` = `origin/main`, on main, clean, with no marker;
+  - the previous seat's registry file absent; pid 1376863 is the manager;
+  - this seat's registry `208421.json` and `CLAUDE_CODE_SESSION_ID` both name it;
+  - the letter's and the brief's hashes (through `.internal/repin584/take82t_in.txt`), and the Step 0 files' hashes, with the two parse briefs `BRIEF_parse_w1.md` (`3c82167c63d6fc23`) and `BRIEF_parse_v1.md` (`26b466662b8a5194`);
+  - the hazard: the previous seat's id is first on line 14 at the four commits `c39e710`, `706ccb0`, `79b2db0` and `5eec11a` (its take to the release's parent), and line 14 is a bare `none` at `ea39c3f`;
+  - the hand-off block, BOARD l.18–46, hashes to `92773e8ced283afd`, equal to its copy;
+  - line 13's toolchain names `934cb5c2`;
+  - all 9 trees are clean, each `origin/main` equal to GitHub's `refs/heads/main` by `git ls-remote` (no push):
+    - on main, 0/0: the workbench `ea39c3f`, time `9339e26`, regex `494f4b7`, tui `fc7282e`, fuzz `9bb91a7`, sockets `2893cdf`, `nitpick-apps` `03c24a7`, posix `1e9a8b3`;
+    - parse on its local branch `team/parse-repin-934cb5c2` at `142d72a`, 0/3 over `67bfbd3` (the commits `1efbe4a`, `d96b56a`, `142d72a`); its stale local `main` `8b08087` 0/1, untouched.
+- **Line 14** (101,787 → 103,484 chars; sha256 without the newline `bc684d1a8420fce4` → `cd663ab8beaad7b9`) is this seat's writer header over the held body, with three edits in it, each an insertion before older text that stays word for word:
+  - **the manager clause:** this seat's saved opening message; the previous seat moves to "at its take".
+  - **THE LETTER'S STEP 2**, binding, before the previous tenure's block of that name: the hand-off's items 1 to 3 in order under the Q1 and Q2 rulings (parse's Q1, Q2 and the suite at NEW by one Opus worker; one Opus verifier; the push by the manager on its PASS; then the registry's parse row and the In-flight row). Sockets' `lines.py` stays OPEN.
+  - **the STOP LINE:** the letter's, as the one below it, with the 225K line for a verifier dispatch; the older one stays under *Before*.
+  - The new line was tested first by `.internal/repin579/tools/wdexp.py` (`7023d56cf7332cea`) against `ea39c3f`: 25 added runs, 0 with a name.
+  - The release's own header and *Before* tail stay in history at `ea39c3f`. `.internal/orchestrator.session` holds this seat's id.
+- **Next:** the letter's Step 2, items 1 to 3 of the hand-off in order, one report each.
+- **The room:**
+  - Team `weekly_all` 62 % and five-hour 31 %, both at 2026-12-21T20:49:26-05:00 (the log's newest rows at the take);
+  - context 31 % (`CONFIG/context/`, written 2026-12-22T02:19:40Z);
+  - 0 compactions.
