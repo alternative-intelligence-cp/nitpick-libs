@@ -23738,3 +23738,7 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - Team `weekly_all` 61 % and five-hour 27 %, both at 2026-12-21T20:19:15-05:00 (the log's newest rows at the take);
   - context 27 % (`CONFIG/context/`, written 2026-12-22T01:20:43Z);
   - 0 compactions.
+
+### Claim — parse's re-pin subcycle to `934cb5c2` for s2 — 2026-12-21 20:27 (shell time)
+
+- **board: claim `nitpick-parse` for s2**, label `s2-nparse-repin-2027`, Opus: the hand-off's item 1, by the Q-A ruling and the plan `r84L/parse_plan579.md` (`d1aff00e028cb7e7`). The brief: `.internal/repin582/BRIEF_parse_w1.md` (`3c82167c63d6fc23`). The worker commits LOCALLY on a new branch `team/parse-repin-934cb5c2` from `67bfbd3`, re-making the held pin commit `8b08087` (its message is not names-clean, and its `expect.py` range is short), then the three refused probes, then their three twins, each twin's expectation committed before its first run. `main` stays at `8b08087`. Nothing is pushed until one Opus verifier passes the branch and CI can be green (33 units, 0 failing).
