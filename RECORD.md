@@ -23664,3 +23664,36 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **The tenure's pushes, all by the manager:** the take `bc9afe7`.
 - **Next, for the successor the manager opens:** parse's subcycle (Q-A), sockets' commit (Q-B), the board's In-flight rows (time's OWED line closes as discharged by removal under Q-B4), time's `host.npk:261` read, and the stale `t15_qb54.txt` path.
 - **The room:** Team `weekly_all` 60 % at 2026-12-21T18:48:41-05:00; context 51 % (the meter, 00:02:19Z); 1 compaction (22:33:11Z).
+
+### Take — the libs seat (Opus 5.5, Team) takes the workbench lock from the previous libs seat's bare `none` (`a58aa4e`); the hand-off's items, on the manager's letter — 2026-12-21 19:25 (shell time)
+
+- **writer: `none` → `aca83b9d-bb16-4f1c-8f0e-0a5dfdcb6429`** (the libs seat, the Team account, Opus 5.5 xhigh, pid 3731449, in the Team clone). The previous libs seat (session `e90bcb52-…`) released the lock at `a58aa4e` at the suites' boundary (51 % context, 1 compaction), by the Q-C ruling. Its registry file `1743870.json` is absent, and pid 1743870 is gone.
+- **The manager** is at `uds:/run/user/1000/cc-socks/1376863.sock` (pid 1376863, checked by `/proc`). Its opening message, naming the letter and the libs lane's lock, is saved verbatim as `.internal/landing/r84L/t25_team579.txt` (`1232341117f94281`). This seat's Step 0 line went to it at 19:17:56.
+- **The letter:** `MANAGEMENT/briefs/team-libs-successor-of-569-2026-12-21.md` (`3aab7388e93e92fc`, 41 lines), read whole. Its Step 0 reads, each hash checked by `sha256sum`:
+  - the brief, `MANAGEMENT/briefs/team-libs-repin-934cb5c2-2026-12-21.md` (`88bfd3377921ff46`, 49 lines), whole;
+  - the hand-off, BOARD l.18–82 at `a58aa4e`, `cmp`-equal to its copy `r84L/handoff569.md` (`4a02a597a4649443`, 65 lines), whole;
+  - the saved rulings in `r84L/`: `t25_rule569.txt` (`c277e48aacc4c22b`; Q-A, Q-B, Q-C), `t25_q4ok569.txt` (`986c3936ff3bb691`), `t25_libslock569.txt` (`cdb5d2a7c3ad99d8`), `t25_names569.txt` (`ff5bbd5e25fd7550`), each whole, with the kit `names_check569.sh` (`9c0619c9989af9ac`);
+  - the names rule, the libs held brief (`5c0a443cb3e3e81c`) l.3012–3017 only, by `command grep -n` and a line range;
+  - this repository's `CLAUDE.md` (`45f9794c1e4ad0bf`); the live rules (`c15c91c76d2002e6`) Addendum J (l.2280–2338), §1's NITPICK-TYPE-106 and NITPICK-TYPE-107 entries (l.197–210) and Addendum I (l.2261–2278); the ORDER (`590de0d35d2d3768`) whole; `.internal/toolchain/934cb5c2/PIN.md` (`007e9c49aa5a3ac6`).
+- **The take script:** `.internal/landing/scripts/take80t.py` (`d5b08b1cad2178b2`), adapted from `take79t.py` (`c7ae83e9a314e74f`, checked inside it). Every replacement in it asserts its exact count, and it asserts that every word it adds, this entry included, carries none of the names rule's patterns. It ran dry clean at 19:25:07, then with `--write` at 19:25. It checked:
+  - HEAD `a58aa4e` = `origin/main`, on main, clean, with no marker;
+  - the previous seat's registry file absent and its pid not that seat; pid 1376863 is the manager;
+  - this seat's registry `3731449.json` and `CLAUDE_CODE_SESSION_ID` both name it;
+  - the letter's and the brief's hashes (through `.internal/repin579/take80t_in.txt`), and the Step 0 files' hashes;
+  - the hazard: the previous seat's id is first on line 14 at `bc9afe7` (its take, the release's parent), and line 14 is a bare `none` at `a58aa4e`;
+  - the hand-off block, BOARD l.18–82, hashes to `4a02a597a4649443`, equal to its copy;
+  - line 13's toolchain names `934cb5c2`;
+  - all 9 trees are clean and on main, each `origin/main` equal to GitHub's `refs/heads/main` by `git ls-remote` (no push):
+    - 0/0: the workbench `a58aa4e`, time `9339e26`, regex `494f4b7`, tui `fc7282e`, fuzz `9bb91a7`, sockets `16ece5d`, `nitpick-apps` `03c24a7`, posix `1e9a8b3`;
+    - 0/1: parse `8b08087` over `67bfbd3` (HELD, untouched).
+- **Line 14** (99,674 → 100,840 chars; sha256 without the newline `bfacde9195a38114` → `e099b46c452a365b`) is this seat's writer header over the held body, with three edits in it, each an insertion before older text that stays word for word:
+  - **the manager clause:** this seat's saved opening message; the previous seat moves to "at its take".
+  - **THE HAND-OFF'S ITEMS, AT THIS SEAT'S TAKE**, binding, before the STEPS 3.2 TO 3.4 block. It records that block's items (1), (4) and (5) as done, and points to the hand-off block's items 1 to 5, in its order, under Q-A to Q-C (parse's rule-177 subcycle; sockets' commit; the `## In flight` rows, with time's OWED line closing as ruled; time's `host.npk:261` read; the stale `t15_qb54.txt` path). It puts `host.npk:261` first, with a STOP if `b` can be short of `NTIME_PATH_MAX`, and it carries the libs lane's lock and the names rule.
+  - **the STOP LINE:** the letter's, keeping the brief's Limits (`weekly_all` 95 % or five-hour 95 %; about 250K tokens, or the second compaction), reporting to the manager. The previous stop line stays under *Before*.
+  - The release's own header and *Before* tail stay in history at `a58aa4e`. `.internal/orchestrator.session` holds this seat's id.
+- **A first take commit, `2e2efd9`, was never sent, and was re-made on the same parent.** Its line-14 insertions were longer, and git's word-diff aligned them so that one older run of text with a seat name came out as added: the names check read 1 added word. The shorter text reads 0. The test is `.internal/repin579/tools/wdexp.py`.
+- **Next:** time's `host.npk:261` read first, then the hand-off's items in order, one report each.
+- **The room:**
+  - Team `weekly_all` 60 % and five-hour 23 %, both at 2026-12-21T19:18:55-05:00 (the log's newest rows at the take);
+  - context 39 % (`CONFIG/context/`, written 2026-12-22T00:25:07Z);
+  - 0 compactions.
