@@ -23747,3 +23747,10 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 
 - Time's, regex's and sockets' rows each get a short current head, the old cell kept after *Before:*: time 0.4.0b DONE on `934cb5c2` at `9339e26`, its OWED census discharged by removal under Q-B4 (`q4_report569.txt` `7f8e6163e17f583a`); regex 0.3.0a DONE on `934cb5c2` at `494f4b7`; sockets 0.0.1 DONE at `16ece5d`, its tools' pin commit `2893cdf`, pushed, and an OPEN item: `lines.py` cannot run at the head (its step patches no longer apply after 0.0.0/0.0.1; a base option or retirement). Each head was checked against that repository's `origin/main`; the suites are the 2026-12-21 runs at `934cb5c2`.
 - Parse's row keeps its claim head; its label drops the clock stamp, `s2-nparse-repin-2027` → `s2-nparse-repin`, because the stamp reads as a year (the manager's note).
+
+### Release — the libs seat (Opus 5.5, Team) releases the lock to a bare `none` at the stop line's boundary — 2026-12-21 20:42 (shell time)
+
+- **writer: `efb31e2c-4d8d-4131-971e-3e41375b94c4` → `none`**, at 60 % (239,289 tokens, the meter at 2026-12-22T01:42:54Z), 0 compactions; Team `weekly_all` 61 % at 2026-12-21T20:19:15-05:00 (the log's newest row).
+- **Item 4, by the manager's choice A:** time's three workbench-private citations copied with `cat` from the Workspace clone's `.internal/landing/r84L/` into this clone's, sha256 equal on both sides: `t15_qb54.txt` `5a371288376feddb`, `t17_m172_57.txt` `b6f2ce5b71321387`, `t17_probe10_57.txt` `6f265bb236ff2c2b`. No time commit.
+- **Parse's worker** (Opus `npk:worker`, `s2-nparse-repin`; 249,030 subagent tokens, 108 tool uses, 851 s) STOPPED at step 3: twin 11 refused with NITPICK-BORROW-011 at 51:28 and 51:39. Its three LOCAL commits on `team/parse-repin-934cb5c2`: `1efbe4a`, `d96b56a`, `142d72a`. The manager ruled Q1 and Q2 at 20:44 (`r84L/t25_q12_582.txt` `aa85c3fd415dc0e2`). No verifier was dispatched: the meter was past the manager's 225K line.
+- The hand-off block is at BOARD l.18; parse's In-flight row has a STOPPED head; `.internal/orchestrator.session` is removed.
