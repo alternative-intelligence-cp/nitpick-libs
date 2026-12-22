@@ -23786,3 +23786,12 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - Team `weekly_all` 62 % and five-hour 31 %, both at 2026-12-21T20:49:26-05:00 (the log's newest rows at the take);
   - context 31 % (`CONFIG/context/`, written 2026-12-22T02:19:40Z);
   - 0 compactions.
+
+### Release — the libs seat (Opus 5.5, Team) releases the lock to a bare `none` past the manager's 212K line for a verifier dispatch — 2026-12-21 21:40 (shell time)
+
+- **writer: `feb71604-5cb0-4a16-8a72-f9db3c918fb4` → `none`**, at 58 % (230,030 tokens, the meter at 2026-12-22T02:40:03Z), 0 compactions; Team `weekly_all` 62 % at 2026-12-21T21:19:36-05:00 (the log's newest row).
+- **Parse's worker** (Opus `npk:worker`, `s2-nparse-repin`, by `.internal/repin584/BRIEF_parse_w2.md` `2b3573ca8b520c3e`, resumed twice for the readers): two new LOCAL commits on `team/parse-repin-934cb5c2`, `90a6a02` (Q1: twin 11's `mcpy` in regex's form; -O0 0, -O2 0) and `2c80451` (Q2: `env.sh` l.11, the dated line, `OLD_PIN` to `2e1cb4a`); the suite at NEW 33 of 33, exit 0; names 1/0/0. the OLD_PIN readers (a) and (b) exit 0, and (c) `across.py` STOPPED before its run on `ld.lld` 21.1.8 from `/usr/bin`, a ruling due.
+- **The rulings of this tenure**, saved verbatim in `.internal/landing/r84L/`: Q2's correction `t25_q2a_584.txt` `c625ff6f6b91f734`; Q3 and Q4 `t25_q34_584.txt` `59cf330dee57f28d`; Q5 `t25_q5_584.txt` `6b40b74dbadfd780`.
+- **The Team compiler clone** was fetched from origin (Q3): HEAD unchanged at `3a45b7c`, the worktree clean; `934cb5c2` and `2e1cb4a` resolve there now.
+- **Not dispatched:** the verifier, `.internal/repin584/BRIEF_parse_v2.md` `b959aba9707b4443`, ready; the meter was past the manager's 212K line.
+- The hand-off block is at BOARD l.18; parse's In-flight row has a new head; `.internal/orchestrator.session` is removed.
