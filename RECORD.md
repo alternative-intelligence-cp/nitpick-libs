@@ -23626,3 +23626,41 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - Team `weekly_all` 56 % and five-hour 4 %, both at 2026-12-21T16:17:52-05:00 (the log's newest rows at the take);
   - context 27 % (`CONFIG/context/`, written 21:27:31Z);
   - 0 compactions.
+
+### Release — the libs seat (Opus 5.5, Team) releases the workbench lock to a bare `none` at the suites' boundary (51 %, 1 compaction), by the Q-C ruling; its hand-off at BOARD l.18 carries the measure, the suites' figures, the rulings Q-A to Q-C, the names rule and six items — 2026-12-21 19:02 (shell time)
+
+- **The measure, `84f79d41` against `934cb5c2`** (`.internal/repin569/run569.sh` `2926861e9157a918`; `one569.sh` is the 12-19 kit's `.internal/repin934/one.sh` byte for byte; JOBS 8, `nice -n 15`):
+  - Population: 3,325 files over the six WT libraries (3,283 tracked + 42 ignored).
+  - posix's 8 files (nested in the nitpick-apps clone, `1e9a8b3`) were measured in their own run (`posix569.sh` `d8412cab47741438`) after a correction to the manager.
+  - Result: 0 NEW-REFUSED, 0 NEW-ACCEPTED and 0 changed codes over 3,333 files. OK-BOTH 2,092 and BOTH-REFUSED-SAME 1,241, all ERR-SAME.
+  - The control row read NEW-REFUSED, with TYPE-106 at `bytes.npk` 195:5 and 204:5.
+  - Files: `rows.tsv` `ebaaadd15650fbbc`, `posix/rows.tsv` `ce990ee0b326ced0`.
+- **The suites, as run, NEW `934cb5c2` | OLD `84f79d41`** (`.internal/repin569/suites/`):
+
+  | Library | NEW | OLD |
+  |---|---|---|
+  | parse | 27/3 | 27/3 (the same three probes) |
+  | regex | 355/0 | 355/0 |
+  | time | 154 units, 0 fail, 4 pending | the same |
+  | sockets | 23/0 | 23/0 |
+
+  - Sockets has two more units than 12-19's 21. `97baf4f` added them after the 12-19 run.
+  - Each tree's porcelain was 0 lines after its run.
+  - The log hashes: parse `3d7d6c092ede0f2b`/`4ff90c4248e9c853`, regex `91cb767d8b7fc85d`/`90c6085455a46503`, time `c822df3e98fbafa6`/`581fecad98f70bcb`, sockets `02ae1fe597df8388`/`1aad27a494a5f859`.
+- **The lock:**
+  - Time's first two legs got `lock-rc=75` behind six waiting compiler-candidate builds on `harness.lock`.
+  - The manager ruled at 18:46 (`r84L/t25_libslock569.txt`) that the libs lane uses `~/Team/TMP/libs.lock`, and that `harness.lock` is for timing runs only.
+  - Time and sockets ran under `libs.lock` (`golibs569.sh`).
+- **Q4's reader:** one Opus `npk:auditor`, 30 tool uses, 129,874 tokens, 3 min 52 s.
+  - Verdict: time 0.4.0b DISCHARGED Addendum E's census under the Q-B4 ruling.
+  - Brief `r84L/q4_reader569.md` `d6a001ddc90e5ae4`; report `r84L/q4_report569.txt` `7f8e6163e17f583a`.
+  - The manager accepted it (`r84L/t25_q4ok569.txt`).
+- **The names rule** (the libs held brief l.3012–3017; the manager's ruling at 19:03, `r84L/t25_names569.txt`):
+  - This release was first committed as `5b67fd8`, with seat names in its message and added text. It was re-made as `4dd7081` with the names replaced, but that commit carried times written before they were read from `date`.
+  - Neither commit was pushed. This one is re-made on the same parent, `bc9afe7`, with its time and meter filled in from `date` and the meter at the write.
+  - The check is `r84L/names_check569.sh`.
+  - BOARD line 14's older text keeps its names; it is one line, so the line check meets them. The words this commit adds there are checked instead.
+- **The release:** `.internal/landing/scripts/release79t.py` sets line 14's writer to a bare `none` and puts the hand-off block at BOARD l.18, above the previous seat's. The block's copy is `.internal/landing/r84L/handoff569.md`. `.internal/orchestrator.session` is removed.
+- **The tenure's pushes, all by the manager:** the take `bc9afe7`.
+- **Next, for the successor the manager opens:** parse's subcycle (Q-A), sockets' commit (Q-B), the board's In-flight rows (time's OWED line closes as discharged by removal under Q-B4), time's `host.npk:261` read, and the stale `t15_qb54.txt` path.
+- **The room:** Team `weekly_all` 60 % at 2026-12-21T18:48:41-05:00; context 51 % (the meter, 00:02:19Z); 1 compaction (22:33:11Z).
