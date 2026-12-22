@@ -23706,3 +23706,35 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **The hand-off block** at BOARD l.18 (25 lines), above the previous one, which stays: parse's dispatch, sockets' commit, the In-flight rows, the stale path, and the item that is not ours.
 - **Why now:** the letter's stop at about 250K tokens; the manager approved a release at about 230K.
 - **The room:** Team `weekly_all` 60 % at 2026-12-21T19:18:55-05:00; context 54 % (217,812 tokens, `CONFIG/context/`, written 2026-12-22T00:30:22Z); 0 compactions.
+
+### Take — the libs seat (Opus 5.5, Team) takes the workbench lock from the previous libs seat's bare `none` (`8e03096`); the letter's Step 2 next — 2026-12-21 20:20 (shell time)
+
+- **writer: `none` → `efb31e2c-4d8d-4131-971e-3e41375b94c4`** (the libs seat, the Team account, Opus 5.5, pid 3943177, in the Team clone). The previous libs seat (session `aca83b9d-…`) released the lock at `8e03096` at the stop line's boundary (54 % context, 0 compactions), by the manager's approved plan. Its registry file `3731449.json` is absent, and pid 3731449 is gone.
+- **The manager** is at `uds:/run/user/1000/cc-socks/1376863.sock` (pid 1376863, checked by `/proc`). Its opening message, naming the letter and the libs lane's lock, is saved verbatim as `.internal/landing/r84L/t25_team582.txt` (`8c40a196ec1a8f43`). This seat's Step 0 line went to it at 20:17:54.
+- **The letter:** `MANAGEMENT/briefs/team-libs-successor-of-579-2026-12-21.md` (`8e17c0c048e64a32`, 41 lines), read whole. Its Step 0 reads, each hash checked by `sha256sum`:
+  - the hand-off, BOARD l.18–42 at `8e03096`, whole; saved as `r84L/handoff579.md` (`d0432f12d0465012`, 25 lines);
+  - the block before it, `r84L/handoff569.md` (`4a02a597a4649443`, 65 lines), whole;
+  - parse's plan, `r84L/parse_plan579.md` (`d1aff00e028cb7e7`, 64 lines), whole;
+  - the brief, `MANAGEMENT/briefs/team-libs-repin-934cb5c2-2026-12-21.md` (`88bfd3377921ff46`, 49 lines): its WT and N line, its Limits and its Reporting.
+- **The take script:** `.internal/landing/scripts/take81t.py` (`3a1dbd0a7b450c8e`), adapted from `take80t.py` (`d5b08b1cad2178b2`, checked inside it). Every replacement in it asserts its exact count, and it asserts that every word it adds, this entry included, carries none of the names rule's patterns. It ran dry clean at 20:20:20, then with `--write` at 20:20. It checked:
+  - HEAD `8e03096` = `origin/main`, on main, clean, with no marker;
+  - the previous seat's registry file absent; pid 1376863 is the manager;
+  - this seat's registry `3943177.json` and `CLAUDE_CODE_SESSION_ID` both name it;
+  - the letter's and the brief's hashes (through `.internal/repin582/take81t_in.txt`), and the Step 0 files' hashes;
+  - the hazard: the previous seat's id is first on line 14 at `eaf8c32` (its take, the release's parent), and line 14 is a bare `none` at `8e03096`;
+  - the hand-off block, BOARD l.18–42, hashes to `d0432f12d0465012`, equal to its copy;
+  - line 13's toolchain names `934cb5c2`;
+  - all 9 trees are clean and on main, each `origin/main` equal to GitHub's `refs/heads/main` by `git ls-remote` (no push):
+    - 0/0: the workbench `8e03096`, time `9339e26`, regex `494f4b7`, tui `fc7282e`, fuzz `9bb91a7`, sockets `16ece5d`, `nitpick-apps` `03c24a7`, posix `1e9a8b3`;
+    - 0/1: parse `8b08087` over `67bfbd3` (HELD, untouched).
+- **Line 14** (100,753 → 102,025 chars; sha256 without the newline `b4de41c022720131` → `92e4f58428fcea74`) is this seat's writer header over the held body, with three edits in it, each an insertion before older text that stays word for word:
+  - **the manager clause:** this seat's saved opening message; the previous seat moves to "at its take".
+  - **THE LETTER'S STEP 2**, binding, before the previous tenure's HAND-OFF'S ITEMS block: the hand-off's items 1 to 4 in order under Q-A to Q-C (parse's subcycle by its plan; sockets' commit at both pins; the `## In flight` rows; the stale `t15_qb54.txt` path, proposed before any write), then the registry `LIBRARIES.md`.
+  - **the STOP LINE:** the letter's, as the one below it, which stays under *Before*.
+  - The new line was tested first by `.internal/repin579/tools/wdexp.py` (`7023d56cf7332cea`) against `8e03096`: 25 added runs, 0 with a name.
+  - The release's own header and *Before* tail stay in history at `8e03096`. `.internal/orchestrator.session` holds this seat's id.
+- **Next:** the letter's Step 2, items 1 to 4 of the hand-off in order, then the registry, one report each.
+- **The room:**
+  - Team `weekly_all` 61 % and five-hour 27 %, both at 2026-12-21T20:19:15-05:00 (the log's newest rows at the take);
+  - context 27 % (`CONFIG/context/`, written 2026-12-22T01:20:43Z);
+  - 0 compactions.
