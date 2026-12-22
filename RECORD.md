@@ -23742,3 +23742,8 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 ### Claim — parse's re-pin subcycle to `934cb5c2` for s2 — 2026-12-21 20:27 (shell time)
 
 - **board: claim `nitpick-parse` for s2**, label `s2-nparse-repin-2027`, Opus: the hand-off's item 1, by the Q-A ruling and the plan `r84L/parse_plan579.md` (`d1aff00e028cb7e7`). The brief: `.internal/repin582/BRIEF_parse_w1.md` (`3c82167c63d6fc23`). The worker commits LOCALLY on a new branch `team/parse-repin-934cb5c2` from `67bfbd3`, re-making the held pin commit `8b08087` (its message is not names-clean, and its `expect.py` range is short), then the three refused probes, then their three twins, each twin's expectation committed before its first run. `main` stays at `8b08087`. Nothing is pushed until one Opus verifier passes the branch and CI can be green (33 units, 0 failing).
+
+### The In-flight rows — the hand-off's item 3 — 2026-12-21 20:29 (shell time)
+
+- Time's, regex's and sockets' rows each get a short current head, the old cell kept after *Before:*: time 0.4.0b DONE on `934cb5c2` at `9339e26`, its OWED census discharged by removal under Q-B4 (`q4_report569.txt` `7f8e6163e17f583a`); regex 0.3.0a DONE on `934cb5c2` at `494f4b7`; sockets 0.0.1 DONE at `16ece5d`, its tools' pin commit `2893cdf`, pushed, and an OPEN item: `lines.py` cannot run at the head (its step patches no longer apply after 0.0.0/0.0.1; a base option or retirement). Each head was checked against that repository's `origin/main`; the suites are the 2026-12-21 runs at `934cb5c2`.
+- Parse's row keeps its claim head; its label drops the clock stamp, `s2-nparse-repin-2027` → `s2-nparse-repin`, because the stamp reads as a year (the manager's note).
