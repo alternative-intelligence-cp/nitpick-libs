@@ -23795,3 +23795,34 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **The Team compiler clone** was fetched from origin (Q3): HEAD unchanged at `3a45b7c`, the worktree clean; `934cb5c2` and `2e1cb4a` resolve there now.
 - **Not dispatched:** the verifier, `.internal/repin584/BRIEF_parse_v2.md` `b959aba9707b4443`, ready; the meter was past the manager's 212K line.
 - The hand-off block is at BOARD l.18; parse's In-flight row has a new head; `.internal/orchestrator.session` is removed.
+
+### Take — the libs seat (Opus 5.6, Team) takes the workbench lock from the previous libs seat's bare `none` (`3123033`, its hand-off amended at `8531a09`); the letter's Step 2 next, parse's reader (c) first — 2026-12-21 21:43 (shell time)
+
+- **writer: `none` → `93ce5130-9b74-429b-a88d-59197680e91b`** (the libs seat, the Team account, Opus 5.6, pid 1097541, in the Team clone). The previous libs seat (session `feb71604-…`) released the lock at `3123033` past the 212K line for a verifier dispatch (58 % context, 0 compactions), then added the Q6 ruling to its hand-off block at `8531a09`. Its registry file `208421.json` is absent, and pid 208421 is gone.
+- **The manager** is at `uds:/run/user/1000/cc-socks/1376863.sock` (pid 1376863, checked by `/proc`). Its opening message is saved verbatim as `.internal/landing/r84L/t25_team586.txt` (`ec0645b7698bc0be`). This seat's Step 0 line, stamped 21:41:57, went to it.
+- **The letter:** `MANAGEMENT/briefs/team-libs-successor-of-584-2026-12-21.md` (`df9183ecc97848d6`, 75 lines), read whole. It carries the Q6 ruling (A). Its Step 0 reads, each hash checked by `sha256sum`:
+  - the hand-off, BOARD l.18–42 at `8531a09`, whole; saved as `r84L/handoff584.md` (`9d9d1e702a84f6db`, 25 lines);
+  - the rulings, each whole: `r84L/t25_q12_582.txt` (`aa85c3fd415dc0e2`), `t25_q2a_584.txt` (`c625ff6f6b91f734`), `t25_q34_584.txt` (`59cf330dee57f28d`), `t25_q5_584.txt` (`6b40b74dbadfd780`), `t25_q6_584.txt` (`32457cda314840d1`);
+  - the brief, `MANAGEMENT/briefs/team-libs-repin-934cb5c2-2026-12-21.md` (`88bfd3377921ff46`, 49 lines): its WT and N line, its Limits and its Reporting.
+- **The take script:** `.internal/landing/scripts/take83t.py` (`5d35f92966f9d5f1`), adapted from `take82t.py` (`7ed50ced34536771`, checked inside it). Every replacement in it asserts its exact count, and it asserts that every word it adds, this entry included, carries none of the names rule's patterns. It ran dry clean at 21:43:15, then with `--write` at 21:43. It checked:
+  - HEAD `8531a09` = `origin/main`, on main, clean, with no marker;
+  - the previous seat's registry file absent; pid 1376863 is the manager;
+  - this seat's registry `1097541.json` and `CLAUDE_CODE_SESSION_ID` both name it;
+  - the letter's and the brief's hashes (through `.internal/repin586/take83t_in.txt`), and the Step 0 files' hashes, with `BRIEF_parse_w2.md` (`2b3573ca8b520c3e`), `BRIEF_parse_v2.md` (`b959aba9707b4443`) and `parse/expected_moved.txt` (`b4caa1905aca9007`) in `.internal/repin584/`;
+  - the hazard: the previous seat's id is first on line 14 at one commit, its take `b3fa5dc`, and line 14 is a bare `none` at `3123033` and `8531a09`;
+  - the hand-off block, BOARD l.18–42, hashes to `9d9d1e702a84f6db`, equal to its copy;
+  - line 13's toolchain names `934cb5c2`;
+  - all 9 trees are clean, each `origin/main` equal to GitHub's `refs/heads/main` by `git ls-remote` (no push):
+    - on main, 0/0: the workbench `8531a09`, time `9339e26`, regex `494f4b7`, tui `fc7282e`, fuzz `9bb91a7`, sockets `2893cdf`, `nitpick-apps` `03c24a7`, posix `1e9a8b3`;
+    - parse on its local branch `team/parse-repin-934cb5c2` at `2c80451`, 0/5 over `67bfbd3` (the commits `1efbe4a`, `d96b56a`, `142d72a`, `90a6a02`, `2c80451`); its stale local `main` `8b08087` 0/1, untouched.
+- **Line 14** (103,224 → 105,153 chars; sha256 without the newline `08941af916e2ed9f` → `1ff06d49b3e15e6f`) is this seat's writer header over the held body, with three edits in it, each an insertion before older text that stays word for word:
+  - **the manager clause:** this seat's saved opening message; the previous seat moves to "at its take".
+  - **THE LETTER'S STEP 2**, binding, before the previous tenure's block of that name: the hand-off's items 1 to 4 in order (reader (c) by the Q6 ruling; one Opus verifier; the push by the manager on its PASS; then the registry's parse row and the In-flight row). Item 5 stays OPEN, with no work on it.
+  - **the STOP LINE:** the letter's, over the older one, which stays under *Before*.
+  - The new line was tested first by `.internal/repin579/tools/wdexp.py` (`7023d56cf7332cea`) against `8531a09`: 24 added runs, 0 with a name.
+  - The release's own header and *Before* tail stay in history at `3123033`. `.internal/orchestrator.session` holds this seat's id.
+- **Next:** the letter's Step 2, items 1 to 4 of the hand-off in order, one report each.
+- **The room:**
+  - Team `weekly_all` 62 % and five-hour 32 %, both at 2026-12-21T21:19:36-05:00 (the log's newest rows at the take);
+  - context 26 % (`CONFIG/context/`, written 2026-12-22T02:43:41Z);
+  - 0 compactions.
