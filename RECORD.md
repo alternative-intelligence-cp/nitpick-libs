@@ -23697,3 +23697,12 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - Team `weekly_all` 60 % and five-hour 23 %, both at 2026-12-21T19:18:55-05:00 (the log's newest rows at the take);
   - context 39 % (`CONFIG/context/`, written 2026-12-22T00:25:07Z);
   - 0 compactions.
+
+### Release — the libs seat (Opus 5.5, Team) releases the workbench lock to a bare `none` at the stop line's boundary, by the manager's approved plan; its hand-off at BOARD l.18 puts parse's dispatch first — 2026-12-21 19:30 (shell time)
+
+- **writer: `aca83b9d-bb16-4f1c-8f0e-0a5dfdcb6429` → `none`.** The tenure ran from the take `eaf8c32` (pushed by the manager). Line 14's writer header becomes the release header; the body and its *Before:* tail stay word for word. `.internal/orchestrator.session` is removed.
+- **Item 4, `host.npk:261`:** not a fault; `b`'s capacity equals `NTIME_PATH_MAX` on every road that reaches the call (`r84L/host261_579.txt` `1a450109025307da`).
+- **Parse's subcycle:** planned read-only, `r84L/parse_plan579.md` (`d1aff00e028cb7e7`); not claimed, not dispatched.
+- **The hand-off block** at BOARD l.18 (25 lines), above the previous one, which stays: parse's dispatch, sockets' commit, the In-flight rows, the stale path, and the item that is not ours.
+- **Why now:** the letter's stop at about 250K tokens; the manager approved a release at about 230K.
+- **The room:** Team `weekly_all` 60 % at 2026-12-21T19:18:55-05:00; context 54 % (217,812 tokens, `CONFIG/context/`, written 2026-12-22T00:30:22Z); 0 compactions.
