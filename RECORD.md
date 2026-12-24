@@ -23887,3 +23887,36 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **This tenure:** the ground rebuilt and the take `2e67de9` (the entry above); CI on parse's push (run 50958911433, `2c80451`) green; parse 0.0.4 (a), 4 passes, 6 refusal sites in `src/core/bytes.npk`, listed in the hand-off block, with its evidence in the seat's scratch folder.
 - **Ruled by the manager at this release:** the re-pin target is the compiler's main `f3143f6549a9680c60dab31c4f8e60c7b2386e7b`; a read-only compiler clone at `~/Team/REPOS/nitpick` for `env.sh`, checked out at `f3143f65`; (a)'s compile re-run at the new pin before (b). The hand-off block quotes the ruling word for word.
 - The hand-off block is at BOARD l.18, before the previous seat's; line 14 is a bare `none` again, its take header in history at `2e67de9`; `.internal/orchestrator.session` is removed.
+
+### Take — the libs seat (Opus 5.5, Team) takes the workbench lock from the previous libs seat's bare `none` (`f3cbb86`) for the re-pin to the compiler's main `f3143f65`; staging and measuring next, adoption on the manager's word — 2026-12-24 05:53 (shell time)
+
+- **writer: `none` → `e4a7935e-1ff7-4ce0-8cbe-a134e1eb786f`** (the libs seat, the Team account, Opus 5.5 xhigh, pid 3902607, in the Team clone). The previous libs seat (session `7c296999-…`) released the lock at `f3cbb86` on the manager's word, parse 0.0.4 (a) done and the re-pin to `f3143f65` ruled, not started (89 % context, 0 compactions). Its registry file `3562880.json` is absent; pid 3562880 is gone.
+- **The manager** is the top seat at `uds:/run/user/1000/cc-socks/2968397.sock` (pid 2968397, its name checked by `/proc`). Its messages are saved verbatim in `.internal/landing/r84L/`: `t32_team620.txt` (`221ca7f6b7de15ae`), the opening; `t32_s0ok620.txt` (`981f0bc3e8ba008e`), Step 0 accepted, with the ORDER's ruling: its clauses 1 to 7 hold at `f3143f65` exactly as written, since none of their rows is fixed by F166 to F169; the `934cb5c2` in its l.1 and l.7 names the pin it was written at, not a limit; every verifier checks the ORDER at the new pin too, noted in the new pin's `PIN.md`.
+- **The brief:** the re-pin brief `team-libs-repin-f3143f65-2026-12-24.md` `6b5320a71bd38be3` (5,524 B), read whole. Its Step 0 reads, each hash checked by `sha256sum`:
+  - the hand-off block, BOARD l.18–41 at `f3cbb86`, whole (`891be9f1cd352e6a`, 24 lines);
+  - the letter of 2026-12-24 `d921936434006bbc` (7,146 B): its Limits and its Step 2 (the take);
+  - the libs letter `libs_letter_v4.md` `beba87bfc056c8bf` (6,241 B), whole, and what it names: the held brief `libs-44-held-from-compiler-2026-11-04.md` (`db51a4677f38502b`), l.3019–3145 only; the four notices, verbatim: F166 `notice_177d2v2_true.txt` (`7b301bae9d372e79`), F167 `notice_F761_true.txt` (`cce2766894257441`), F168 `notice_F563_true.txt` (`2777a380e90be771`) and F169 `notice_F1001_true.txt` (`750197c985127745`); the lifts worksheet `LIFTS_WORKSHEET.md` (`1fa0e74b533f6061`);
+  - the method: the 12-21 re-pin brief `team-libs-repin-934cb5c2-2026-12-21.md` (`88bfd3377921ff46`), its Step 3 only, and the ORDER `libs-order-934cb5c2-2026-12-19.md` (`590de0d35d2d3768`);
+  - `WORKSTREAMS.md` (`b6ddea6aad922a13`): W-18 and W-31.
+- **The rules:** as the libs letter gives them, unchanged by this take: rules 191 (DEF-456), 192 (DEF-457) and 193 (DEF-541, DEF-543 and DEF-1011); DEF-1002 to DEF-1004, DEF-1006 and DEF-1007; DEF-888 wider; DEF-1014, DEF-1015, DEF-1016 and DEF-1018 to DEF-1021; and the rules entered at the held brief's l.3019–3081, at once, on any pin. DEF-1001's interim rule, rule 100 with DEF-563's interim rule, F167's three that end at F761, and the worksheet's 29 LIFT AT RE-PIN end only for a library that builds at `f3143f65`: at `934cb5c2` all of it still holds. No rule file changed.
+- **The take script:** `.internal/landing/scripts/take85t.py` (`83f90c4d972b7d1c`), adapted from `take84t.py` (`b48fedb4f9e88e2c`, checked inside it). Every replacement asserts its exact count, and every word it adds, this entry included, is asserted free of the names rule's patterns in their `_` and `-` forms. It ran dry clean at 05:53:42, then with `--write` at 05:53. It checked:
+  - HEAD `f3cbb86` = `origin/main`, on main, clean, with no marker;
+  - the previous seat's registry file absent; pid 2968397 is the manager;
+  - this seat's registry `3902607.json` and `CLAUDE_CODE_SESSION_ID` both name it;
+  - the Step 0 texts' hashes (through `.internal/take85t/in.txt`), `WORKSTREAMS.md`'s, the six recovered files' and the two saved messages';
+  - the toolchain at `934cb5c2` against the ladder's rows, and no `.internal/toolchain/f3143f65/` yet;
+  - the hazard: the previous seat's id is first on line 14 at one commit, its take `2e67de9`, and line 14 is a bare `none` at `b0b543c` and `f3cbb86`;
+  - the hand-off block, BOARD l.18–41, hashes to `891be9f1cd352e6a`;
+  - line 13's toolchain names `934cb5c2`;
+  - all 9 trees are clean, on main, 0/0, each `origin/main` equal to GitHub's `refs/heads/main` by `git ls-remote` (no push): the workbench `f3cbb86`, time `9339e26`, regex `494f4b7`, parse `2c80451`, sockets `2893cdf`, tui `fc7282e`, fuzz `9bb91a7`, `nitpick-apps` `03c24a7`, posix `1e9a8b3`.
+- **Line 14** (108,493 → 113,005 chars; sha256 without the newline `d529e19fcf08af45` → `c6b9c1e2285de9fd`) is this seat's writer header over the held body, with three edits in it, each an insertion before older text that stays word for word:
+  - **the manager clause:** the top seat, with this seat's saved messages and the ORDER's ruling; the previous take's clause stays under *Before*.
+  - **THE BRIEF'S STEPS 2 TO 4**, binding, before the previous tenure's block: staging, measuring, the STOP after the measurement report, and adoption on the manager's word.
+  - **the STOP LINE:** the brief's, over the older one, which stays under *Before*.
+  - A word diff of the old line against the new: 21 added runs, 0 with a name (a planted name caught).
+  - The release's own header and *Before* tail stay in history at `f3cbb86`. `.internal/orchestrator.session` holds this seat's id.
+- **Next:** the brief's Step 2, staging the toolchain at `f3143f65` (copy, rebuild and `cmp`, `SHA256SUMS`, `PIN.md`), then Step 3's measurement and its report; nothing is adopted before the manager's word.
+- **The room:**
+  - Team `weekly_all` 41 % and five-hour 43 % at 2026-12-24T10:53:38Z (`CONFIG/usage-latest.json`);
+  - context 203K tokens of the 400K cap (`CONFIG/context/`, written 2026-12-24T10:53:53Z);
+  - 0 compactions.
