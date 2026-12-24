@@ -23880,3 +23880,10 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - Team `weekly_all` 40 % and five-hour 36 % at 2026-12-24T10:30:01Z (`CONFIG/usage-latest.json`);
   - context 281K tokens of the 400K cap (`CONFIG/context/`, written 2026-12-24T10:30:24Z);
   - 0 compactions.
+
+### Release — the libs seat (Opus 5.5, Team) releases the lock to a bare `none` on the manager's word, the room near the cap; parse 0.0.4 (a) done; the re-pin to `f3143f65` ruled — 2026-12-24 05:43 (shell time)
+
+- **writer: `7c296999-2a3d-451b-99bd-0e4662b2bf87` → `none`**, at 89 % of the 400K cap (354,629 tokens, the meter at 2026-12-24T10:43:33Z), 0 compactions; Team `weekly_all` 41 % and five-hour 42 % at 2026-12-24T10:43:38Z.
+- **This tenure:** the ground rebuilt and the take `2e67de9` (the entry above); CI on parse's push (run 50958911433, `2c80451`) green; parse 0.0.4 (a), 4 passes, 6 refusal sites in `src/core/bytes.npk`, listed in the hand-off block, with its evidence in the seat's scratch folder.
+- **Ruled by the manager at this release:** the re-pin target is the compiler's main `f3143f6549a9680c60dab31c4f8e60c7b2386e7b`; a read-only compiler clone at `~/Team/REPOS/nitpick` for `env.sh`, checked out at `f3143f65`; (a)'s compile re-run at the new pin before (b). The hand-off block quotes the ruling word for word.
+- The hand-off block is at BOARD l.18, before the previous seat's; line 14 is a bare `none` again, its take header in history at `2e67de9`; `.internal/orchestrator.session` is removed.
