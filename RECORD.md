@@ -23844,3 +23844,39 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **The three open items, ruled at 22:02** (`r84L/t25_handoff586.txt` `fd77cb5020ea8258`): the next re-pin first, then parse 0.0.4 and sockets 0.0.2. Parse 0.0.4 gets a scratch compile of its patched tree first, then an amended plan; parse's yaml readers fail closed, in one commit with `ci.yml` l.38–39 on the next re-pin's branch; sockets' `lines.py` gets `--from`.
 - **A scratch check:** at 22:00:38 this seat applied 0.0.4's 9 patches in order, by plain `git apply`, to an archive of parse at `2c80451` in its own scratch folder; all 9 applied. It ran before the manager's "reads only" arrived, touched no repository, compiled nothing, and the copy is removed. The two refused spellings were found by reading `step3.patch`.
 - The hand-off block is at BOARD l.18; parse's and sockets' In-flight rows have a new head; line 14's next re-pin line names the yaml readers; `.internal/orchestrator.session` is removed.
+
+### Take — the libs seat (Opus 5.5, Team) takes the workbench lock from the previous libs seat's bare `none` (`b0b543c`) after the ground was rebuilt; the hand-off's queue next, CI first — 2026-12-24 05:30 (shell time)
+
+- **writer: `none` → `7c296999-2a3d-451b-99bd-0e4662b2bf87`** (the libs seat, the Team account, Opus 5.5 xhigh, pid 3562880, in the Team clone). The previous libs seat (session `93ce5130-…`) released the lock at `b0b543c` on the manager's word, parse's re-pin done (59 % context, 0 compactions). Its registry file `1097541.json` is absent; pid 1097541 is gone.
+- **The ground, rebuilt before this take:** on 2026-12-23 a test deleted the Team side's `REPOS` folder whole: this workbench, the eight library checkouts, the Team compiler clone and every `.internal/` folder. What was pushed survived on GitHub. Before this entry, with nothing committed:
+  - the workbench at `b0b543c` and the eight libraries at their mains, each checked by `git ls-remote` against the hand-off block's list, all level; `nitpick-apps` and posix at `~/Team/REPOS/nitpick-apps`, the old layout, on the manager's word;
+  - the toolchain at `934cb5c2`, rebuilt from a read-only `git archive` of the compiler's tree in a scratch folder by `npkg`'s own road (the quickemit driver, then `build`), at `nice -n 19` under the libs lock, with `llc`, `opt` and `ld.lld` asserted at LLVM 20.1.8. All six ladder rows equal the `934cb5c2` rows of F166's ladder: `npkc` `af5cf967d55a0957` (the held brief's l.3006), `npkrt.o` `9720172130fe5f21`, `npkc.ll` `cf5b4dc79c0c9218`. Staged at `.internal/toolchain/934cb5c2/` with its `SHA256SUMS` and the ladder's six lines; its `PIN.md` is not recreated;
+  - six files recovered byte-exact from the earlier seats' transcripts, copied into `.internal/landing/r84L/`: `handoff584.md` (`9d9d1e702a84f6db`), `t25_q2a_584.txt` (`c625ff6f6b91f734`), `t25_q34_584.txt` (`59cf330dee57f28d`), `t25_q5_584.txt` (`6b40b74dbadfd780`), `t25_q6_584.txt` (`32457cda314840d1`) and `take82t.py` (`7ed50ced34536771`). Lost, not found: `t25_q12_582`, `t25_d12_586`, `t25_push586`, `t25_handoff586`, `take83t.py`, `names_check569.sh` and `wdexp.py`; the hand-off block stands on its own.
+- **The manager** is the top seat at `uds:/run/user/1000/cc-socks/2968397.sock` (pid 2968397, its name checked by `/proc`). Its messages are saved verbatim in `.internal/landing/r84L/`: `t32_team618.txt` (`526b5c2a7792e46d`), the opening; `t32_s0ok618.txt` (`993a828177115ab2`), Step 0 accepted; `t32_a618.txt` (`33c5e9cc1874f5e9`), the write scope widened by `~/Team/REPOS/nitpick-apps` alone; `t32_go618.txt` (`26263f101045156e`), Step 1 accepted and Step 2's GO.
+- **The letters:** the letter of 2026-12-24 in `MANAGEMENT/briefs/` (`d921936434006bbc`, 7,146 B), read whole; it names the libs letter `libs_letter_v4.md` `beba87bfc056c8bf`, read whole. The Step 0 reads, each hash checked by `sha256sum`:
+  - the held brief `libs-44-held-from-compiler-2026-11-04.md` (`db51a4677f38502b`), l.3019–3145 only;
+  - the four notices, verbatim: F166 `notice_177d2v2_true.txt` (`7b301bae9d372e79`), F167 `notice_F761_true.txt` (`cce2766894257441`), F168 `notice_F563_true.txt` (`2777a380e90be771`) and F169 `notice_F1001_true.txt` (`750197c985127745`);
+  - the lifts worksheet `LIFTS_WORKSHEET.md` (`1fa0e74b533f6061`), adopted: it changes nothing at `934cb5c2`;
+  - the hand-off block, BOARD l.18–49 at `b0b543c`, whole (`d49e51ea50f816a3`, 32 lines).
+- **The rules:** the libs letter's new rules bind at once, on any pin: rules 191 (DEF-456), 192 (DEF-457) and 193 (DEF-541, DEF-543 and DEF-1011); DEF-1001's interim rule; DEF-1002 to DEF-1004, DEF-1006 and DEF-1007; DEF-888 wider; DEF-1014, DEF-1015, DEF-1016 and DEF-1018 to DEF-1021; and the rules entered at the held brief's l.3019–3081. What a landing ends, ends only for a library that builds with it: at `934cb5c2` all of it still holds. No rule file changed.
+- **The take script:** `.internal/landing/scripts/take84t.py` (`b48fedb4f9e88e2c`), adapted from `take82t.py` (`7ed50ced34536771`, checked inside it). Every replacement asserts its exact count, and every word it adds, this entry included, is asserted free of the names rule's patterns in their `_` and `-` forms. It ran dry clean at 05:30:04, then with `--write` at 05:30. It checked:
+  - HEAD `b0b543c` = `origin/main`, on main, clean, with no marker;
+  - the previous seat's registry file absent; pid 2968397 is the manager;
+  - this seat's registry `3562880.json` and `CLAUDE_CODE_SESSION_ID` both name it;
+  - the Step 0 texts' hashes (through `.internal/take84t/in.txt`), the six recovered files' and the four saved messages';
+  - the toolchain's two files against the ladder's rows;
+  - the hazard: the previous seat's id is first on line 14 at two commits, its take `c42bde0` and `f8c1ae9`, and line 14 is a bare `none` at `8531a09` and `b0b543c`;
+  - the hand-off block, BOARD l.18–49, hashes to `d49e51ea50f816a3`;
+  - line 13's toolchain names `934cb5c2`;
+  - all 9 trees are clean, on main, 0/0, each `origin/main` equal to GitHub's `refs/heads/main` by `git ls-remote` (no push): the workbench `b0b543c`, time `9339e26`, regex `494f4b7`, parse `2c80451`, sockets `2893cdf`, tui `fc7282e`, fuzz `9bb91a7`, `nitpick-apps` `03c24a7`, posix `1e9a8b3`.
+- **Line 14** (105,743 → 109,093 chars; sha256 without the newline `41eb69e1be522fa6` → `513ebe2ec1836936`) is this seat's writer header over the held body, with three edits in it, each an insertion before older text that stays word for word:
+  - **the manager clause:** the top seat at its address, with this seat's saved messages; the earlier manager's clause stays under *Before*.
+  - **THE LETTER'S STEP 2**, binding, before the previous tenure's block of that name: the hand-off's queue in its order, one report each.
+  - **the STOP LINE:** the letter's, over the older one, which stays under *Before*.
+  - A word diff of the old line against the new: 18 added runs, 0 with a name (a planted name caught).
+  - The release's own header and *Before* tail stay in history at `b0b543c`. `.internal/orchestrator.session` holds this seat's id.
+- **Next:** the hand-off's queue: CI on parse's push first (run 50958911433), then parse 0.0.4 (a); the re-pin, and the block's items 4 and 5, only on the manager's word.
+- **The room:**
+  - Team `weekly_all` 40 % and five-hour 36 % at 2026-12-24T10:30:01Z (`CONFIG/usage-latest.json`);
+  - context 281K tokens of the 400K cap (`CONFIG/context/`, written 2026-12-24T10:30:24Z);
+  - 0 compactions.
