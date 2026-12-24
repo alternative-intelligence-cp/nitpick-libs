@@ -23927,3 +23927,35 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
 - **This tenure:** the take `4f05970` (the entry above), pushed; Step 2, the toolchain at `f3143f65` staged in `.internal/toolchain/f3143f65/` (copied and rebuilt, `cmp` equal, the six ladder rows equal F169's; `PIN.md` `428d15fa3a834706`); a read-only compiler clone at `~/Team/REPOS/nitpick`, at `f3143f65`; Step 3, accepted by the manager: 0 newly refused and 0 newly accepted over the eight libraries' 3,294 tracked `.npk`, emissions and messages equal, a planted control moved, a repeat run equal; parse 0.0.4 (a)'s four passes equal at the new pin.
 - **Ruled by the manager in this tenure:** the ORDER's clauses 1 to 7 hold at `f3143f65` as written; Step 4's GO, quoted in the hand-off block with its order (parse, sockets, regex, time, posix, fuzz; tui and the apps root by reference only). Its messages are saved in `.internal/landing/r84L/`.
 - The hand-off block is at BOARD l.18, before the previous seat's; line 14 is a bare `none` again, its take header in history at `4f05970`; `.internal/orchestrator.session` is moved into `.internal/take85t/`. The release script is `.internal/landing/scripts/rel85t.py`, adapted from `rel84t.py` (`917c601b1addbb48`). No library is changed.
+
+### Take — the libs seat (Opus 5.5, Team) takes the workbench lock from the previous libs seat's bare `none` (`87fe107`) for the re-pin's Step 4, the adoption of the compiler's main `f3143f65`, parse first, one library at a time on the manager's word — 2026-12-24 06:22 (shell time)
+
+- **writer: `none` → `70a266d4-b86f-4d51-bb81-5a378c40a22e`** (the libs seat, the Team account, Opus 5.5 xhigh, pid 116955, in the Team clone). The previous libs seat (session `e4a7935e-…`) released the lock at `87fe107` at the boundary between the re-pin's measurement (accepted) and its adoption (given, not started), 72 % context, 0 compactions. Its registry file `3902607.json` is absent; pid 3902607 is gone.
+- **The manager** is the top seat at `uds:/run/user/1000/cc-socks/2968397.sock` (pid 2968397, its name checked by `/proc`). Its messages to this seat are saved verbatim in `.internal/landing/r84L/`: `t32_team622.txt` (`dcbe62429c5ad252`), the opening, giving Step 4 from the hand-off block; `t32_s0ok622.txt` (`b421800e13101f39`), Step 0 accepted, with `take85t.py` ruled the script to adapt (the brief's Step 1 named `take84t.py`, the one before it).
+- **The Step 0 reads**, each hash checked by `sha256sum`, as the manager's opening limits them:
+  - the hand-off block, BOARD l.18–40 at `87fe107`, whole (`ab9ba498713eb469`, 23 lines);
+  - the re-pin brief `team-libs-repin-f3143f65-2026-12-24.md` `6b5320a71bd38be3` (5,524 B): its Step 1, Step 4, Limits and Reporting;
+  - the libs letter `libs_letter_v4.md` `beba87bfc056c8bf` (6,241 B), whole. The texts it names (the held brief l.3019–3145, the notices F166 to F169, the lifts worksheet) are read by line range only, when a step needs them.
+  - `WORKSTREAMS.md` (`b6ddea6aad922a13`) is unchanged.
+- **The rules:** as the libs letter gives them, unchanged by this take: rules 191 (DEF-456), 192 (DEF-457) and 193 (DEF-541, DEF-543 and DEF-1011); DEF-1002 to DEF-1004, DEF-1006 and DEF-1007; DEF-888 wider; DEF-1014, DEF-1015, DEF-1016 and DEF-1018 to DEF-1021; and the rules entered at the held brief's l.3019–3081, at once, on any pin. DEF-1001's interim rule, rule 100 with DEF-563's interim rule, F167's three that end at F761, and the worksheet's 29 LIFT AT RE-PIN end only for a library that builds at `f3143f65`, as it adopts. No rule file changed.
+- **The take script:** `.internal/landing/scripts/take86t.py` (`b741f44cca7e4fa2`), adapted from `take85t.py` (`83f90c4d972b7d1c`, checked inside it); the release script before it is `rel85t.py` (`73befedc72e1068e`). Every replacement asserts its exact count, and every word it adds, this entry included, is asserted free of the names rule's patterns in their `_` and `-` forms. It ran dry clean at 06:21:59, then with `--write` at 06:22. It checked:
+  - HEAD `87fe107` = `origin/main`, on main, clean, with no marker (the previous seat's is at `.internal/take85t/`);
+  - the previous seat's registry file absent; pid 2968397 is the manager;
+  - this seat's registry `116955.json` and `CLAUDE_CODE_SESSION_ID` both name it;
+  - the Step 0 texts' hashes (through `.internal/take86t/in.txt`), `WORKSTREAMS.md`'s, and the six saved messages' (four of the previous seat's, two of this seat's);
+  - the toolchain at `934cb5c2` against the ladder's rows, and at `f3143f65` the five files the hand-off block names (`npkc` `d121b69a74e589de`, `npkrt.o` `9720172130fe5f21`, `SHA256SUMS` `7ad0dcd46fbceea5`, `PIN.md` `428d15fa3a834706`, `LADDER.txt` `0f5538f0468002d1`);
+  - the hazard: the previous seat's id is first on line 14 at one commit, its take `4f05970`, and line 14 is a bare `none` at `f3cbb86` and `87fe107`;
+  - the hand-off block, BOARD l.18–40, hashes to `ab9ba498713eb469`;
+  - line 13's toolchain names `934cb5c2`;
+  - all 9 trees are clean, on main, 0/0, each `origin/main` equal to GitHub's `refs/heads/main` by `git ls-remote` (no push): the workbench `87fe107`, time `9339e26`, regex `494f4b7`, parse `2c80451`, sockets `2893cdf`, tui `fc7282e`, fuzz `9bb91a7`, `nitpick-apps` `03c24a7`, posix `1e9a8b3`.
+- **Line 14** (112,444 → 114,404 chars; sha256 without the newline `037f6b213cb6c571` → `05f243e52a63f085`) is this seat's writer header over the held body, with three short edits in it, each an insertion before older text that stays word for word:
+  - **the manager clause:** this seat's saved messages; the previous take's clause stays under *Before*.
+  - **THE BRIEF'S STEP 4**, binding, before the previous tenure's block: the adoption, one library at a time, in the GO's order, with what each library carries.
+  - **the STOP LINE:** a STOP after each library's commits until the manager confirms the push, and the hand-off at a library boundary past about 300K tokens, over the older line, which stays under *Before*.
+  - Word diffs of the old BOARD against the new before the write: difflib 18 added runs, 0 with a name; `git diff --no-index --word-diff=porcelain` 24 added runs, 0 names; each with a planted name caught.
+  - The release's own header and *Before* tail stay in history at `87fe107`. `.internal/orchestrator.session` holds this seat's id. The hand-off block at BOARD l.18 stays as written.
+- **Next:** Step 4, parse first: its pin references by the template of its re-pin to `934cb5c2`, its two riders in ONE commit of their own, its own suites at `f3143f65` with any verified-build legs, its probes re-baselined, and the lifts that apply listed; its commits go to the manager as full shas.
+- **The room:**
+  - Team `weekly_all` 42 % and five-hour 47 % at 2026-12-24T11:21:58Z (`CONFIG/usage-latest.json`);
+  - context 135K tokens of the 400K cap (`CONFIG/context/`, written 2026-12-24T11:22:10Z);
+  - 0 compactions.
