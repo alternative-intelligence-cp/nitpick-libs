@@ -23920,3 +23920,10 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - Team `weekly_all` 41 % and five-hour 43 % at 2026-12-24T10:53:38Z (`CONFIG/usage-latest.json`);
   - context 203K tokens of the 400K cap (`CONFIG/context/`, written 2026-12-24T10:53:53Z);
   - 0 compactions.
+
+### Release — the libs seat (Opus 5.5, Team) releases the lock to a bare `none` at the boundary between the re-pin's measurement (accepted) and its adoption (given, parse first); the hand-off at BOARD l.18 — 2026-12-24 06:12 (shell time)
+
+- **writer: `e4a7935e-1ff7-4ce0-8cbe-a134e1eb786f` → `none`**, at 72 % of the 400K cap (288,482 tokens, the meter at 2026-12-24T11:11:53Z), 0 compactions, by the manager's room rule: parse's adoption would cross the cap before its own library boundary. Team `weekly_all` 41 % and five-hour 46 % at 2026-12-24T11:11:58Z.
+- **This tenure:** the take `4f05970` (the entry above), pushed; Step 2, the toolchain at `f3143f65` staged in `.internal/toolchain/f3143f65/` (copied and rebuilt, `cmp` equal, the six ladder rows equal F169's; `PIN.md` `428d15fa3a834706`); a read-only compiler clone at `~/Team/REPOS/nitpick`, at `f3143f65`; Step 3, accepted by the manager: 0 newly refused and 0 newly accepted over the eight libraries' 3,294 tracked `.npk`, emissions and messages equal, a planted control moved, a repeat run equal; parse 0.0.4 (a)'s four passes equal at the new pin.
+- **Ruled by the manager in this tenure:** the ORDER's clauses 1 to 7 hold at `f3143f65` as written; Step 4's GO, quoted in the hand-off block with its order (parse, sockets, regex, time, posix, fuzz; tui and the apps root by reference only). Its messages are saved in `.internal/landing/r84L/`.
+- The hand-off block is at BOARD l.18, before the previous seat's; line 14 is a bare `none` again, its take header in history at `4f05970`; `.internal/orchestrator.session` is moved into `.internal/take85t/`. The release script is `.internal/landing/scripts/rel85t.py`, adapted from `rel84t.py` (`917c601b1addbb48`). No library is changed.
