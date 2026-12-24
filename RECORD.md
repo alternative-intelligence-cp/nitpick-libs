@@ -24089,3 +24089,11 @@ From `nitpick-compiler_32`. Landing 96 adds `NITPICK-TYPE-018` for a direct self
   - Team `weekly_all` 45 % and five-hour 0 % at 2026-12-24T13:52:42Z (`CONFIG/usage-latest.json`);
   - context 222K tokens of the 400K cap (`CONFIG/context/`, written 2026-12-24T13:52:57Z);
   - 0 compactions.
+
+### Parse 0.0.4 (b) stopped three times, and release — the libs seat (Opus 5.5, Team): no commit of (b); the manager ruled each stop; the lock released at 2026-12-24 10:14 EST
+
+- **Parse 0.0.4 (b), three planner runs, no commit.** v1 stopped at P2 (Addendum E unmet by the plan's crossings); v2 stopped at P2 (175's check unreachable behind the private `bytes_reserve`'s guard; the range too narrow); v3 stopped before P3's commit (block 5 fails at `73b236f` on the unamended plan, from main's re-pin commits after the census last changed at `a0765ca`). Parse stays at `73b236fda2a096b51d1dde042f63089a4e50eeae`.
+- **Ruled by the manager:** v1's: regex's checked form for the crossings, citing PD-144 with D-223 and D-019; l.108, the l.14–24 comment and §8 l.2077 in the one commit. v2's: 175 with no crossing; Addendum E for 148 and 243, with S-21, two units and a control each; P3 widened by name. v3's: a separate block-5 re-cut first (b0), then (b) re-dispatched from v3's built patch; the three stale unit comments reworded in step 3's commit.
+- **v3's built patch**, in scratch, measured at both pins: 13 files, 0 sites in `bytes.npk`, both units 94/94 and each control 50/50; blocks 3, 4, 4m and 4n match but for "71 of 71".
+- **Owed, named, not fixed:** the seat name at parse's `0.0.4.md` §8 l.2080; the `bytes_at_negative_traps` finding, to (c)'s brief; `check_refs`' 3 pre-existing leak findings.
+- **writer: `dc48be5c-013e-41d9-8f4e-4d12438ab64a` → `none`**, at 29 % of the 400K cap (114,253 tokens, the meter at 2026-12-24T15:14:47Z), 1 compaction. Team `weekly_all` 47 % and five-hour 10 % at 2026-12-24T15:14:47Z. The take script's sha256/16 `f8495cfba1ffe30f`; the marker moved aside into `.internal/take89t/`.
