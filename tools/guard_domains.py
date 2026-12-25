@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """PreToolUse guard: keep the Team and Workspace domains from writing into each other.
 
-  /home/randy/Team       -- sessions on the team account
-  /home/randy/Workspace  -- sessions on the individual account
+  ~/Team       -- sessions on the team account
+  ~/Workspace  -- sessions on the individual account
 
 A session whose project directory (CLAUDE_PROJECT_DIR, falling back to the
 hook's cwd) lies in one domain may READ the other freely but may not WRITE to
