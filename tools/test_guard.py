@@ -421,6 +421,83 @@ def main():
                 fails.append(("domains", tool, label, should, got, out[:120]))
             print(f"  {mark} [{'block' if should else 'allow'}] {'domains':<16} {tool:<5} {label[:60]}")
         print(f"  domains: {len(DOMAIN_CASES)} cases ({sum(c[5] for c in DOMAIN_CASES)} deny) against {DG}")
+        # --- the one push exception (2026-12-25) ---------------------------------
+        # A Workspace session may run exactly
+        #   git -C <home>/Team/REPOS/<repo> push origin <40-hex>:refs/heads/main
+        # and nothing near it. These cases run with HOME set to a home folder built
+        # in the temporary directory, so the repo folders exist and no real path is
+        # used. Every near variant must be refused; the unchanged sides and the
+        # `-c` controls must still be allowed, so the change adds no false refusal.
+        PH = tmp / "home"
+        for d in ("Team/REPOS/alpha", "Team/REPOS/beta.two-x_y", "Team/REPOS/a/b", "Team/x",
+                  "Team/other", "Workspace/REPOS/w", "elsewhere"):
+            (PH / d).mkdir(parents=True)
+        PT, PW, PO = str(PH / "Team"), str(PH / "Workspace"), str(PH / "elsewhere")
+        R = PT + "/REPOS"
+        SHA = "0123456789abcdef0123456789abcdef01234567"
+        RS = f"{SHA}:refs/heads/main"
+        OK = f"git -C {R}/alpha push origin {RS}"
+        PUSH_CASES = [  # (label, project dir, command, should_deny)
+            ("allowed shape, repo alpha", PW, OK, False),
+            ("allowed shape, repo beta.two-x_y", PW, f"git -C {R}/beta.two-x_y push origin {RS}", False),
+            ("--force", PW, f"git -C {R}/alpha push --force origin {RS}", True),
+            ("-f", PW, f"git -C {R}/alpha push -f origin {RS}", True),
+            ("+sha force refspec", PW, f"git -C {R}/alpha push origin +{RS}", True),
+            ("other branch", PW, f"git -C {R}/alpha push origin {SHA}:refs/heads/other", True),
+            ("short destination main", PW, f"git -C {R}/alpha push origin {SHA}:main", True),
+            ("delete refspec", PW, f"git -C {R}/alpha push origin :refs/heads/main", True),
+            ("HEAD source", PW, f"git -C {R}/alpha push origin HEAD:refs/heads/main", True),
+            ("39-char sha", PW, f"git -C {R}/alpha push origin {SHA[:39]}:refs/heads/main", True),
+            ("41-char sha", PW, f"git -C {R}/alpha push origin {SHA}8:refs/heads/main", True),
+            ("7-char sha", PW, f"git -C {R}/alpha push origin {SHA[:7]}:refs/heads/main", True),
+            ("uppercase sha", PW, f"git -C {R}/alpha push origin {SHA.upper()}:refs/heads/main", True),
+            ("REPOS/../x", PW, f"git -C {R}/../x push origin {RS}", True),
+            ("REPOS/a/b", PW, f"git -C {R}/a/b push origin {RS}", True),
+            ("Team/other", PW, f"git -C {PT}/other push origin {RS}", True),
+            ("trailing slash", PW, f"git -C {R}/alpha/ push origin {RS}", True),
+            ("REPOS/.", PW, f"git -C {R}/. push origin {RS}", True),
+            ("REPOS/..", PW, f"git -C {R}/.. push origin {RS}", True),
+            ("missing folder", PW, f"git -C {R}/missing push origin {RS}", True),
+            ("other remote", PW, f"git -C {R}/alpha push upstream {RS}", True),
+            ("extra word", PW, f"{OK} extra", True),
+            ("bare push", PW, f"git -C {R}/alpha push", True),
+            ("quoted path", PW, f"git -C '{R}/alpha' push origin {RS}", True),
+            ("verb fetch", PW, f"git -C {R}/alpha fetch origin {RS}", True),
+            ("verb commit", PW, f"git -C {R}/alpha commit origin {RS}", True),
+            ("verb reset", PW, f"git -C {R}/alpha reset origin {RS}", True),
+            ("git -c k=v prefix", PW, f"git -c k=v -C {R}/alpha push origin {RS}", True),
+            ("git --config-env prefix", PW, f"git --config-env a.b=HOME -C {R}/alpha push origin {RS}", True),
+            ("GIT_DIR= prefix", PW, f"GIT_DIR={R}/alpha/.git git -C {R}/alpha push origin {RS}", True),
+            ("--git-dir", PW, f"git -C {R}/alpha --git-dir={R}/alpha/.git push origin {RS}", True),
+            ("then && rm -rf x", PW, f"{OK} && rm -rf x", True),
+            ("then ; true", PW, f"{OK}; true", True),
+            ("then || true", PW, f"{OK} || true", True),
+            ("then | cat", PW, f"{OK} | cat", True),
+            ("then newline", PW, f"{OK}\nrm -rf x", True),
+            ("$( ) in refspec", PW, f"git -C {R}/alpha push origin $(echo {SHA}):refs/heads/main", True),
+            ("backtick in refspec", PW, f"git -C {R}/alpha push origin `echo {SHA}`:refs/heads/main", True),
+            # the unchanged sides: the Team side and a session outside both decide as before
+            ("team session, allowed shape", PT, OK, False),
+            ("outside both, allowed shape", PO, OK, False),
+            # `-c` now takes its value: a write into the other domain is refused, and
+            # nothing that was allowed before is refused
+            ("workspace -c commit in Team", PW, f"git -c k=v -C {R}/alpha commit -m x", True),
+            ("workspace -c status in Workspace", PW, f"git -c k=v -C {PW}/REPOS/w status", False),
+            ("workspace -c commit in Workspace", PW, f"git -c k=v -C {PW}/REPOS/w commit -m x", False),
+            ("team -c status in Team", PT, f"git -c k=v -C {R}/alpha status", False),
+        ]
+        for label, project, cmd, should in PUSH_CASES:
+            data = json.dumps({"tool_name": "Bash", "tool_input": {"command": cmd}, "cwd": project,
+                               "hook_event_name": "PreToolUse"})
+            e = dict(os.environ, HOME=str(PH), CLAUDE_PROJECT_DIR=project, PYTHONDONTWRITEBYTECODE="1")
+            out = subprocess.run([sys.executable, "-I", "-B", DG], input=data, capture_output=True,
+                                 text=True, env=e, timeout=30).stdout.strip()
+            got = '"permissionDecision": "deny"' in out
+            mark = "ok " if got == should else "FAIL"
+            if got != should:
+                fails.append(("push", "Bash", label, should, got, out[:120]))
+            print(f"  {mark} [{'block' if should else 'allow'}] {'push':<16} Bash  {label[:60]}")
+        print(f"  push: {len(PUSH_CASES)} cases ({sum(c[3] for c in PUSH_CASES)} deny) against {DG}")
         print()
         if fails:
             print(f"{len(fails)} FAILURE(S):")

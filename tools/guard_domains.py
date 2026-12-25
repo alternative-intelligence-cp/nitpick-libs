@@ -17,6 +17,14 @@ Known limits: an interpreter heredoc that writes (`python3 - <<PY`) and a
 target holding an unexpanded variable (`"$DIR/x"`) cannot be classified from
 the command text and are not judged.
 
+One exception, by the author's yes of 2026-12-25: a Workspace session may
+run exactly `git -C <home>/Team/REPOS/<repo> push origin <sha>:refs/heads/main`,
+with the home folder written out in full, an existing folder whose name is
+letters, digits and `._-`, and a 40-character lowercase hex sha. It is
+matched by tokens: no flags, no other refspec, no other verb, nothing
+chained. Everything else is judged as before, and the Team side's
+decisions do not change.
+
 Reads the PreToolUse JSON on stdin. Prints a deny decision, or nothing.
 """
 import json, os, re, shlex, sys
@@ -40,6 +48,12 @@ GIT_READ_FORMS = {("worktree", "list"), ("stash", "list"), ("stash", "show"),
                   ("tag", "--list")}
 SEPARATORS = {";", "&&", "||", "|", "&", "\n"}
 REDIRECT = re.compile(r"^(?:\d|&)?>>?(.*)$")
+
+# The push exception's alphabet: a command holding any other character (a
+# separator, a quote, `$`, a backtick, a newline, `=`, `+`, `~`) gets no exception.
+PUSH_CHARS = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 ._/:-")
+PUSH_REPO_NAME = re.compile(r"[A-Za-z0-9._-]+")
+PUSH_SHA = re.compile(r"[0-9a-f]{40}")
 
 
 def domain_of(path):
@@ -117,6 +131,8 @@ def bash_targets(command, cwd):
                 if rest[i] == "-C" and i + 1 < len(rest):
                     repo = resolve(rest[i + 1], repo) or repo
                     i += 1
+                elif rest[i] in ("-c", "--config-env"):
+                    i += 1  # its value (k=v) is never the subcommand
                 i += 1
             if i < len(rest):
                 sub = rest[i]
@@ -128,6 +144,39 @@ def bash_targets(command, cwd):
                             yield resolve(dests[-1], repo), "git clone"
                     else:
                         yield repo, "git " + sub
+
+
+def push_exception(command):
+    """True only for exactly
+    `git -C <home>/Team/REPOS/<repo> push origin <40-hex>:refs/heads/main`.
+
+    The whole command is compared token by token, as segments() lexes it,
+    never by a pattern over the raw text."""
+    if not set(command) <= PUSH_CHARS:
+        return False
+    try:
+        segs = list(segments(command))
+    except ValueError:
+        return False
+    if len(segs) != 1 or len(segs[0]) != 6:
+        return False
+    git, dash_c, path, verb, remote, refspec = segs[0]
+    if (git, dash_c, verb, remote) != ("git", "-C", "push", "origin"):
+        return False
+    prefix = os.path.join(HOME, "Team", "REPOS") + os.sep
+    if not path.startswith(prefix):
+        return False
+    name = path[len(prefix):]
+    if not PUSH_REPO_NAME.fullmatch(name) or name in (".", ".."):
+        return False
+    if not os.path.isdir(path):
+        return False
+    sha, colon, ref = refspec.partition(":")
+    if not PUSH_SHA.fullmatch(sha) or colon != ":":
+        return False
+    if ref != "refs/heads/main":
+        return False
+    return True
 
 
 def main():
@@ -144,7 +193,11 @@ def main():
         p = inp.get("file_path") or inp.get("notebook_path")
         targets = [(resolve(p, cwd), tool)] if p else []
     elif tool == "Bash":
-        targets = list(bash_targets(inp.get("command", ""), cwd))
+        command = inp.get("command", "")
+        if (home_domain == "Workspace" and isinstance(command, str)
+                and push_exception(command)):
+            return
+        targets = list(bash_targets(command, cwd))
     else:
         return
     for path, what in targets:
