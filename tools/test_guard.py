@@ -386,6 +386,41 @@ def main():
                 fails.append((label, tool, payload, should, got, out[:120]))
             one = payload.replace("\n", "\\n")
             print(f"  {mark} [{'block' if should else 'allow'}] {label:<16} {tool:<5} {one[:60]}")
+        # --- guard_domains.py, the Team/Workspace domain guard (a separate hook) ------
+        # 13 synthetic PreToolUse inputs, each with its expected decision (7 deny, 6
+        # allow). The guard derives its two domains from the home folder and writes
+        # nothing, so the inputs are built from the same folder. A flipped decision
+        # is a failure like any other: it goes in `fails`, reported below.
+        DG = str(Path(__file__).parent / "guard_domains.py")
+        HM = os.path.expanduser("~")
+        DT, DW, DO = HM + "/Team", HM + "/Workspace", HM + "/elsewhere"
+        DOMAIN_CASES = [  # (label, project dir, tool, tool_input, cwd, should_deny)
+            ("team Write into Workspace", DT, "Write", {"file_path": DW + "/x.md"}, DT, True),
+            ("team Edit inside Team", DT, "Edit", {"file_path": DT + "/TMP/x.md"}, DT, False),
+            ("team cp into Workspace", DT, "Bash", {"command": "cp " + DT + "/TMP/a " + DW + "/b"}, DT, True),
+            ("team read Workspace, write Team", DT, "Bash", {"command": "cat ~/Workspace/x > notes.md"}, DT, False),
+            ("team redirect into Workspace", DT, "Bash", {"command": "echo x > ~/Workspace/f"}, DT, True),
+            ("team git commit in Workspace", DT, "Bash", {"command": "git -C ~/Workspace/REPOS/x commit -m m"}, DT, True),
+            ("team git log in Workspace", DT, "Bash", {"command": "git -C ~/Workspace/REPOS/x log -1"}, DT, False),
+            ("team newline-joined copy", DT, "Bash", {"command": "mkdir " + DT + "/TMP/d\ncp " + DW + "/a " + DT + "/TMP/d/"}, DT, True),
+            ("workspace Write into Team", DW, "Write", {"file_path": DT + "/x.md"}, DW, True),
+            ("workspace rm in Team", DW, "Bash", {"command": "rm ~/Team/TMP/x"}, DW, True),
+            ("outside both, Write into Team", DO, "Write", {"file_path": DT + "/x.md"}, DO, False),
+            ("team Read of Workspace", DT, "Read", {"file_path": DW + "/x.md"}, DT, False),
+            # A known limit, not a rule: the guard can't see what a variable holds, so it allows this today; a guard that denies it turns this case to True.
+            ("team unexpanded variable", DT, "Bash", {"command": 'rm "$DIR/x"'}, DT, False),
+        ]
+        for label, project, tool, inp, cwd, should in DOMAIN_CASES:
+            data = json.dumps({"tool_name": tool, "tool_input": inp, "cwd": cwd, "hook_event_name": "PreToolUse"})
+            e = dict(os.environ, CLAUDE_PROJECT_DIR=project, PYTHONDONTWRITEBYTECODE="1")
+            out = subprocess.run([sys.executable, "-I", "-B", DG], input=data, capture_output=True,
+                                 text=True, env=e, timeout=30).stdout.strip()
+            got = '"permissionDecision": "deny"' in out
+            mark = "ok " if got == should else "FAIL"
+            if got != should:
+                fails.append(("domains", tool, label, should, got, out[:120]))
+            print(f"  {mark} [{'block' if should else 'allow'}] {'domains':<16} {tool:<5} {label[:60]}")
+        print(f"  domains: {len(DOMAIN_CASES)} cases ({sum(c[5] for c in DOMAIN_CASES)} deny) against {DG}")
         print()
         if fails:
             print(f"{len(fails)} FAILURE(S):")
