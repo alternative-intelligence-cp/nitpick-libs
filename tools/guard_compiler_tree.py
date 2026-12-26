@@ -72,8 +72,20 @@ verifier that had never seen the finding met such a message and reported it
 did not use the workaround because the message named it.
 
 Reads the PreToolUse JSON on stdin. Prints a deny decision, or nothing.
+
+FAILS CLOSED (2026-12-26, by the author's yes): input this guard cannot read
+(unreadable or empty stdin, text that is not JSON, JSON that is not an
+object) and any exception raised while it judges a call each give a deny,
+because printing nothing would let the call through. The reason says the
+guard failed, not a rule, and names the exception, the line it came from
+and this file, and nothing of the input but the tool name: Python puts a
+value in an error message inside quotes, and every quoted span is masked.
+A shape that today's reading takes without raising (no tool_name, no
+tool_input) keeps its old answer. Limits: a guard that hangs past the hook's
+timeout, a python that cannot start this file, or a failure while printing
+the deny itself still lets the call through, as the harness decides.
 """
-import json, os, re, shlex, sys
+import json, os, re, shlex, sys, traceback
 
 
 def env_path(name, default):
@@ -741,11 +753,80 @@ def judge(target, what, project, session_id, lines):
         "the takeover in RECORD.md.")
 
 
+# --- failing closed (2026-12-26, finding C2 job 3) --------------------------
+# A guard that prints nothing lets the call through, so a crash, or input it
+# could not read, used to be an allow. Each now gives a deny whose reason says
+# the guard failed. The reason never carries the input beyond the tool name:
+# Python writes a value into an error message inside quotes, and every quoted
+# span is masked before the message is shown.
+QUOTED_VALUE = re.compile(r"""(?<![A-Za-z0-9])(?:'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*")(?![A-Za-z0-9])""")
+TOOL_NAME_FORM = re.compile(r"[A-Za-z0-9_.:-]{1,80}")
+
+
+def fail_closed(what, exc=None):
+    """The reason for a refusal that comes from this guard failing."""
+    me = os.path.abspath(__file__)
+    text = f"Refused (fail-closed): the guard {me} {what}"
+    if exc is not None:
+        site = ""
+        for frame in reversed(traceback.extract_tb(exc.__traceback__)):
+            if os.path.abspath(frame.filename) == me:
+                site = f" at line {frame.lineno} in {frame.name}()"
+                break
+        message = QUOTED_VALUE.sub("'…'", str(exc))
+        if len(message) > 200:
+            message = message[:200] + "…"
+        text += f": {type(exc).__name__}{site}: {message}"
+    return (text + ". This refusal is the guard failing, not one of its rules: a "
+            "guard that cannot judge a call refuses it rather than let it through. "
+            "Report this text to whoever keeps the guard; do not work around it.")
+
+
+def tool_name_of(data):
+    """The input's tool name: the one part of the input a fail-closed reason
+    may carry, and only when it has a tool name's form."""
+    tool = data.get("tool_name")
+    return tool if isinstance(tool, str) and TOOL_NAME_FORM.fullmatch(tool) else "unnamed"
+
+
+def deny(reason):
+    print(json.dumps({"hookSpecificOutput": {
+        "hookEventName": "PreToolUse",
+        "permissionDecision": "deny",
+        "permissionDecisionReason": reason}}))
+
+
 def main() -> int:
+    """Read the hook input and judge it; FAIL CLOSED on anything else."""
     try:
-        data = json.load(sys.stdin)
-    except Exception:
+        raw = sys.stdin.read()
+    except Exception as exc:
+        deny(fail_closed("could not read its hook input", exc))
         return 0
+    if not raw.strip():
+        deny(fail_closed("got an empty hook input"))
+        return 0
+    try:
+        data = json.loads(raw)
+    except Exception as exc:
+        deny(fail_closed("could not read its hook input as JSON", exc))
+        return 0
+    if not isinstance(data, dict):
+        deny(fail_closed(f"got a hook input that is JSON but not an object "
+                         f"(a {type(data).__name__})"))
+        return 0
+    try:
+        return judge_call(data)
+    except Exception as exc:
+        deny(fail_closed(f"raised an error while judging this call (tool "
+                         f"{tool_name_of(data)})", exc))
+        return 0
+
+
+def judge_call(data) -> int:
+    """Judge one PreToolUse input, a JSON object: print a deny, or nothing.
+    This is main()'s body before 2026-12-26, unchanged; main() now reads the
+    input and turns any exception raised here into a deny."""
     tool = data.get("tool_name")
     if tool not in ("Bash", "Write", "Edit", "NotebookEdit"):
         return 0

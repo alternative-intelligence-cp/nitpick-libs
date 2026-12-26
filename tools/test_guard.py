@@ -699,6 +699,77 @@ def main():
                 fails.append((group, "Bash", f"{label} || {cmd}", should, got, out[:120]))
             print(f"  {mark} [{'block' if should else 'allow'}] {group:<16} Bash  {label[:60]}")
         print(f"  finding C2: {len(FC2)} cases ({sum(c[4] for c in FC2)} deny) against {DG}")
+        # --- failing closed (2026-12-26, finding C2 job 3) ----------------------------
+        # Both guards. Input a guard cannot read (p1 not JSON, p2 empty, p4 JSON that is
+        # not an object) and an exception raised inside a reading (p3, forced by THIS
+        # test through a wrapper; the shipped code raises nothing) each give a deny with
+        # exit 0, whose reason says the guard failed and names the exception and the
+        # guard file, and never the input: the forced error quotes the text it was
+        # given, and the secret word in the command must not appear. Every case has a
+        # valid twin judged as before; a shape today's code reads without raising keeps
+        # its answer, and a shape it raised on now denies.
+        FORCE = ("import importlib.util, sys\n"
+                 "spec = importlib.util.spec_from_file_location('guard_under_test', sys.argv[1])\n"
+                 "g = importlib.util.module_from_spec(spec)\n"
+                 "spec.loader.exec_module(g)\n"
+                 "def forced(*a, **k):\n"
+                 "    raise ValueError('forced by test_guard, reading ' + repr(a[0]))\n"
+                 "setattr(g, sys.argv[2], forced)\n"
+                 "r = g.main()\n"
+                 "sys.exit(r if isinstance(r, int) else 0)\n")
+        SECRET = "fcSECRETword7"
+        (libs / "BOARD.md").write_text(B)
+        GD = {"domains": (DG, dict(os.environ, CLAUDE_PROJECT_DIR=DT, PYTHONDONTWRITEBYTECODE="1"), DT,
+                          "reading_targets", "resolve", DW + "/x.md", DT + "/TMP/x.md"),
+              "tree": (GUARD, dict(env, CLAUDE_PROJECT_DIR=L, PYTHONDONTWRITEBYTECODE="1"), L,
+                       "targets", "judge", C + "/x.md", TUI + "/x.md")}
+        FC = []  # (guard, label, stdin text, function to force, expected: allow / rule / fail, must contain)
+        for g, (path, genv, gcwd, reading_fn, write_fn, rule_path, ok_path) in GD.items():
+            def call(tool, inp, **over):
+                d = {"session_id": S, "cwd": gcwd, "hook_event_name": "PreToolUse",
+                     "tool_name": tool, "tool_input": inp}
+                d.update(over)
+                return json.dumps(d)
+            bash_ok = call("Bash", {"command": "ls " + SECRET})
+            FC += [
+                (g, "p1 not JSON", "{not json", None, "fail", "JSONDecodeError"),
+                (g, "p1 twin: the valid call", bash_ok, None, "allow", ""),
+                (g, "p2 empty stdin", "", None, "fail", "empty hook input"),
+                (g, "p2 blank stdin", " \n", None, "fail", "empty hook input"),
+                (g, "p3 raise inside a Bash reading", bash_ok, reading_fn, "fail", "ValueError"),
+                (g, "p3 raise judging a Write", call("Write", {"file_path": ok_path}), write_fn, "fail", "ValueError"),
+                (g, "p3 twin: the Write, not forced", call("Write", {"file_path": ok_path}), None, "allow", ""),
+                (g, "rule twin: Write refused by its rule", call("Write", {"file_path": rule_path}), None, "rule", ""),
+                (g, "p4 a JSON list", "[]", None, "fail", "not an object (a list)"),
+                (g, "p4 a JSON string", '"x"', None, "fail", "not an object (a str)"),
+                (g, "p4 a JSON number", "3", None, "fail", "not an object (a int)"),
+                (g, "p4 JSON null", "null", None, "fail", "not an object (a NoneType)"),
+                (g, "p4 twin: an empty object (no tool_name) is allowed", "{}", None, "allow", ""),
+                (g, "shape: tool_input missing", json.dumps({"tool_name": "Bash", "cwd": gcwd}), None, "allow", ""),
+                (g, "shape: tool_input null", call("Bash", None), None, "allow", ""),
+                (g, "shape: tool_name a list", call(["Bash"], {"command": "rm -rf " + rule_path}), None, "allow", ""),
+                (g, "shape: tool_input a string raises: denied", call("Bash", "ls " + SECRET), None, "fail", "AttributeError"),
+            ]
+        for g, label, text, fn, want, must in FC:
+            path, genv = GD[g][0], GD[g][1]
+            argv = [sys.executable, "-I", "-B"] + (["-c", FORCE, path, fn] if fn else [path])
+            p = subprocess.run(argv, input=text, capture_output=True, text=True, env=genv, timeout=30)
+            out = p.stdout.strip()
+            denied = '"permissionDecision": "deny"' in out
+            closed = "Refused (fail-closed)" in out
+            if want == "allow":
+                good = p.returncode == 0 and not out
+            elif want == "rule":
+                good = p.returncode == 0 and denied and not closed
+            else:
+                good = (p.returncode == 0 and denied and closed and must in out
+                        and os.path.abspath(path) in out and SECRET not in out
+                        and (fn is None or "forced by test_guard" in out))
+            if not good:
+                fails.append(("fail-closed", g, label, want != "allow", denied,
+                              f"[want {want}, rc {p.returncode}] {out[:160]}"))
+            print(f"  {'ok ' if good else 'FAIL'} [{want:<5}] {'fail-closed':<16} {g:<7} {label[:60]}")
+        print(f"  fail-closed: {len(FC)} cases ({sum(c[4] == 'fail' for c in FC)} fail-closed deny) against {DG} and {GUARD}")
         print()
         if fails:
             print(f"{len(fails)} FAILURE(S):")
