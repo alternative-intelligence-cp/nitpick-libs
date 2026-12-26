@@ -377,6 +377,28 @@ def main():
                   "time -o out git -C nitpick-regex log", "timeout --frob 10 rm nitpick-regex/x",
                   "ls | xargs --frob rm nitpick-regex/x"):
             CASES.append(("1b-unknown", B, S, "Bash", L, L, u, True))
+        # finding C2's job 2 (2026-12-26): a heredoc marker's own line is judged,
+        # a continued line is one command, an arithmetic `<<` is no marker, and a
+        # write that only the joined text with no body dropped shows is refused.
+        # Each form ran on real bash first; each has an allow twin into a claimed
+        # repository, and a body that only names the compiler stays data.
+        TREE_C2 = [
+            ("marker, then a redirect", "cat <<'EOF' > {r}/n.md\nbody\nEOF"),
+            ("marker, then a tee", "cat <<'EOF' | tee {r}/n.md\nbody\nEOF"),
+            ("rm continued", "rm -rf \\\n  {r}/build"),
+            ("cp continued", "cp notes.md \\\n  {r}/notes.md"),
+            ("arith $(( << )) then a write", "echo $((1<<y))\nrm -rf {r}/build\ny"),
+            ("arith (( << )) then a write", "((z = 1<<y))\nrm -rf {r}/build\ny"),
+            ("unquoted body joins into the terminator", "cat <<EOF\nEO\\\nF\nrm -rf {r}/build\nEOF"),
+            ("quoted trap, then an unquoted split terminator", "cat <<'Q'\nx \\\nQ\ncat <<U\nU\\\n\nrm -rf {r}/build\nU\nQ"),
+        ]
+        for _, form in TREE_C2:
+            CASES.append(("C2-tree", B, S, "Bash", L, L, form.format(r="../compiler"), True))
+            CASES.append(("C2-tree", B, S, "Bash", L, L, form.format(r="nitpick-tui"), False))
+        for form in ("cat > notes.md <<'EOF'\nrm -rf {r}/build\nEOF",
+                     "cat > notes.md <<'EOF'\n1) see (a)\nrm -rf {r}/build\nEOF",
+                     "cat <<EOF > notes.md\nthe tree at {r} is read-only\nEOF"):
+            CASES.append(("C2-tree-data", B, S, "Bash", L, L, form.format(r="../compiler"), False))
         fails, seen_kinds = [], {}
         for label, btext, session, tool, project, cwd, payload, should in CASES:
             (libs / "BOARD.md").write_text(btext)

@@ -28,6 +28,19 @@ command text mentions a tree. The first version of this guard refused
 `cat > START.md <<EOF` because the heredoc body described the compiler. A
 guard with false positives gets disabled, which is worse than no guard.
 
+HOW A BASH COMMAND IS READ (finding C2's job 2, 2026-12-26). A newline
+separates commands as `;` does, and the text is judged in several readings
+(readings()); a write that any one of them finds is refused. The first is
+the original reading, each heredoc dropped from its marker to its
+terminator. It stays so that this reader only ever refuses more than it
+did. Alone it let three writes through: `cat <<EOF > <path>` and `cat
+<<EOF | tee <path>` (the rest of the marker's line went with the body), and
+`rm -rf \\` NEWLINE `<path>` (a continued line read as two commands). The
+others are guard_domains.py's reader, copied: the continued lines joined
+and only the bodies dropped, in both orders; and when those two differ, the
+joined text with no body dropped. That copy also ends the stripping at an
+unquoted `((` or `$[`, where `<<` is a shift and bash runs the next lines.
+
 Known limits, stated: an interpreter heredoc that writes (`python3 - <<PY`)
 cannot be classified from the command text; a target containing an
 unexpanded variable (`"$REPO"`) cannot be resolved and is not judged. The
@@ -202,6 +215,13 @@ PREFIXES = {
               {"-n", "-L", "-P", "-s", "-d", "-a", "-E", "-I"} | _XARGS_ARG, _XARGS_ARG, set(), set()),
 }
 HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1.*?^\s*\2\s*$", re.S | re.M)
+# The rest of the reader, copied from guard_domains.py at nitpick-libs 69e8b9ce.
+# A heredoc marker, `<<` or `<<-`, then its delimiter: quoted whole, or a bare
+# word that ends where a shell word ends. Anything else after `<<` is a marker
+# this reader cannot parse.
+HEREDOC_MARK = re.compile(r"""<<(-?)[ \t]*(?:'([^'\n]+)'|"([^"\n\\$`]+)"|(\w[\w.-]*))(?=[\s;&|<>()]|\Z)""")
+# An odd run of backslashes before a newline: the last one continues the line.
+CONTINUATION = re.compile(r"(?<!\\)((?:\\\\)*)\\\n")
 SEPARATORS = {"&&", "||", ";", ";;", "|", "|&", "&"}
 REDIRECTS = {">", ">>", "&>", "&>>"}
 
@@ -379,6 +399,97 @@ def strip_heredocs(cmd: str) -> str:
     while prev != cmd:
         prev, cmd = cmd, HEREDOC.sub("<<STRIPPED", cmd)
     return cmd
+
+
+def join_continuations(command):
+    """Join the lines a backslash continues, as bash does: an odd run of
+    backslashes before a newline loses its last backslash and the newline."""
+    return CONTINUATION.sub(r"\1", command)
+
+
+def body_end(command, pos, delim):
+    """The index of the newline after the line that ends a heredoc body
+    starting at pos (len(command) when that line is the last), or -1 when no
+    line ends it. A line ends it when, stripped of ALL leading and trailing
+    whitespace, it equals the delimiter: looser than bash, so the body never
+    runs past the line where bash ends it."""
+    n = len(command)
+    while True:
+        e = command.find("\n", pos)
+        e = n if e < 0 else e
+        if command[pos:e].strip() == delim:
+            return e
+        if e == n:
+            return -1
+        pos = e + 1
+
+
+def strip_bodies(command):
+    """A heredoc body is DATA, not command. Drop each body with its
+    terminator line, and keep the rest of the marker's own line, which is
+    judged (`cat <<EOF > f`). Quotes and comments are followed, so a `<<`
+    inside them is no marker. A marker this reader cannot parse, an unquoted
+    `((` or `$[` (arithmetic, where `<<` is a shift), a body with no
+    terminator line, or a newline inside quotes after a marker ends the
+    stripping: the rest of the text is judged as it stands."""
+    out, start, pending, quote, i, n = [], 0, [], None, 0, len(command)
+    while i < n:
+        c = command[i]
+        if quote:
+            if c == "\n" and pending:
+                break
+            if quote == '"' and c == "\\":
+                i += 1
+            elif c == quote:
+                quote = None
+        elif c == "\\":
+            i += 1
+        elif c in "'\"":
+            quote = c
+        elif c == "#" and (i == 0 or command[i - 1] in " \t\n;&|()<>"):
+            e = command.find("\n", i)              # a comment runs to the line's end
+            if e < 0:
+                break
+            i = e
+            continue
+        elif command.startswith("((", i) or command.startswith("$[", i):
+            break                                  # arithmetic: its `<<` is a shift
+        elif (command.startswith("<<", i) and not command.startswith("<<<", i)
+              and (i == 0 or command[i - 1] != "<")):
+            m = HEREDOC_MARK.match(command, i)
+            if not m:
+                break
+            pending.append(m.group(2) or m.group(3) or m.group(4))
+            i = m.end()
+            continue
+        elif c == "\n" and pending:                # the bodies start on the next line
+            end = i
+            for delim in pending:
+                end = body_end(command, end + 1, delim)
+                if end < 0:
+                    break
+            if end < 0:
+                break
+            out.append(command[start:i])
+            start = i = end
+            pending = []
+            continue
+        i += 1
+    return "".join(out) + command[start:]
+
+
+def readings(command: str):
+    """The texts a Bash command is judged as; a write that any of them finds
+    is refused. First the original reading (strip_heredocs), kept so that
+    this reader only ever refuses more. Then guard_domains.py's two: the
+    continued lines joined before the bodies are dropped and after. When
+    those two differ, the joined text with no body dropped is judged too."""
+    two = [strip_bodies(join_continuations(command)),
+           join_continuations(strip_bodies(command))]
+    out = [strip_heredocs(command)] + two
+    if two[0] != two[1]:
+        out.append(join_continuations(command))
+    return out
 
 
 def inside(path: str, root: str) -> bool:
@@ -649,10 +760,13 @@ def main() -> int:
     verdict = None
     if tool == "Bash":
         # a newline separates commands as surely as `;` -- the first version
-        # swallowed the line after a heredoc into the interpreter's segment
-        cmd = strip_heredocs(ti.get("command") or "").replace("\n", " ; ")
-        for target, what in targets(cmd, cwd):
-            verdict = judge(target, what, project, session_id, lines)
+        # swallowed the line after a heredoc into the interpreter's segment.
+        # Each reading is judged, and the first refusal stands.
+        for text in readings(ti.get("command") or ""):
+            for target, what in targets(text.replace("\n", " ; "), cwd):
+                verdict = judge(target, what, project, session_id, lines)
+                if verdict:
+                    break
             if verdict:
                 break
     else:
