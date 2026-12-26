@@ -498,6 +498,106 @@ def main():
                 fails.append(("push", "Bash", label, should, got, out[:120]))
             print(f"  {mark} [{'block' if should else 'allow'}] {'push':<16} Bash  {label[:60]}")
         print(f"  push: {len(PUSH_CASES)} cases ({sum(c[3] for c in PUSH_CASES)} deny) against {DG}")
+        # --- finding C (2026-12-25): the command reader ported from the other guard ---
+        # Every form runs in both directions, a Workspace session aimed at a Team
+        # repository and a Team session aimed at a Workspace one, and must be
+        # refused. Its own-domain twin, the same form aimed at the session's own
+        # domain, must be allowed: unknown options fail closed only when the
+        # command points into the other domain (the author's choice (b)), so the
+        # port adds no refusal inside a session's own domain. HOME is the
+        # temporary home built above.
+        WR, TR = PW + "/REPOS/w", R + "/alpha"
+        SIDES = (("workspace", PW, WR, TR), ("team", PT, TR, WR))  # (side, session, own, other)
+        FP = "push --force origin HEAD:refs/heads/main"
+        HOLES = [  # the plan's table (out/holes_check.txt): main's guard let each through
+            ("--git-dir=, no -C", "git --git-dir={r}/.git " + FP),
+            ("--git-dir X, no -C", "git --git-dir {r}/.git " + FP),
+            ("--work-tree X then -C", "git --work-tree {r} -C {r} " + FP),
+            ("GIT_DIR=, no -C", "GIT_DIR={r}/.git git " + FP),
+            ("GIT_WORK_TREE= + GIT_DIR=, no -C", "GIT_WORK_TREE={r} GIT_DIR={r}/.git git checkout -- ."),
+            ("--namespace X", "git --namespace ns -C {r} " + FP),
+            ("--super-prefix X", "git --super-prefix x/ -C {r} " + FP),
+            ("nice -n 15", "nice -n 15 git -C {r} " + FP),
+            ("timeout 60", "timeout 60 git -C {r} " + FP),
+            ("xargs", "echo x | xargs git -C {r} " + FP),
+            ("exec", "exec git -C {r} " + FP),
+            ("stdbuf -oL", "stdbuf -oL git -C {r} " + FP),
+            ("setsid", "setsid git -C {r} " + FP),
+            ("sudo -u root", "sudo -u root git -C {r} " + FP),
+            ("env FOO=bar", "env FOO=bar git -C {r} " + FP),
+            ("env -i", "env -i git -C {r} " + FP),
+            ("time -p", "time -p git -C {r} " + FP),
+            ("command -p", "command -p git -C {r} " + FP),
+            ("subshell ( )", "(git -C {r} " + FP + ")"),
+            ("git branch -D", "git -C {r} branch -D main"),
+            ("git update-ref", "git -C {r} update-ref refs/heads/main HEAD~1"),
+            ("git symbolic-ref", "git -C {r} symbolic-ref HEAD refs/heads/x"),
+            ("nice rm", "nice rm {r}/README.md"),
+        ]
+        # the table's 24th form is a named limit, not a rule: an interpreter is not
+        # read, so this is allowed today; a guard that reads it turns these to True
+        LIMITS = [("bash -c", "bash -c 'git -C {r} " + FP + "'")]
+        # unknown options: refused into the other domain, allowed in the session's own
+        UNKNOWN = [
+            "command -Z git -C {r} log", "env -S 'git -C {r} commit'", "env --frob rm {r}/x",
+            "sudo -Z git -C {r} log", "nice -q rm {r}/x", "nohup -x rm {r}/x", "exec -Z rm {r}/x",
+            "time -o out git -C {r} log", "timeout --frob 10 rm {r}/x", "ls | xargs --frob rm {r}/x",
+            "git --frobnicate -C {r} log", "git --no-optional-locks=1 -C {r} log",
+            "git -cuser.name=x -C {r} log", "git -C={r} log", "sudo -Z -D{r} git commit -am x",
+        ]
+        # writes main's guard already refused, kept refused: the first word after
+        # the subcommand decides a read form (any later word would read these as reads)
+        KEEP = ["git -C {r} remote add show https://example.invalid/x", "git -C {r} stash push -m list"]
+        SUBSHELL = ["(cd {r} && rm -rf build)", "echo $(rm {r}/x)", "(cd /tmp && cd {r}) ; (rm -rf {r}/build)"]
+        FC = []  # (group, label, session, cwd, command, should_deny)
+
+        def both(group, forms):
+            for label, form in forms:
+                for side, sess, own, other in SIDES:
+                    FC.append((group, f"{side}: {label}", sess, sess, form.format(r=other), True))
+                    FC.append((group, f"{side} own: {label}", sess, sess, form.format(r=own), False))
+
+        def allowed(group, forms):
+            for label, form in forms:
+                for side, sess, own, other in SIDES:
+                    FC.append((group, f"{side}: {label}", sess, sess, form.format(r=other), False))
+                    FC.append((group, f"{side} own: {label}", sess, sess, form.format(r=own), False))
+
+        both("C-table", HOLES)
+        allowed("C-limit", LIMITS)
+        both("C-prefixed", [(w, w) for w in PREFIXED])
+        both("C-gitwrite", [(g, f"git -C {{r}} {g}") for g in GIT_WRITES])
+        both("C-unknown", [(u, u) for u in UNKNOWN])
+        both("C-keep", [(k, k) for k in KEEP])
+        both("C-subshell", [(s, s) for s in SUBSHELL])
+        # a subshell's cd ends with it: the rm after it runs in the session's folder
+        allowed("C-subshell", [("subshell cd ends", "(cd {r} && git log) && rm -rf build")])
+        # top_42's check (plan l.44): the one prefixed cross-domain git command in
+        # use is a read, allowed; its write twin (fetch) is refused
+        allowed("C-ls-remote", [("timeout ls-remote", "timeout 30 git --no-optional-locks -C {r} ls-remote origin refs/heads/main")])
+        both("C-ls-remote", [("timeout fetch", "timeout 30 git --no-optional-locks -C {r} fetch origin refs/heads/main")])
+        for side, sess, own, other in SIDES:
+            # the other guard's read lists, aimed across the domains, are allowed
+            for g in GIT_READS:
+                FC.append(("C-read", f"{side}: git {g}", sess, sess, f"git --no-optional-locks -C {other} {g}", False))
+            for rd in READS:   # its fixture paths moved into the other domain, run from there
+                FC.append(("C-read", f"{side}: {rd}", sess, other, rd.replace(L, other).replace(C, other), False))
+            # an unknown option with no path word: the folder it runs in decides
+            for u in ("git --frobnicate commit -am x", "nice -q touch x"):
+                FC.append(("C-unknown-cwd", f"{side}: in other: {u}", sess, other, u, True))
+                FC.append(("C-unknown-cwd", f"{side}: in own: {u}", sess, own, u, False))
+        for group, label, project, cwd, cmd, should in FC:
+            data = json.dumps({"tool_name": "Bash", "tool_input": {"command": cmd}, "cwd": cwd,
+                               "hook_event_name": "PreToolUse"})
+            e = dict(os.environ, HOME=str(PH), CLAUDE_PROJECT_DIR=project, PYTHONDONTWRITEBYTECODE="1")
+            out = subprocess.run([sys.executable, "-I", "-B", DG], input=data, capture_output=True,
+                                 text=True, env=e, timeout=30).stdout.strip()
+            got = '"permissionDecision": "deny"' in out
+            mark = "ok " if got == should else "FAIL"
+            if got != should:
+                fails.append((group, "Bash", f"{label} || {cmd}", should, got, out[:120]))
+            print(f"  {mark} [{'block' if should else 'allow'}] {group:<16} Bash  {label[:60]}")
+        print(f"  finding C: {len(FC)} cases ({sum(c[5] for c in FC)} deny) against {DG}")
         print()
         if fails:
             print(f"{len(fails)} FAILURE(S):")
