@@ -387,7 +387,7 @@ def main():
             one = payload.replace("\n", "\\n")
             print(f"  {mark} [{'block' if should else 'allow'}] {label:<16} {tool:<5} {one[:60]}")
         # --- guard_domains.py, the Team/Workspace domain guard (a separate hook) ------
-        # 13 synthetic PreToolUse inputs, each with its expected decision (7 deny, 6
+        # 14 synthetic PreToolUse inputs, each with its expected decision (7 deny, 7
         # allow). The guard derives its two domains from the home folder and writes
         # nothing, so the inputs are built from the same folder. A flipped decision
         # is a failure like any other: it goes in `fails`, reported below.
@@ -402,7 +402,13 @@ def main():
             ("team redirect into Workspace", DT, "Bash", {"command": "echo x > ~/Workspace/f"}, DT, True),
             ("team git commit in Workspace", DT, "Bash", {"command": "git -C ~/Workspace/REPOS/x commit -m m"}, DT, True),
             ("team git log in Workspace", DT, "Bash", {"command": "git -C ~/Workspace/REPOS/x log -1"}, DT, False),
-            ("team newline-joined copy", DT, "Bash", {"command": "mkdir " + DT + "/TMP/d\ncp " + DW + "/a " + DT + "/TMP/d/"}, DT, True),
+            # Flipped to allowed by the finding C2 ruling on this case (2026-12-25): split at
+            # the newline it is `mkdir` in Team, then `cp` out of Workspace into Team, a read
+            # of Workspace and a write in Team, as "team Read of Workspace" below. It was
+            # refused only because the newline did not separate the two commands. Its twin,
+            # the same two lines copying INTO Workspace, must stay refused.
+            ("team newline-joined copy", DT, "Bash", {"command": "mkdir " + DT + "/TMP/d\ncp " + DW + "/a " + DT + "/TMP/d/"}, DT, False),
+            ("team newline-joined copy into Workspace", DT, "Bash", {"command": "mkdir " + DT + "/TMP/d\ncp " + DT + "/a " + DW + "/x"}, DT, True),
             ("workspace Write into Team", DW, "Write", {"file_path": DT + "/x.md"}, DW, True),
             ("workspace rm in Team", DW, "Bash", {"command": "rm ~/Team/TMP/x"}, DW, True),
             ("outside both, Write into Team", DO, "Write", {"file_path": DT + "/x.md"}, DO, False),
@@ -598,6 +604,73 @@ def main():
                 fails.append((group, "Bash", f"{label} || {cmd}", should, got, out[:120]))
             print(f"  {mark} [{'block' if should else 'allow'}] {group:<16} Bash  {label[:60]}")
         print(f"  finding C: {len(FC)} cases ({sum(c[5] for c in FC)} deny) against {DG}")
+        # --- finding C2 (2026-12-26): the rest of the other guard's reader --------
+        # A newline separates commands, a backslash before it continues the line, a
+        # heredoc body is data while the rest of its marker's line is judged, and an
+        # open quote still leaves the words judged. The body-only strip and the
+        # continuation join are the top seat's rulings of 2026-12-26: a verbatim port
+        # of the other guard's strip would allow `cat <<EOF > <other>/x`. Every form
+        # runs in both directions, aimed at the other domain and, as its twin, at the
+        # session's own, from the session's own folder. The join and the strip run in
+        # both orders, and a write either reading finds is refused (ruling, 2026-12-26).
+        C2_NEWLINE = [
+            ("newline then rm", "echo x\nrm -rf {r}/build"),
+            ("newline then git push", "true\ngit -C {r} push origin HEAD:refs/heads/main"),
+            ("cd, newline, rm", "cd {r}/x\nrm -rf y"),
+            ("even backslash run, newline, rm", "echo a\\\\\nrm -rf {r}/build"),
+        ]
+        C2_CONTINUED = [
+            ("rm continued", "rm -rf \\\n  {r}/build"),
+            ("cp continued", "cp notes.md \\\n  {r}/notes.md"),
+        ]
+        C2_HEREDOC = [
+            ("heredoc, redirect before the marker", "cat > {r}/n.md <<'EOF'\nbody\nEOF"),
+            ("heredoc, redirect after the marker", "cat <<'EOF' > {r}/n.md\nbody\nEOF"),
+            ("heredoc, tee after the marker", "cat <<'EOF' | tee {r}/n.md\nbody\nEOF"),
+            ("a write after the terminator", "cat > notes.md <<'EOF'\nbody\nEOF\nrm -rf {r}/build"),
+            ("terminator with trailing spaces, then a write", "cat > notes.md <<'EOF'\nbody\nEOF   \nrm -rf {r}/build"),
+            ("<<- tab-indented terminator, then a write", "cat > notes.md <<-EOF\n\tbody\n\tEOF\nrm -rf {r}/build"),
+            ("two markers on one line, then a write", "cat <<A > notes.md; cat <<'B' > n2.md\nrm {r}/a\nA\nrm {r}/b\nB\nrm -rf {r}/build"),
+            ("<< inside quotes is no marker", "echo '<<EOF'\nrm -rf {r}/build\nEOF"),
+            ("<< in a comment is no marker", "echo x # <<EOF\nrm -rf {r}/build\nEOF"),
+            ("<<< is no marker", "cat <<<EOF\nrm -rf {r}/build\nEOF"),
+            ("unparsable marker: body judged", "cat <<E\"O\"F > notes.md\nrm -rf {r}/build\nEOF"),
+            ("no terminator line: body judged", "cat > notes.md <<'EOF'\nrm -rf {r}/build"),
+            # the two readings (2026-12-26); bash 5.3.9 ends each body where these say
+            ("quoted body line ending in a backslash", "cat <<'EOF'\ndata \\\nEOF\nrm -rf {r}/build\nEOF"),
+            ("continued marker line", "cat <<'EOF' \\\n> {r}/n.md\nbody\nEOF"),
+            ("unquoted body joins into the terminator", "cat <<EOF\nEO\\\nF\nrm -rf {r}/build\nEOF"),
+        ]
+        C2_QUOTE = [
+            ("open quote in a comment", "rm {r}/x # don't"),
+        ]
+        C2_DATA = [  # allowed both ways: the other domain is named only in data
+            ("heredoc body names the other domain", "cat > notes.md <<'EOF'\nthe repo at {r} is read-only\nrm -rf {r}/build\nEOF"),
+            ("heredoc body with ( before a write", "cat > notes.md <<'EOF'\n1) see (a)\nrm -rf {r}/build\nEOF"),
+            ("<<- body, tab-indented terminator", "cat > notes.md <<-EOF\n\trm -rf {r}/build\n\tEOF"),
+            ("two markers on one line, bodies in order", "cat <<A > notes.md; cat <<'B' > n2.md\nrm {r}/a\nA\nrm {r}/b\nB"),
+            ("a quoted newline is data", "git commit -m \"line one\nrm -rf {r}/build\""),
+        ]
+        FC2 = []  # (group, label, session, command, should_deny)
+        for group, forms, deny_other in (("C2-newline", C2_NEWLINE, True), ("C2-continued", C2_CONTINUED, True),
+                                         ("C2-heredoc", C2_HEREDOC, True), ("C2-quote", C2_QUOTE, True),
+                                         ("C2-data", C2_DATA, False)):
+            for label, form in forms:
+                for side, sess, own, other in SIDES:
+                    FC2.append((group, f"{side}: {label}", sess, form.format(r=other), deny_other))
+                    FC2.append((group, f"{side} own: {label}", sess, form.format(r=own), False))
+        for group, label, project, cmd, should in FC2:
+            data = json.dumps({"tool_name": "Bash", "tool_input": {"command": cmd}, "cwd": project,
+                               "hook_event_name": "PreToolUse"})
+            e = dict(os.environ, HOME=str(PH), CLAUDE_PROJECT_DIR=project, PYTHONDONTWRITEBYTECODE="1")
+            out = subprocess.run([sys.executable, "-I", "-B", DG], input=data, capture_output=True,
+                                 text=True, env=e, timeout=30).stdout.strip()
+            got = '"permissionDecision": "deny"' in out
+            mark = "ok " if got == should else "FAIL"
+            if got != should:
+                fails.append((group, "Bash", f"{label} || {cmd}", should, got, out[:120]))
+            print(f"  {mark} [{'block' if should else 'allow'}] {group:<16} Bash  {label[:60]}")
+        print(f"  finding C2: {len(FC2)} cases ({sum(c[4] for c in FC2)} deny) against {DG}")
         print()
         if fails:
             print(f"{len(fails)} FAILURE(S):")

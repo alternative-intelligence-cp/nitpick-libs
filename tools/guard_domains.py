@@ -29,6 +29,32 @@ not imported: Team/CONFIG holds this file alone.
   rest, while their read forms (`branch`, `branch -a`, `notes list` ...) stay
   reads. The first word after the subcommand decides a read form.
 - `(` and `)` separate commands, and a `cd` inside a subshell ends with it.
+By the same yes (finding C2, with the top seat's rulings of 2026-12-26), the
+text is first read as bash reads its lines:
+- A backslash before a newline continues the line: an ODD run of backslashes
+  before a newline loses its last backslash and the newline. An even run is
+  literal backslashes, and that newline still ends the command.
+- A heredoc body is DATA: each body and its terminator line are dropped, and
+  the rest of the marker's own line (`cat <<EOF > f`, `cat <<EOF | tee f`)
+  is kept and judged. A line ends a body when, stripped of ALL leading and
+  trailing whitespace, it equals the delimiter. That is looser than bash, so
+  a body never runs past the line where bash ends it. `<<-` and quoted
+  delimiters are read, and two markers on one line take their bodies in
+  order. A `<<` inside quotes or a comment is no marker, nor is `<<<`. A
+  marker this reader cannot parse (`<<E"O"F`, `<<$X`), a body with no
+  terminator line, or a newline inside quotes after a marker ends the
+  stripping: the rest of the text is judged as it stands.
+- The join and the strip run in BOTH orders, join-then-strip and
+  strip-then-join, and both readings are judged: a write that either one
+  finds is refused. Each order is exact where the other is loose. In a
+  QUOTED body (`<<'EOF'`) bash keeps a backslash at a line's end as data,
+  so joining first can merge the terminator into a body line and hide the
+  commands after it as body. In an UNQUOTED body bash joins continued
+  lines, so a terminator split by one (`EO`, a backslash, a newline, `F`)
+  still ends the body, and stripping first would miss that.
+- A newline then separates commands as surely as `;`.
+- A quote left open (`rm <path> # don't`) cannot be lexed, so the text split
+  on whitespace is read instead, and its words are still judged.
 An option the reader does not know, before git's subcommand or inside a
 prefix word, means it cannot tell which word is the command. Such a command
 is refused when some word of it, or the directory it runs in, points into
@@ -41,7 +67,9 @@ the command text and are not judged. Nor is a command an interpreter runs
 (`bash -c`, `sh -c`, `eval`, `python3 -c`, a script, `find -exec`), the words
 `xargs` reads from its input, or a GIT_DIR exported by an earlier statement
 (`export GIT_DIR=...; git commit`). A quoted or escaped `(` or `)` is read as
-a subshell mark.
+a subshell mark. A one-argument `git -C <dir> clone <url>` is not judged: it
+clones into a new folder under <dir>, which is outside the author's yes of
+2026-12-25 and left out of finding C2.
 
 One exception, by the author's yes of 2026-12-25: a Workspace session may
 run exactly `git -C <home>/Team/REPOS/<repo> push origin <sha>:refs/heads/main`,
@@ -167,9 +195,15 @@ PREFIXES = {
     "setsid": ({"-c", "--ctty", "-f", "--fork", "-w", "--wait"}, set(), set(), set(),
                {"-h", "--help", "-V", "--version"}),
 }
-SEPARATORS = {";", "&&", "||", "|", "&", "\n"}
+SEPARATORS = {";", "&&", "||", "|", "&"}
 SUBSHELL_PUNCT = ";&|()"
 REDIRECT = re.compile(r"^(?:\d|&)?>>?(.*)$")
+# A heredoc marker, `<<` or `<<-`, then its delimiter: quoted whole, or a bare
+# word that ends where a shell word ends. Anything else after `<<` is a marker
+# this reader cannot parse.
+HEREDOC_MARK = re.compile(r"""<<(-?)[ \t]*(?:'([^'\n]+)'|"([^"\n\\$`]+)"|(\w[\w.-]*))(?=[\s;&|<>()]|\Z)""")
+# An odd run of backslashes before a newline: the last one continues the line.
+CONTINUATION = re.compile(r"(?<!\\)((?:\\\\)*)\\\n")
 
 # The push exception's alphabet: a command holding any other character (a
 # separator, a quote, `$`, a backtick, a newline, `=`, `+`, `~`) gets no exception.
@@ -202,6 +236,80 @@ def resolve_from(target, base):
     return resolve(target, base or "/")
 
 
+def join_continuations(command):
+    """Join the lines a backslash continues, as bash does: an odd run of
+    backslashes before a newline loses its last backslash and the newline."""
+    return CONTINUATION.sub(r"\1", command)
+
+
+def body_end(command, pos, delim):
+    """The index of the newline after the line that ends a heredoc body
+    starting at pos (len(command) when that line is the last), or -1 when no
+    line ends it. A line ends it when, stripped of ALL leading and trailing
+    whitespace, it equals the delimiter: looser than bash, so the body never
+    runs past the line where bash ends it."""
+    n = len(command)
+    while True:
+        e = command.find("\n", pos)
+        e = n if e < 0 else e
+        if command[pos:e].strip() == delim:
+            return e
+        if e == n:
+            return -1
+        pos = e + 1
+
+
+def strip_heredocs(command):
+    """A heredoc body is DATA, not command. Drop each body with its
+    terminator line, and keep the rest of the marker's own line, which is
+    judged (`cat <<EOF > f`). Quotes and comments are followed, so a `<<`
+    inside them is no marker. A marker this reader cannot parse, a body with
+    no terminator line, or a newline inside quotes after a marker ends the
+    stripping: the rest of the text is judged as it stands."""
+    out, start, pending, quote, i, n = [], 0, [], None, 0, len(command)
+    while i < n:
+        c = command[i]
+        if quote:
+            if c == "\n" and pending:
+                break
+            if quote == '"' and c == "\\":
+                i += 1
+            elif c == quote:
+                quote = None
+        elif c == "\\":
+            i += 1
+        elif c in "'\"":
+            quote = c
+        elif c == "#" and (i == 0 or command[i - 1] in " \t\n;&|()<>"):
+            e = command.find("\n", i)              # a comment runs to the line's end
+            if e < 0:
+                break
+            i = e
+            continue
+        elif (command.startswith("<<", i) and not command.startswith("<<<", i)
+              and (i == 0 or command[i - 1] != "<")):
+            m = HEREDOC_MARK.match(command, i)
+            if not m:
+                break
+            pending.append(m.group(2) or m.group(3) or m.group(4))
+            i = m.end()
+            continue
+        elif c == "\n" and pending:                # the bodies start on the next line
+            end = i
+            for delim in pending:
+                end = body_end(command, end + 1, delim)
+                if end < 0:
+                    break
+            if end < 0:
+                break
+            out.append(command[start:i])
+            start = i = end
+            pending = []
+            continue
+        i += 1
+    return "".join(out) + command[start:]
+
+
 def segments(command):
     lexer = shlex.shlex(command, posix=True, punctuation_chars=";&|")
     lexer.whitespace_split = True
@@ -220,12 +328,19 @@ def segments(command):
 
 def pieces(command):
     """As segments(), but `(` and `)` separate commands too, and each is
-    yielded itself, so that a subshell's `cd` can end with it."""
+    yielded itself, so that a subshell's `cd` can end with it. A quote left
+    open cannot be lexed (`rm x # don't`): the text split on whitespace is
+    read instead, as the other guard's tokens() does, so its words are still
+    judged."""
     lexer = shlex.shlex(command, posix=True, punctuation_chars=SUBSHELL_PUNCT)
     lexer.whitespace_split = True
     lexer.commenters = ""
+    try:
+        toks = list(lexer)
+    except ValueError:
+        toks = command.split()
     seg = []
-    for tok in lexer:
+    for tok in toks:
         if tok in SEPARATORS or set(tok) <= set(SUBSHELL_PUNCT):
             if seg:
                 yield seg
@@ -395,11 +510,19 @@ def word_paths(words, cwd, eff):
 def bash_targets(command, cwd):
     """Yield (path, what) for every path the command would write, and
     (UNKNOWN_OPTION, (command, option, paths)) for a command this reader
-    cannot read."""
-    try:
-        parts = list(pieces(command))
-    except ValueError:
-        return
+    cannot read. The text is read twice, its continued lines joined before
+    its heredoc bodies are dropped and after, and the targets of both
+    readings are yielded, so a write that either reading finds is judged.
+    Newlines are then read as `;`."""
+    for text in (strip_heredocs(join_continuations(command)),
+                 join_continuations(strip_heredocs(command))):
+        yield from reading_targets(text.replace("\n", " ; "), cwd)
+
+
+def reading_targets(command, cwd):
+    """bash_targets() for one reading of the text: continued lines joined,
+    heredoc bodies dropped and newlines read as `;`."""
+    parts = list(pieces(command))
     stack = []
     for seg in parts:
         if seg == "(":
