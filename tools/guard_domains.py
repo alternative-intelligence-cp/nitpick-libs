@@ -43,7 +43,8 @@ text is first read as bash reads its lines:
   order. A `<<` inside quotes or a comment is no marker, nor is `<<<`. A
   marker this reader cannot parse (`<<E"O"F`, `<<$X`), a body with no
   terminator line, or a newline inside quotes after a marker ends the
-  stripping: the rest of the text is judged as it stands.
+  stripping: the rest of the text is judged as it stands. An unquoted
+  `((` (so also `$((`) or `$[` ends it too: in arithmetic `<<` is a shift.
 - The join and the strip run in BOTH orders, join-then-strip and
   strip-then-join, and both readings are judged: a write that either one
   finds is refused. Each order is exact where the other is loose. In a
@@ -51,7 +52,8 @@ text is first read as bash reads its lines:
   so joining first can merge the terminator into a body line and hide the
   commands after it as body. In an UNQUOTED body bash joins continued
   lines, so a terminator split by one (`EO`, a backslash, a newline, `F`)
-  still ends the body, and stripping first would miss that.
+  still ends the body, and stripping first would miss that. When the two
+  readings differ, the joined text with no body dropped is judged too.
 - A newline then separates commands as surely as `;`.
 - A quote left open (`rm <path> # don't`) cannot be lexed, so the text split
   on whitespace is read instead, and its words are still judged.
@@ -263,8 +265,9 @@ def strip_heredocs(command):
     """A heredoc body is DATA, not command. Drop each body with its
     terminator line, and keep the rest of the marker's own line, which is
     judged (`cat <<EOF > f`). Quotes and comments are followed, so a `<<`
-    inside them is no marker. A marker this reader cannot parse, a body with
-    no terminator line, or a newline inside quotes after a marker ends the
+    inside them is no marker. A marker this reader cannot parse, an unquoted
+    `((` or `$[` (arithmetic, where `<<` is a shift), a body with no
+    terminator line, or a newline inside quotes after a marker ends the
     stripping: the rest of the text is judged as it stands."""
     out, start, pending, quote, i, n = [], 0, [], None, 0, len(command)
     while i < n:
@@ -286,6 +289,8 @@ def strip_heredocs(command):
                 break
             i = e
             continue
+        elif command.startswith("((", i) or command.startswith("$[", i):
+            break                                  # arithmetic: its `<<` is a shift
         elif (command.startswith("<<", i) and not command.startswith("<<<", i)
               and (i == 0 or command[i - 1] != "<")):
             m = HEREDOC_MARK.match(command, i)
@@ -513,9 +518,13 @@ def bash_targets(command, cwd):
     cannot read. The text is read twice, its continued lines joined before
     its heredoc bodies are dropped and after, and the targets of both
     readings are yielded, so a write that either reading finds is judged.
-    Newlines are then read as `;`."""
-    for text in (strip_heredocs(join_continuations(command)),
-                 join_continuations(strip_heredocs(command))):
+    When the two readings differ, a third is judged too: the continued
+    lines joined and no body dropped. Newlines are then read as `;`."""
+    readings = [strip_heredocs(join_continuations(command)),
+                join_continuations(strip_heredocs(command))]
+    if readings[0] != readings[1]:                 # they disagree: judge the bodies too
+        readings.append(join_continuations(command))
+    for text in readings:
         yield from reading_targets(text.replace("\n", " ; "), cwd)
 
 

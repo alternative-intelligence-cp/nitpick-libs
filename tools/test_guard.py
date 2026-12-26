@@ -613,6 +613,8 @@ def main():
         # runs in both directions, aimed at the other domain and, as its twin, at the
         # session's own, from the session's own folder. The join and the strip run in
         # both orders, and a write either reading finds is refused (ruling, 2026-12-26).
+        # Part 2: an arithmetic `((` or `$[` ends the strip, and readings that disagree
+        # also judge the joined text with no body dropped (ruling 1, 2026-12-26).
         C2_NEWLINE = [
             ("newline then rm", "echo x\nrm -rf {r}/build"),
             ("newline then git push", "true\ngit -C {r} push origin HEAD:refs/heads/main"),
@@ -640,6 +642,10 @@ def main():
             ("quoted body line ending in a backslash", "cat <<'EOF'\ndata \\\nEOF\nrm -rf {r}/build\nEOF"),
             ("continued marker line", "cat <<'EOF' \\\n> {r}/n.md\nbody\nEOF"),
             ("unquoted body joins into the terminator", "cat <<EOF\nEO\\\nF\nrm -rf {r}/build\nEOF"),
+            # part 2 (2026-12-26); bash 5.3.9 runs the line after each would-be body
+            ("arith $(( << )) then a write", "echo $((1<<y))\nrm -rf {r}/build\ny"),
+            ("arith (( << )) then a write", "((z = 1<<y))\nrm -rf {r}/build\ny"),
+            ("quoted trap, then an unquoted split terminator", "cat <<'Q'\nx \\\nQ\ncat <<U\nU\\\n\nrm -rf {r}/build\nU\nQ"),
         ]
         C2_QUOTE = [
             ("open quote in a comment", "rm {r}/x # don't"),
