@@ -62,11 +62,15 @@ def fixture(tmp: Path):
 
 
 def run(tool, project, cwd, payload, env, session):
-    key = "command" if tool == "Bash" else "file_path"
+    key = {"Bash": "command", "NotebookEdit": "notebook_path"}.get(tool, "file_path")
     inp = json.dumps({"tool_name": tool, "cwd": cwd, "session_id": session, "tool_input": {key: payload}})
     e = dict(env, CLAUDE_PROJECT_DIR=project)
-    out = subprocess.run([sys.executable, GUARD], input=inp, capture_output=True, text=True, env=e).stdout.strip()
-    return bool(out), out
+    out = subprocess.run([sys.executable, GUARD], input=inp, capture_output=True, text=True,
+                         env=e, check=True, timeout=30).stdout.strip()
+    if not out:
+        return False, ""
+    decision = json.loads(out)["hookSpecificOutput"]
+    return decision["permissionDecision"] == "deny", decision["permissionDecisionReason"]
 
 
 def main():
@@ -100,7 +104,7 @@ def main():
         REGEX_INFLIGHT_PROSE = tools_board(HIST, "", inflight="| s1 | `nitpick-regex` | **RECONCILED 11:50: `CLAIMED s2`, `nitpick-time`** | | | | |")
         FZ, RG = f"{L}/nitpick-fuzz", f"{L}/nitpick-regex"
 
-        # (label, board text, session, tool, project, cwd, payload, should_block)
+        # (label, board text, session, tool, project, cwd, payload, should_block[, reason fragment])
         B, S = DEFAULT, "sess-A"
         CASES = [
             # --- MUST BLOCK: real writes into the compiler tree ---------------
@@ -399,12 +403,91 @@ def main():
                      "cat > notes.md <<'EOF'\n1) see (a)\nrm -rf {r}/build\nEOF",
                      "cat <<EOF > notes.md\nthe tree at {r} is read-only\nEOF"):
             CASES.append(("C2-tree-data", B, S, "Bash", L, L, form.format(r="../compiler"), False))
+        # The same writes into linked worktrees of two different repositories.
+        # Only the .git files identify them. The directory names need not match
+        # the names Git chose under .git/worktrees.
+        work = tmp / "linked"
+        other = tmp / "other"
+        admin = comp / ".git/worktrees/topic"
+        for root, gitdir in ((work, admin), (other, libs / ".git/worktrees/topic")):
+            gitdir.mkdir(parents=True)
+            (root / "meta").mkdir(parents=True)
+            (root / "meta/status.md").write_text("x")
+            (root / ".git").write_text(f"gitdir: {gitdir}\n")
+        W = str(work)
+        forms = [
+            ("Write", "{r}/meta/status.md"), ("Edit", "{r}/meta/status.md"),
+            ("NotebookEdit", "{r}/new/notes.ipynb"),
+            ("Bash", "git -C {r} add meta/status.md"), ("Bash", "git -C {r} commit -m x"),
+            ("Bash", "git --no-optional-locks -C {r} -C meta add ."),
+            ("Bash", "git --git-dir={r}/.git commit -m x"),
+            ("Bash", "git --work-tree {r} add -A"),
+            ("Bash", "GIT_DIR={r}/.git git commit -m x"),
+            ("Bash", "GIT_WORK_TREE={r} git add -A"),
+            ("Bash", "env -C {r} git commit -m x"),
+            ("Bash", "cd {r}/meta && touch new"),
+            ("Bash", "cat <<EOF > {r}/new\nx\nEOF"),
+            ("Bash", "echo x | tee {r}/meta/new"),
+            ("Bash", "dd if=/dev/zero of={r}/new"),
+            ("Bash", "sed -i s/x/y/ {r}/meta/status.md"),
+            ("Bash", "cp notes.md {r}/meta/"), ("Bash", "mv {r}/meta/status.md ."),
+        ]
+        for tool, form in forms:
+            CASES.append(("worktree", B, S, tool, L, L, form.format(r=W), True, W))
+            CASES.append(("worktree", B, S, tool, L, L, form.format(r=other), False))
+
+        # A relative gitdir is relative to the marker, even through a symlink.
+        # A similar prefix and a nearer repository both end the search.
+        (tmp / "alias").symlink_to(admin, target_is_directory=True)
+        (tmp / "second").mkdir()
+        (tmp / "second/.git").write_text("gitdir: ../alias\n")
+        (tmp / "near").mkdir()
+        (tmp / "near/.git").write_text(f"gitdir: {comp}/.git/worktrees-old/topic\n")
+        (work / "nested/.git").mkdir(parents=True)
+        (work / "unrelated").mkdir()
+        (work / "unrelated/.git").write_text(f"gitdir: {libs}/.git/worktrees/another\n")
+        (libs / "nitpick-tui/linked").mkdir()
+        (libs / "nitpick-tui/linked/.git").write_text(f"gitdir: {admin}\n")
+        (tmp / "link").symlink_to(work, target_is_directory=True)
+        (tmp / "broken").mkdir()
+        (tmp / "broken/.git").symlink_to("missing")
+        (tmp / "invalid").mkdir()
+        (tmp / "invalid/.git").write_bytes(b"gitdir: \xff\n")
+        (tmp / "empty").mkdir()
+        (tmp / "empty/.git").write_text("gitdir: \n")
+        CASES += [
+            ("worktree-path", B, S, "Write", L, L, "../second/new/sub/file", True, str(tmp / "second")),
+            ("worktree-path", B, S, "Write", L, L, "../near/new/sub/file", False),
+            ("worktree-path", B, S, "Edit", L, L, "../link/meta/status.md", True, W),
+            ("worktree-path", B, S, "Edit", L, L, "../link/nested/status.md", False),
+            ("worktree-nested", B, S, "Write", L, L, "nitpick-tui/linked/x", True, TUI + "/linked"),
+            ("worktree-nested", B, S, "Write", L, L, "../linked/unrelated/x", False),
+            ("worktree-cwd", B, S, "Bash", L, W, "git commit -m x", True, W),
+            ("worktree-cwd", B, S, "Bash", W, W, "git commit -m x", False),
+            ("worktree-own", B, S, "Write", W, L, "../second/new", True, str(tmp / "second")),
+            ("worktree-own", B, S, "Write", W + "/meta", L, "../linked/new", False),
+            ("worktree-own", B, S, "Edit", W + "/nested", W, "meta/status.md", True, W),
+            ("worktree-own", B, S, "Edit", W + "/meta", W, "meta/status.md", False),
+            ("worktree-own", B, S, "Write", W, W, "../compiler/new", True, "compiler tree"),
+            ("worktree-own", B, S, "Write", C, W, "new", False),
+            ("worktree-read", B, S, "Bash", L, W, "git status && git worktree list", False),
+            ("worktree-read", B, S, "Bash", L, L, "cp ../linked/meta/status.md .", False),
+            ("worktree-bad", B, S, "Write", L, L, "../broken/file", True, "fail-closed"),
+            ("worktree-bad", B, S, "Write", L, L, "../other/file", False),
+            ("worktree-bad", B, S, "Bash", L, L, "git -C ../invalid add .", True, "fail-closed"),
+            ("worktree-bad", B, S, "Bash", L, L, "git -C ../invalid status", False),
+            ("worktree-bad", B, S, "Write", L, L, "../empty/file", True, "fail-closed"),
+            ("worktree-bad", B, S, "Bash", L, L, "cat ../empty/file", False),
+            ("worktree-first", B, S, "Bash", L, L, "touch ../linked/x nitpick-time/x", True, "claimed"),
+            ("worktree-first", B, S, "Bash", L, L, "touch ../other/x nitpick-tui/x", False),
+        ]
         fails, seen_kinds = [], {}
-        for label, btext, session, tool, project, cwd, payload, should in CASES:
+        for label, btext, session, tool, project, cwd, payload, should, *reason in CASES:
             (libs / "BOARD.md").write_text(btext)
             got, out = run(tool, project, cwd, payload, env, session)
-            mark = "ok " if got == should else "FAIL"
-            if got != should:
+            good = got == should and (not reason or reason[0] in out)
+            mark = "ok " if good else "FAIL"
+            if not good:
                 fails.append((label, tool, payload, should, got, out[:120]))
             one = payload.replace("\n", "\\n")
             print(f"  {mark} [{'block' if should else 'allow'}] {label:<16} {tool:<5} {one[:60]}")

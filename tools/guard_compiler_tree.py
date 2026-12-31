@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """PreToolUse guard for the Nitpick ecosystem: three rules, one script.
 
-1. THE COMPILER TREE IS READ-ONLY from any session started outside it. It
+1. THE COMPILER TREE AND ITS LINKED WORKTREES ARE READ-ONLY from outside.
+   A session started in a linked worktree may write that worktree. The compiler
    runs verification and parity passes measured in hours, and its own
    orchestration rules forbid editing a tree while a harness runs on it.
 2. A LIBRARY OR APPLICATION REPOSITORY IS WRITTEN ONLY WHEN CLAIMED on the
@@ -85,7 +86,7 @@ tool_input) keeps its old answer. Limits: a guard that hangs past the hook's
 timeout, a python that cannot start this file, or a failure while printing
 the deny itself still lets the call through, as the harness decides.
 """
-import json, os, re, shlex, sys, traceback
+import json, os, re, shlex, stat, sys, traceback
 
 
 def env_path(name, default):
@@ -97,6 +98,7 @@ LIBS = env_path("NPK_LIBS_DIR", "~/Workspace/REPOS/nitpick-libs")
 APPS = env_path("NPK_APPS_DIR", "~/Workspace/REPOS/nitpick-apps")
 WORKBENCHES = (LIBS, APPS)
 BOARD = os.path.join(LIBS, "BOARD.md")
+GITFILE_LIMIT = 8192  # one path plus the gitdir: prefix
 
 # Commands whose non-flag arguments are ALL things they write to.
 WRITE_CMDS = {
@@ -688,6 +690,45 @@ def repo_of(path: str):
     return None
 
 
+def compiler_worktree(target: str):
+    """Return the root if the nearest .git links to a compiler worktree.
+
+    Start at the target itself for directory writes and git -C. Missing
+    components (new files) and non-directories (existing files) lead to
+    the parent. Once a marker is found, errors propagate to main()'s deny.
+    """
+    root = target
+    while True:
+        marker = os.path.join(root, ".git")
+        try:
+            mode = os.lstat(marker).st_mode
+        except (FileNotFoundError, NotADirectoryError):
+            parent = os.path.dirname(root)
+            if parent == root:
+                return None
+            root = parent
+            continue
+        break
+
+    if stat.S_ISLNK(mode):
+        mode = os.stat(marker).st_mode             # a dangling marker is unreadable
+    if stat.S_ISDIR(mode):
+        return None                               # a separate repository
+    if not stat.S_ISREG(mode):
+        raise ValueError("cannot read a non-regular .git file")
+
+    # A gitfile holds one path. Bound the read and never quote its contents.
+    with open(marker, encoding="utf-8") as f:
+        text = f.read(GITFILE_LIMIT + 1)
+    key, _, value = text.partition(":")
+    gitdir = value.lstrip(" \t").rstrip("\r\n")
+    if len(text) > GITFILE_LIMIT or key != "gitdir" or not gitdir or "\n" in gitdir or "\0" in gitdir:
+        raise ValueError("cannot parse .git file")
+    path = os.path.realpath(os.path.join(root, gitdir))
+    worktrees = os.path.realpath(os.path.join(COMPILER, ".git", "worktrees"))
+    return root if inside(path, worktrees) else None
+
+
 def judge(target, what, project, session_id, lines):
     """None, or (rule, reason) for a target this session may not write."""
     if target is UNKNOWN_OPTION:
@@ -823,10 +864,18 @@ def main() -> int:
         return 0
 
 
+def call_targets(tool, ti, cwd):
+    """Yield the resolved writes from every reading of this call."""
+    if tool == "Bash":
+        for text in readings(ti.get("command") or ""):
+            yield from targets(text.replace("\n", " ; "), cwd)
+    else:
+        path = ti.get("file_path") or ti.get("notebook_path") or ""
+        yield resolve(path, cwd), "a direct write"
+
+
 def judge_call(data) -> int:
-    """Judge one PreToolUse input, a JSON object: print a deny, or nothing.
-    This is main()'s body before 2026-12-26, unchanged; main() now reads the
-    input and turns any exception raised here into a deny."""
+    """Judge one PreToolUse input, a JSON object: print a deny, or nothing."""
     tool = data.get("tool_name")
     if tool not in ("Bash", "Write", "Edit", "NotebookEdit"):
         return 0
@@ -838,29 +887,28 @@ def judge_call(data) -> int:
     ti = data.get("tool_input") or {}
     lines = board_lines()
 
-    verdict = None
-    if tool == "Bash":
-        # a newline separates commands as surely as `;` -- the first version
-        # swallowed the line after a heredoc into the interpreter's segment.
-        # Each reading is judged, and the first refusal stands.
-        for text in readings(ti.get("command") or ""):
-            for target, what in targets(text.replace("\n", " ; "), cwd):
-                verdict = judge(target, what, project, session_id, lines)
-                if verdict:
-                    break
-            if verdict:
-                break
-    else:
-        path = ti.get("file_path") or ti.get("notebook_path") or ""
-        verdict = judge(resolve(path, cwd), "a direct write", project, session_id, lines)
+    # Keep the original first refusal, even across multiple targets and
+    # readings. Only inspect .git for a call that would otherwise pass.
+    pending = {}
+    for target, what in call_targets(tool, ti, cwd):
+        verdict = judge(target, what, project, session_id, lines)
+        if verdict:
+            deny(verdict[1])
+            return 0
+        if target is not None:
+            pending.setdefault(target, what)
 
-    if verdict is None:
-        return 0
-    print(json.dumps({"hookSpecificOutput": {
-        "hookEventName": "PreToolUse",
-        "permissionDecision": "deny",
-        "permissionDecisionReason": verdict[1],
-    }}))
+    for target, what in pending.items():
+        root = compiler_worktree(target)
+        if not root:
+            continue
+        # The project may itself be a separate checkout nested under root.
+        if inside(project, root) and compiler_worktree(project) == root:
+            continue
+        deny(f"Refused: {what} targeting the compiler worktree at {root}. "
+             "This worktree is read-only for this session. Reading, "
+             "grepping and listing it are fine.")
+        break
     return 0
 
 
